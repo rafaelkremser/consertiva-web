@@ -13,18 +13,6 @@ O projeto parte do `pizza-shop`, um projeto de escola com React, shadcn e TanSta
 | # | Entrega | Status |
 |---|---|---|
 | F0 | Base do projeto: Vite, Tailwind, shadcn, React Router, testes, lint, variáveis de ambiente, layouts e a loja descoberta pelo subdomínio | Feito (primeiro commit) |
-| F1 | Cadastro da loja, login pelo subdomínio, renovação automática do token, sair e menu com o usuário e a loja | Feito ([PR #1](https://github.com/rafaelkremser/fastos-web/pull/1)) |
-| F2 | Clientes e aparelhos: lista com busca, cadastro, edição e exclusão conforme o papel | Feito ([PR #3](https://github.com/rafaelkremser/fastos-web/pull/3)) |
-| F3 | Ordens de serviço: lista com filtros, abertura, detalhes, status, itens, histórico, edição e técnico | Feito ([PR #4](https://github.com/rafaelkremser/fastos-web/pull/4)) |
-| F3.1 | Aviso ao cliente: marca e filtro na lista, registrar aviso na OS, atalho de WhatsApp com mensagem pronta | Feito (junto do F3, no [PR #4](https://github.com/rafaelkremser/fastos-web/pull/4)) |
-| F4 | Equipe: listar e criar usuários | Feito ([PR #5](https://github.com/rafaelkremser/fastos-web/pull/5)) |
-| F4.1 | Equipe: desativar, reativar e mudar o papel | Feito ([PR #10](https://github.com/rafaelkremser/fastos-web/pull/10)) |
-| F4.2 | Trocar a própria senha | Feito ([PR #11](https://github.com/rafaelkremser/fastos-web/pull/11)) |
-| F5 | Dashboard | Feito ([PR #6](https://github.com/rafaelkremser/fastos-web/pull/6)) |
-| F5.1 | Métricas por técnico e tempo em cada etapa, só para dono e administrador | Feito ([PR #7](https://github.com/rafaelkremser/fastos-web/pull/7)) |
-| F6 | Testes de ponta a ponta (Playwright) contra a API e um banco reais | Feito ([PR #8](https://github.com/rafaelkremser/fastos-web/pull/8)) |
-| F7 | Deploy: hospedagem da API e do front, domínio, e o checklist do primeiro deploy da API | **Em andamento**: domínio e Cloudflare prontos, arquivos do deploy no [PR #9](https://github.com/rafaelkremser/fastos-web/pull/9) e no [fastos-api #22](https://github.com/rafaelkremser/fastos-api/pull/22); falta a conta no Fly.io e publicar |
-| F8 | Loja demo para recrutadores: entrada com as três contas, aviso fixo e um tour guiado para cada papel | Feito (branch `feat/demo-tour`) |
 | F1 | Cadastro da loja, login pelo subdomínio, renovação automática do token, sair e menu com o usuário e a loja | Feito ([PR #1](https://github.com/rafaelkremser/consertiva-web/pull/1)) |
 | F2 | Clientes e aparelhos: lista com busca, cadastro, edição e exclusão conforme o papel | Feito ([PR #3](https://github.com/rafaelkremser/consertiva-web/pull/3)) |
 | F3 | Ordens de serviço: lista com filtros, abertura, detalhes, status, itens, histórico, edição e técnico | Feito ([PR #4](https://github.com/rafaelkremser/consertiva-web/pull/4)) |
@@ -36,6 +24,7 @@ O projeto parte do `pizza-shop`, um projeto de escola com React, shadcn e TanSta
 | F5.1 | Métricas por técnico e tempo em cada etapa, só para dono e administrador | Feito ([PR #7](https://github.com/rafaelkremser/consertiva-web/pull/7)) |
 | F6 | Testes de ponta a ponta (Playwright) contra a API e um banco reais | Feito ([PR #8](https://github.com/rafaelkremser/consertiva-web/pull/8)) |
 | F7 | Deploy: hospedagem da API e do front, domínio, e o checklist do primeiro deploy da API | **Em andamento**: domínio e Cloudflare prontos, arquivos do deploy no [PR #9](https://github.com/rafaelkremser/consertiva-web/pull/9) e no [consertiva-api #22](https://github.com/rafaelkremser/consertiva-api/pull/22); falta a conta no Fly.io e publicar |
+| F8 | Loja demo para recrutadores: entrada com as três contas, aviso fixo e um tour guiado para cada papel | Feito ([PR #14](https://github.com/rafaelkremser/consertiva-web/pull/14)) |
 
 ### F0: base do projeto
 
@@ -233,18 +222,12 @@ Pedido do dono do projeto em 2026-12-14: deixar a Consertiva no ar para recrutad
 | A5 | Código de erro nas respostas, para o front não depender do texto da mensagem | Opcional: hoje o cadastro separa "endereço em uso" de "e-mail em uso" pelo texto do 409 | Pendente |
 | A6 | Excluir cliente ou aparelho com OS responde 409, e não 500; excluir cliente sem OS leva os aparelhos junto | F2: sem isso, excluir quase qualquer cliente dava erro | Feito ([consertiva-api #15](https://github.com/rafaelkremser/consertiva-api/pull/15)) |
 | A7 | Rota pública que diz se uma loja existe (`GET /tenants/:slug`, com o nome da loja; 404 se não existe), com limite de tentativas | Login e "Acessar sua loja" avisarem "Loja não encontrada" e o login mostrar o nome da loja. Adiado: não é prioridade agora | Pendente |
-| A8 | Editar a OS não aceitar `technicianId`: hoje o técnico (que pode editar) consegue se atribuir por ali, sem passar pela rota de atribuição, que é só de dono e administrador, e sem registro no histórico | Fechar a brecha de papéis; o front já não envia esse campo | Feito ([fastos-api #22](https://github.com/rafaelkremser/fastos-api/pull/22)) |
-| A10 | E-mail sem diferença entre maiúsculas e minúsculas: guardar em minúsculas no cadastro da loja, na criação de usuário e no login, convertendo os que já existem | Hoje "Ana@loja.com" e "ana@loja.com" são duas pessoas, e o login só entra com o e-mail escrito igual ao cadastro | Feito na API (branch `feat/email-case` do `fastos-api`); o front não muda |
-| A11 | Trocar a própria senha | Hoje a senha é a que o dono ou administrador definiu, e a pessoa não consegue trocá-la | Feito ([fastos-api #26](https://github.com/rafaelkremser/fastos-api/pull/26)); tela no F4.2 |
-| A12 | Desativar um usuário e mudar o papel dele | Hoje não há como tirar alguém da loja; a tela da equipe já mostra "Inativo" | Feito ([fastos-api #25](https://github.com/rafaelkremser/fastos-api/pull/25)); tela no F4.1 |
-| A13 | Métricas por técnico (`GET /metrics/technicians`) e tempo em cada etapa (`GET /metrics/stage-times`), só para dono e administrador | F5.1 | Feito ([fastos-api #21](https://github.com/rafaelkremser/fastos-api/pull/21)) |
-| A14 | Loja demo: `demo` reservado, recriada todo dia às 4h pela própria API, as três contas travadas (senha, papel e desativação) e limites de gravação por IP | F8 | Feito na API (branch `feat/demo-store` do `consertiva-api`) |
-| A9 | Aviso ao cliente: a OS guarda quando a loja avisou o cliente, mudar o status apaga, `POST /service-orders/:id/notices` registra (com canal e observação, no histórico) e a lista filtra `needsCustomerNotice` | F3.1: marca "Avisar cliente", filtro "Precisa avisar", botão de registrar aviso e atalho de WhatsApp | Feito ([fastos-api #19](https://github.com/rafaelkremser/fastos-api/pull/19)); front no F3.1 |
 | A8 | Editar a OS não aceitar `technicianId`: hoje o técnico (que pode editar) consegue se atribuir por ali, sem passar pela rota de atribuição, que é só de dono e administrador, e sem registro no histórico | Fechar a brecha de papéis; o front já não envia esse campo | Feito ([consertiva-api #22](https://github.com/rafaelkremser/consertiva-api/pull/22)) |
 | A10 | E-mail sem diferença entre maiúsculas e minúsculas: guardar em minúsculas no cadastro da loja, na criação de usuário e no login, convertendo os que já existem | Hoje "Ana@loja.com" e "ana@loja.com" são duas pessoas, e o login só entra com o e-mail escrito igual ao cadastro | Feito ([consertiva-api #27](https://github.com/rafaelkremser/consertiva-api/pull/27)); o front não muda, e o roadmap registrou no [PR #12](https://github.com/rafaelkremser/consertiva-web/pull/12) |
 | A11 | Trocar a própria senha | Hoje a senha é a que o dono ou administrador definiu, e a pessoa não consegue trocá-la | Feito ([consertiva-api #26](https://github.com/rafaelkremser/consertiva-api/pull/26)); tela no F4.2 |
 | A12 | Desativar um usuário e mudar o papel dele | Hoje não há como tirar alguém da loja; a tela da equipe já mostra "Inativo" | Feito ([consertiva-api #25](https://github.com/rafaelkremser/consertiva-api/pull/25)); tela no F4.1 |
 | A13 | Métricas por técnico (`GET /metrics/technicians`) e tempo em cada etapa (`GET /metrics/stage-times`), só para dono e administrador | F5.1 | Feito ([consertiva-api #21](https://github.com/rafaelkremser/consertiva-api/pull/21)) |
+| A14 | Loja demo: `demo` reservado, recriada todo dia às 4h pela própria API, as três contas travadas (senha, papel e desativação) e limites de gravação por IP | F8 | Feito na API, no commit [`ba9ec7d`](https://github.com/rafaelkremser/consertiva-api/commit/ba9ec7d), que entrou direto na `main`, sem PR; tela no F8 |
 | A9 | Aviso ao cliente: a OS guarda quando a loja avisou o cliente, mudar o status apaga, `POST /service-orders/:id/notices` registra (com canal e observação, no histórico) e a lista filtra `needsCustomerNotice` | F3.1: marca "Avisar cliente", filtro "Precisa avisar", botão de registrar aviso e atalho de WhatsApp | Feito ([consertiva-api #19](https://github.com/rafaelkremser/consertiva-api/pull/19)); front no F3.1 |
 
 ## Débitos conhecidos
