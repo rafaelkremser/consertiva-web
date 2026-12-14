@@ -26,6 +26,7 @@ import {
 import { Textarea } from '@/components/ui/textarea'
 import { parseMoney, toDateInputValue, toMoneyInputValue } from '@/lib/format'
 import { SERVICE_ORDER_PRIORITIES } from '@/lib/service-order'
+import { MUTATION_KEYS } from '@/lib/mutation-keys'
 
 import { updateServiceOrderCache } from './service-order-cache'
 
@@ -100,6 +101,7 @@ function EditServiceOrderDialogContent({
   })
 
   const { mutateAsync: edit } = useMutation({
+    mutationKey: [MUTATION_KEYS.editServiceOrder],
     mutationFn: editServiceOrder,
     onSuccess: (updated) => updateServiceOrderCache(queryClient, updated),
   })

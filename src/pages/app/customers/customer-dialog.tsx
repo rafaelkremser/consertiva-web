@@ -20,6 +20,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { getErrorStatus } from '@/lib/api-error'
 import { formatPhone, onlyDigits } from '@/lib/format'
+import { MUTATION_KEYS } from '@/lib/mutation-keys'
 
 function hasAreaCode(phone: string) {
   return phone.length === 10 || phone.length === 11
@@ -120,6 +121,7 @@ function CustomerDialogContent({ customer, onSaved }: CustomerDialogProps) {
   })
 
   const { mutateAsync: saveCustomer } = useMutation({
+    mutationKey: [customer ? 'edit-customer' : MUTATION_KEYS.createCustomer],
     mutationFn: (body: CustomerBody) =>
       customer
         ? editCustomer({ customerId: customer.id, body })

@@ -167,6 +167,7 @@ export function ServiceOrderTableFilters() {
         variant={needsCustomerNotice ? 'default' : 'outline'}
         size="sm"
         aria-pressed={needsCustomerNotice}
+        data-tour="notice-filter"
       >
         <BellRing className="size-4" />
         Precisa avisar

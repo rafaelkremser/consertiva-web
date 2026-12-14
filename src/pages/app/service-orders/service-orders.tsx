@@ -68,7 +68,7 @@ export function ServiceOrders() {
             Ordens de serviço
           </h1>
 
-          <Button asChild>
+          <Button asChild data-tour="new-order">
             <Link to="/service-orders/new">
               <Plus className="size-4" />
               Nova OS

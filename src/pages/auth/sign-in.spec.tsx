@@ -11,9 +11,11 @@ import { SignIn } from './sign-in'
 
 vi.mock('@/api/sign-in', () => ({ signIn: vi.fn() }))
 
+const tenant = vi.hoisted(() => ({ slug: 'loja-a' as string | null }))
+
 vi.mock('@/lib/tenant', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/tenant')>()),
-  getCurrentTenantSlug: () => 'loja-a',
+  getCurrentTenantSlug: () => tenant.slug,
 }))
 
 function renderSignIn() {
@@ -36,6 +38,7 @@ async function submit(email: string, password: string) {
 
 afterEach(() => {
   endSession()
+  tenant.slug = 'loja-a'
 })
 
 describe('Sign In', () => {
@@ -91,5 +94,54 @@ describe('Sign In', () => {
     renderSignIn()
 
     expect(await screen.findByText('Painel')).toBeInTheDocument()
+  })
+
+  it('should sign in to the demo store with one click per role', async () => {
+    tenant.slug = 'demo'
+    vi.mocked(signIn).mockResolvedValue({
+      accessToken: 'access-1',
+      refreshToken: 'refresh-1',
+    })
+    renderSignIn()
+
+    expect(screen.queryByLabelText('Senha')).toBeNull()
+    expect(screen.getByText('consertiva-demo')).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /Entrar como dono/ }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /Entrar como atendente/ }),
+    ).toBeInTheDocument()
+
+    await userEvent
+      .setup()
+      .click(screen.getByRole('button', { name: /Entrar como técnico/ }))
+
+    expect(signIn).toHaveBeenCalledWith({
+      tenantSlug: 'demo',
+      email: 'tecnico@demo.consertiva.test',
+      password: 'consertiva-demo',
+    })
+    expect(await screen.findByText('Painel')).toBeInTheDocument()
+    expect(hasSession()).toBe(true)
+  })
+
+  it('should say when the demo store takes no more sign-ins for now', async () => {
+    tenant.slug = 'demo'
+    vi.mocked(signIn).mockRejectedValue(apiError(429))
+    renderSignIn()
+
+    await userEvent
+      .setup()
+      .click(screen.getByRole('button', { name: /Entrar como dono/ }))
+
+    expect(
+      await screen.findByText(
+        'Muitas entradas seguidas. Aguarde um minuto e tente de novo.',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /Entrar como dono/ }),
+    ).toBeEnabled()
   })
 })

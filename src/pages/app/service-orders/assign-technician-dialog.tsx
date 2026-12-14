@@ -22,6 +22,7 @@ import {
 } from '@/components/ui/select'
 import { useTeam } from '@/hooks/use-team'
 import { ROLE_LABELS } from '@/lib/roles'
+import { MUTATION_KEYS } from '@/lib/mutation-keys'
 
 import { updateServiceOrderCache } from './service-order-cache'
 
@@ -52,6 +53,7 @@ function AssignTechnicianDialogContent({
   )
 
   const { mutate: assign, isPending } = useMutation({
+    mutationKey: [MUTATION_KEYS.assignTechnician],
     mutationFn: assignTechnician,
     onSuccess: (updated) => {
       updateServiceOrderCache(queryClient, updated)

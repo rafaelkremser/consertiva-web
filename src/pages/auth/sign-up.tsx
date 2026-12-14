@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { hasValidSlugFormat, isReservedSlug, slugify } from '@/lib/slug'
+import { getDemoStoreUrl } from '@/demo/demo'
 import { getTenantUrl } from '@/lib/tenant'
 
 import { RegistrationReceived } from './registration-received'
@@ -249,6 +250,13 @@ export function SignUp() {
             <Link to="/sign-in" className="underline">
               Acesse aqui
             </Link>
+          </p>
+
+          <p className="text-center text-xs text-muted-foreground">
+            Só quer conhecer?{' '}
+            <a href={getDemoStoreUrl()} className="underline">
+              Veja a loja de demonstração
+            </a>
           </p>
         </div>
       </div>

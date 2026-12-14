@@ -45,6 +45,7 @@ import {
   ITEM_TYPES,
 } from '@/lib/service-order'
 import { cn } from '@/lib/utils'
+import { MUTATION_KEYS } from '@/lib/mutation-keys'
 
 interface ServiceOrderItemsProps {
   serviceOrder: ServiceOrder
@@ -68,7 +69,7 @@ export function ServiceOrderItems({
         {canEdit && (
           <Dialog open={isAdding} onOpenChange={setIsAdding}>
             <DialogTrigger asChild>
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" data-tour="add-item">
                 <Plus className="size-4" />
                 Adicionar item
               </Button>
@@ -254,6 +255,7 @@ function AddItemDialogContent({ serviceOrderId, onDone }: AddItemDialogProps) {
   })
 
   const { mutateAsync: addItem } = useMutation({
+    mutationKey: [MUTATION_KEYS.addServiceOrderItem],
     mutationFn: addServiceOrderItem,
     // The totals are the API's to calculate, so the order is fetched again
     onSuccess: () =>

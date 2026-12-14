@@ -55,7 +55,7 @@ export function CustomerDevices({
 
         <Dialog open={isCreating} onOpenChange={setIsCreating}>
           <DialogTrigger asChild>
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" data-tour="new-device">
               <Plus className="size-4" />
               Novo aparelho
             </Button>

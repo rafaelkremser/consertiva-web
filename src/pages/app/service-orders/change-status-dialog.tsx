@@ -28,6 +28,7 @@ import {
   getStatusLabel,
   SERVICE_ORDER_STATUSES,
 } from '@/lib/service-order'
+import { MUTATION_KEYS } from '@/lib/mutation-keys'
 
 import { updateServiceOrderCache } from './service-order-cache'
 
@@ -80,6 +81,7 @@ function ChangeStatusDialogContent({
   })
 
   const { mutateAsync: changeStatus } = useMutation({
+    mutationKey: [MUTATION_KEYS.changeServiceOrderStatus],
     mutationFn: changeServiceOrderStatus,
     onSuccess: (updated) => updateServiceOrderCache(queryClient, updated),
   })

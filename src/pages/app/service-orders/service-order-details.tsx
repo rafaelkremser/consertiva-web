@@ -19,6 +19,7 @@ import { ServiceOrderStatus } from '@/components/service-order-status'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogTrigger } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
+import { isDemoStore } from '@/demo/demo'
 import { useCurrentUser } from '@/hooks/use-current-user'
 import { useTeam } from '@/hooks/use-team'
 import { buildNoticeMessage, buildWhatsAppLink } from '@/lib/customer-notice'
@@ -223,10 +224,10 @@ export function ServiceOrderDetails() {
               <ServiceOrderStatus status={serviceOrder.status} />
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div data-tour="order-actions" className="flex flex-wrap gap-2">
               <Dialog {...dialogProps('status')}>
                 <DialogTrigger asChild>
-                  <Button size="sm">
+                  <Button size="sm" data-tour="status-action">
                     <ArrowRightLeft className="size-4" />
                     Mudar status
                   </Button>
@@ -239,7 +240,12 @@ export function ServiceOrderDetails() {
 
               {/* While the callout below is up, its button does this */}
               {!serviceOrder.needsCustomerNotice && (
-                <Button variant="outline" size="sm" onClick={openNoticeDialog}>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  data-tour="notice-action"
+                  onClick={openNoticeDialog}
+                >
                   <BellRing className="size-4" />
                   Registrar aviso
                 </Button>
@@ -248,7 +254,11 @@ export function ServiceOrderDetails() {
               {canAssign && (
                 <Dialog {...dialogProps('technician')}>
                   <DialogTrigger asChild>
-                    <Button variant="outline" size="sm">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      data-tour="technician-action"
+                    >
                       <UserCog className="size-4" />
                       Técnico
                     </Button>
@@ -263,7 +273,7 @@ export function ServiceOrderDetails() {
               {canEdit && (
                 <Dialog {...dialogProps('edit')}>
                   <DialogTrigger asChild>
-                    <Button variant="outline" size="sm">
+                    <Button variant="outline" size="sm" data-tour="edit-action">
                       <Pencil className="size-4" />
                       Editar
                     </Button>
@@ -296,7 +306,8 @@ export function ServiceOrderDetails() {
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {whatsAppLink && (
+              {/* Kept out of the demo: its customers' phones are made up */}
+              {whatsAppLink && !isDemoStore() && (
                 // Opens WhatsApp with the message written, and leaves the
                 // dialog waiting here to record it
                 <Button variant="outline" size="sm" asChild>
@@ -311,7 +322,11 @@ export function ServiceOrderDetails() {
                   </a>
                 </Button>
               )}
-              <Button size="sm" onClick={openNoticeDialog}>
+              <Button
+                size="sm"
+                data-tour="notice-action"
+                onClick={openNoticeDialog}
+              >
                 <BellRing className="size-4" />
                 Registrar aviso
               </Button>

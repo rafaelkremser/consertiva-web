@@ -62,7 +62,10 @@ export function Dashboard() {
       <div className="flex flex-col gap-4">
         <h1 className="text-3xl font-bold tracking-tight">Início</h1>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div
+          data-tour="dashboard-operations"
+          className="grid gap-4 sm:grid-cols-3"
+        >
           <MetricCard
             title="Em andamento"
             icon={Hammer}
@@ -104,6 +107,7 @@ export function Dashboard() {
               (operations.needsCustomerNotice > 0 ? (
                 <Link
                   to="/service-orders?needsCustomerNotice=true"
+                  data-tour="notice-list-link"
                   className="hover:text-foreground hover:underline"
                 >
                   Avisar os clientes
@@ -117,7 +121,10 @@ export function Dashboard() {
         {showRevenue && (
           // The cards match the chart's height, but not while its table of
           // numbers is open, which would stretch them far down
-          <div className="grid gap-4 lg:grid-cols-3 lg:has-[details[open]]:items-start">
+          <div
+            data-tour="dashboard-revenue"
+            className="grid gap-4 lg:grid-cols-3 lg:has-[details[open]]:items-start"
+          >
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               <MetricCard
                 title="Faturamento do mês"
@@ -158,10 +165,12 @@ export function Dashboard() {
 
         {showTeam &&
           (team ? (
-            <TechnicianTable
-              technicians={team.technicians}
-              unassigned={team.unassigned}
-            />
+            <div data-tour="dashboard-team">
+              <TechnicianTable
+                technicians={team.technicians}
+                unassigned={team.unassigned}
+              />
+            </div>
           ) : (
             <Skeleton className="h-48 w-full" />
           ))}

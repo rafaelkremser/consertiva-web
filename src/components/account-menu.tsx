@@ -3,6 +3,7 @@ import { ChevronDown, KeyRound, LogOut } from 'lucide-react'
 import { useState } from 'react'
 
 import { getTenant } from '@/api/get-tenant'
+import { isDemoStore } from '@/demo/demo'
 import { useCurrentUser } from '@/hooks/use-current-user'
 import { ROLE_LABELS } from '@/lib/roles'
 import { endSession } from '@/lib/session'
@@ -48,7 +49,9 @@ export function AccountMenu() {
         <DropdownMenuTrigger asChild>
           <Button
             variant="outline"
-            className="flex min-w-0 items-center gap-2 select-none"
+            // Shrinks on narrow phones, cutting the store name, so the
+            // header stays as wide as the screen
+            className="flex min-w-0 shrink items-center gap-2 select-none"
           >
             {isLoadingTenant ? (
               <Skeleton className="h-4 w-24 sm:w-40" />
@@ -82,10 +85,13 @@ export function AccountMenu() {
             )}
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onSelect={() => setIsChangingPassword(true)}>
-            <KeyRound />
-            <span>Trocar senha</span>
-          </DropdownMenuItem>
+          {/* The demo accounts keep their public password */}
+          {!isDemoStore() && (
+            <DropdownMenuItem onSelect={() => setIsChangingPassword(true)}>
+              <KeyRound />
+              <span>Trocar senha</span>
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem variant="destructive" onSelect={handleSignOut}>
             <LogOut />
             <span>Sair</span>

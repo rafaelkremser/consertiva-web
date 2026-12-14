@@ -13,6 +13,18 @@ O projeto parte do `pizza-shop`, um projeto de escola com React, shadcn e TanSta
 | # | Entrega | Status |
 |---|---|---|
 | F0 | Base do projeto: Vite, Tailwind, shadcn, React Router, testes, lint, variáveis de ambiente, layouts e a loja descoberta pelo subdomínio | Feito (primeiro commit) |
+| F1 | Cadastro da loja, login pelo subdomínio, renovação automática do token, sair e menu com o usuário e a loja | Feito ([PR #1](https://github.com/rafaelkremser/fastos-web/pull/1)) |
+| F2 | Clientes e aparelhos: lista com busca, cadastro, edição e exclusão conforme o papel | Feito ([PR #3](https://github.com/rafaelkremser/fastos-web/pull/3)) |
+| F3 | Ordens de serviço: lista com filtros, abertura, detalhes, status, itens, histórico, edição e técnico | Feito ([PR #4](https://github.com/rafaelkremser/fastos-web/pull/4)) |
+| F3.1 | Aviso ao cliente: marca e filtro na lista, registrar aviso na OS, atalho de WhatsApp com mensagem pronta | Feito (junto do F3, no [PR #4](https://github.com/rafaelkremser/fastos-web/pull/4)) |
+| F4 | Equipe: listar e criar usuários | Feito ([PR #5](https://github.com/rafaelkremser/fastos-web/pull/5)) |
+| F4.1 | Equipe: desativar, reativar e mudar o papel | Feito ([PR #10](https://github.com/rafaelkremser/fastos-web/pull/10)) |
+| F4.2 | Trocar a própria senha | Feito ([PR #11](https://github.com/rafaelkremser/fastos-web/pull/11)) |
+| F5 | Dashboard | Feito ([PR #6](https://github.com/rafaelkremser/fastos-web/pull/6)) |
+| F5.1 | Métricas por técnico e tempo em cada etapa, só para dono e administrador | Feito ([PR #7](https://github.com/rafaelkremser/fastos-web/pull/7)) |
+| F6 | Testes de ponta a ponta (Playwright) contra a API e um banco reais | Feito ([PR #8](https://github.com/rafaelkremser/fastos-web/pull/8)) |
+| F7 | Deploy: hospedagem da API e do front, domínio, e o checklist do primeiro deploy da API | **Em andamento**: domínio e Cloudflare prontos, arquivos do deploy no [PR #9](https://github.com/rafaelkremser/fastos-web/pull/9) e no [fastos-api #22](https://github.com/rafaelkremser/fastos-api/pull/22); falta a conta no Fly.io e publicar |
+| F8 | Loja demo para recrutadores: entrada com as três contas, aviso fixo e um tour guiado para cada papel | Feito (branch `feat/demo-tour`) |
 | F1 | Cadastro da loja, login pelo subdomínio, renovação automática do token, sair e menu com o usuário e a loja | Feito ([PR #1](https://github.com/rafaelkremser/consertiva-web/pull/1)) |
 | F2 | Clientes e aparelhos: lista com busca, cadastro, edição e exclusão conforme o papel | Feito ([PR #3](https://github.com/rafaelkremser/consertiva-web/pull/3)) |
 | F3 | Ordens de serviço: lista com filtros, abertura, detalhes, status, itens, histórico, edição e técnico | Feito ([PR #4](https://github.com/rafaelkremser/consertiva-web/pull/4)) |
@@ -187,6 +199,29 @@ Pedido do dono do projeto em 2026-10-30. Tudo só para dono e administrador: o t
   - a CSP não acusa nada.
 - **A API (Dockerfile, `fly.toml`, segredos) e o passo a passo** estão no `consertiva-api` (`docs/deploy.md`). O ensaio contra uma cópia do banco de produção passou.
 
+### F8: loja demo para recrutadores
+
+Pedido do dono do projeto em 2026-12-14: deixar a Consertiva no ar para recrutadores testarem sem instalar nada. A loja `demo` fica no mesmo deploy das lojas de verdade, e a API a recria todo dia às 4h (A14).
+
+- **A demo é a loja `demo`,** reconhecida pelo endereço, sem variável de build. As outras lojas não mudam em nada.
+- **Entrada:** no lugar do login, três cartões (dono, técnico e atendente), cada um com o nome, o que o papel faz e o e-mail. Um clique entra com a senha pública, `consertiva-demo`, que a página também mostra. O cadastro e o "Acessar sua loja" do site público levam até ela.
+- **Aviso fixo no topo:** "Ambiente de demonstração. Os dados são fictícios e são recriados todo dia às 4h. Não use dados reais.", com os botões **Tour** e **Ver o código**.
+- **Escondido na demo,** como a API também recusa: o "Trocar senha", o menu de papel e de desativação das três contas, e o "Abrir WhatsApp", que abriria conversa com números fictícios.
+- **Tour com balões,** em `src/demo/tour/`:
+  - **um roteiro por papel:** dono em 13 passos, técnico em 7, atendente em 9. O último passo de cada um entra com o papel seguinte, e o tour dele começa;
+  - **atravessa as telas:** cada passo diz a página, ou como achá-la pelos dados do dia (a primeira OS "Pronta", a última aberta), e o alvo, marcado com `data-tour`. O tour leva até a página, espera o alvo aparecer por até 6 segundos e, se não aparecer, mostra um texto alternativo;
+  - **o visitante faz de verdade:** o passo que pede uma ação só avança quando ela dá certo, pelo `MutationCache` do TanStack Query. As mutações do roteiro têm `mutationKey`, em `src/lib/mutation-keys.ts`. Outros passos avançam pelo "Próximo" ou quando o visitante abre a página pedida;
+  - **não atrapalha:** o balão não é modal e o resto da página continua clicável. Ele some enquanto um diálogo ou menu está aberto, desce para o canto quando o alvo é mais alto que a tela (um formulário no celular) ou some da página, e o "Pular" ou o "X" estão sempre à mão;
+  - **começa sozinho** na primeira entrada de cada papel e volta pelo botão **Tour**. O passo atual fica no `sessionStorage`, e os papéis já vistos, no `localStorage`.
+- **Testes:**
+  - Vitest: o motor do tour (espera, texto alternativo, avanço por ação e por página, diálogos, balão no canto, troca de papel), a loja guardada, e um teste que confere que todo alvo e toda `mutationKey` dos roteiros existem no código;
+  - Playwright, com a demo recriada pelo comando da API antes de cada teste: a entrada, os três tours encadeados no computador, e o tour da atendente na largura de celular, sem nada passando da tela.
+- **Testado à mão,** com a API e um branch temporário: os três tours do começo ao fim, no computador e no celular, no tema escuro.
+- **Encontrado no teste e corrigido:**
+  - o realce em volta do alvo não aparecia: a sombra escrita no `style` apagava o contorno, e o escurecimento de 40% some no tema escuro. Agora o contorno é um `outline`, e o escurecimento é maior no tema escuro;
+  - depois de salvar, a tela às vezes abre outra página (a OS nova abre a própria OS), e o passo seguinte ia para a página dele antes disso, ficando para trás. O tour agora espera um instante antes de seguir;
+  - no celular, o botão da conta no cabeçalho não encolhia e passava da tela com nomes de loja compridos, como "Loja Demonstração". Agora ele encolhe e corta o nome.
+
 ## Mudanças na API
 
 | # | Mudança | Precisa para | Status |
@@ -198,6 +233,13 @@ Pedido do dono do projeto em 2026-10-30. Tudo só para dono e administrador: o t
 | A5 | Código de erro nas respostas, para o front não depender do texto da mensagem | Opcional: hoje o cadastro separa "endereço em uso" de "e-mail em uso" pelo texto do 409 | Pendente |
 | A6 | Excluir cliente ou aparelho com OS responde 409, e não 500; excluir cliente sem OS leva os aparelhos junto | F2: sem isso, excluir quase qualquer cliente dava erro | Feito ([consertiva-api #15](https://github.com/rafaelkremser/consertiva-api/pull/15)) |
 | A7 | Rota pública que diz se uma loja existe (`GET /tenants/:slug`, com o nome da loja; 404 se não existe), com limite de tentativas | Login e "Acessar sua loja" avisarem "Loja não encontrada" e o login mostrar o nome da loja. Adiado: não é prioridade agora | Pendente |
+| A8 | Editar a OS não aceitar `technicianId`: hoje o técnico (que pode editar) consegue se atribuir por ali, sem passar pela rota de atribuição, que é só de dono e administrador, e sem registro no histórico | Fechar a brecha de papéis; o front já não envia esse campo | Feito ([fastos-api #22](https://github.com/rafaelkremser/fastos-api/pull/22)) |
+| A10 | E-mail sem diferença entre maiúsculas e minúsculas: guardar em minúsculas no cadastro da loja, na criação de usuário e no login, convertendo os que já existem | Hoje "Ana@loja.com" e "ana@loja.com" são duas pessoas, e o login só entra com o e-mail escrito igual ao cadastro | Feito na API (branch `feat/email-case` do `fastos-api`); o front não muda |
+| A11 | Trocar a própria senha | Hoje a senha é a que o dono ou administrador definiu, e a pessoa não consegue trocá-la | Feito ([fastos-api #26](https://github.com/rafaelkremser/fastos-api/pull/26)); tela no F4.2 |
+| A12 | Desativar um usuário e mudar o papel dele | Hoje não há como tirar alguém da loja; a tela da equipe já mostra "Inativo" | Feito ([fastos-api #25](https://github.com/rafaelkremser/fastos-api/pull/25)); tela no F4.1 |
+| A13 | Métricas por técnico (`GET /metrics/technicians`) e tempo em cada etapa (`GET /metrics/stage-times`), só para dono e administrador | F5.1 | Feito ([fastos-api #21](https://github.com/rafaelkremser/fastos-api/pull/21)) |
+| A14 | Loja demo: `demo` reservado, recriada todo dia às 4h pela própria API, as três contas travadas (senha, papel e desativação) e limites de gravação por IP | F8 | Feito na API (branch `feat/demo-store` do `consertiva-api`) |
+| A9 | Aviso ao cliente: a OS guarda quando a loja avisou o cliente, mudar o status apaga, `POST /service-orders/:id/notices` registra (com canal e observação, no histórico) e a lista filtra `needsCustomerNotice` | F3.1: marca "Avisar cliente", filtro "Precisa avisar", botão de registrar aviso e atalho de WhatsApp | Feito ([fastos-api #19](https://github.com/rafaelkremser/fastos-api/pull/19)); front no F3.1 |
 | A8 | Editar a OS não aceitar `technicianId`: hoje o técnico (que pode editar) consegue se atribuir por ali, sem passar pela rota de atribuição, que é só de dono e administrador, e sem registro no histórico | Fechar a brecha de papéis; o front já não envia esse campo | Feito ([consertiva-api #22](https://github.com/rafaelkremser/consertiva-api/pull/22)) |
 | A10 | E-mail sem diferença entre maiúsculas e minúsculas: guardar em minúsculas no cadastro da loja, na criação de usuário e no login, convertendo os que já existem | Hoje "Ana@loja.com" e "ana@loja.com" são duas pessoas, e o login só entra com o e-mail escrito igual ao cadastro | Feito ([consertiva-api #27](https://github.com/rafaelkremser/consertiva-api/pull/27)); o front não muda, e o roadmap registrou no [PR #12](https://github.com/rafaelkremser/consertiva-web/pull/12) |
 | A11 | Trocar a própria senha | Hoje a senha é a que o dono ou administrador definiu, e a pessoa não consegue trocá-la | Feito ([consertiva-api #26](https://github.com/rafaelkremser/consertiva-api/pull/26)); tela no F4.2 |
@@ -275,4 +317,8 @@ Pedido do dono do projeto em 2026-10-30. Tudo só para dono e administrador: o t
 | 2026-10-28 | O rodapé dos itens mostra o valor que vale no total (final, orçamento ou soma dos itens) | É a regra da API; sem isso, o total parece uma soma errada | Calcular o total no front |
 | 2026-10-28 | Datas sem hora (previsão, garantia) mostradas em UTC | A API guarda o dia à meia-noite UTC; no fuso do Brasil ele apareceria como o dia anterior | Mandar a data com fuso |
 | 2026-10-28 | Tipos de aparelho numa lista do front (Celular, Tablet, Notebook...), com o código salvo em inglês | A API aceita qualquer texto; a lista padroniza sem mudar a API, e um tipo desconhecido aparece como foi salvo | Tipo como enum na API |
+| 2026-12-14 | A demo é reconhecida pelo endereço da loja (`demo`) | Um build só para todas as lojas, e nenhuma loja de verdade muda | Variável de build `VITE_DEMO_MODE`; um deploy à parte |
+| 2026-12-14 | Tour próprio, com o Popover do Radix, em vez do driver.js | O driver.js cobre a página com uma camada que briga com os diálogos do Radix, que prendem o foco e fecham com clique fora, e não sabe esperar uma página carregar nem avançar quando uma ação dá certo. O Popover já faz parte do projeto, então nada entra no build | driver.js (MIT, uns 5 kB), previsto no plano; react-joyride |
+| 2026-12-14 | O tour avança quando a ação dá certo, ouvindo o `MutationCache` | O visitante faz a ação de verdade, e o tour não precisa mexer nas telas: basta a `mutationKey` | Só botões "Próximo"; um evento próprio em cada tela |
+| 2026-12-14 | Na demo, esconder o que a API recusa para as três contas, e o WhatsApp | Os visitantes dividem as contas; o WhatsApp abriria conversa com números fictícios | Mostrar e tratar o 403 |
 | 2026-12-14 | Repositórios renomeados para `consertiva-api` e `consertiva-web` | O produto se chama Consertiva desde 2026-10-31, e os repositórios ficam à vista de quem avalia o projeto. O GitHub redireciona os endereços antigos, inclusive os dos PRs | Manter `fastos-api` e `fastos-web` |
