@@ -24,7 +24,12 @@ export function CustomerServiceOrders({ customerId }: { customerId: string }) {
           Ordens de serviço
         </h2>
 
-        <Button variant="outline" size="sm" asChild>
+        <Button
+          variant="outline"
+          size="sm"
+          asChild
+          data-tour="customer-new-order"
+        >
           <Link to={`/service-orders/new?customerId=${customerId}`}>
             <Plus className="size-4" />
             Abrir OS

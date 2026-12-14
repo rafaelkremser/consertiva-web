@@ -26,6 +26,7 @@ import {
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { DEVICE_TYPES, getDeviceTypeLabel } from '@/lib/device-types'
+import { MUTATION_KEYS } from '@/lib/mutation-keys'
 
 const deviceForm = z.object({
   type: z.string().min(1, 'Escolha o tipo do aparelho.'),
@@ -103,6 +104,7 @@ function DeviceDialogContent({
   })
 
   const { mutateAsync: saveDevice } = useMutation({
+    mutationKey: [device ? 'edit-device' : MUTATION_KEYS.createDevice],
     mutationFn: (body: DeviceBody) =>
       device
         ? editDevice({ deviceId: device.id, body })

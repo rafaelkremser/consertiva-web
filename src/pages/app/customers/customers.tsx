@@ -59,7 +59,7 @@ export function Customers() {
 
           <Dialog open={isCreating} onOpenChange={setIsCreating}>
             <DialogTrigger asChild>
-              <Button>
+              <Button data-tour="new-customer">
                 <Plus className="size-4" />
                 Novo cliente
               </Button>

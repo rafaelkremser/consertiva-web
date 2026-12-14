@@ -13,6 +13,17 @@ import { makeUser } from '../../../../test/factories'
 import { renderWithProviders } from '../../../../test/render-with-providers'
 import { Team } from './team'
 
+const tenant = vi.hoisted(() => ({ slug: null as string | null }))
+
+vi.mock('@/lib/tenant', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/tenant')>()),
+  getCurrentTenantSlug: () => tenant.slug,
+}))
+
+afterEach(() => {
+  tenant.slug = null
+})
+
 vi.mock('@/api/change-user-role', () => ({ changeUserRole: vi.fn() }))
 vi.mock('@/api/create-user', () => ({ createUser: vi.fn() }))
 vi.mock('@/api/set-user-active', () => ({ setUserActive: vi.fn() }))
@@ -284,5 +295,38 @@ describe('Team', () => {
         await screen.findByText('Ana Antiga voltou a ter acesso à loja.'),
       ).toBeInTheDocument()
     })
+  })
+
+  it('should not offer to change the demo accounts, but others yes', async () => {
+    tenant.slug = 'demo'
+    vi.mocked(fetchUsers).mockResolvedValue([
+      makeUser({
+        id: 'u1',
+        name: 'Marina Duarte',
+        email: 'dono@demo.consertiva.test',
+      }),
+      makeUser({
+        id: 't1',
+        name: 'Diego Ramos',
+        email: 'tecnico@demo.consertiva.test',
+        role: 'TECHNICIAN',
+      }),
+      makeUser({
+        id: 't2',
+        name: 'Visitante Técnico',
+        email: 'visitante@exemplo.test',
+        role: 'TECHNICIAN',
+      }),
+    ])
+    renderAs('OWNER')
+
+    await screen.findByText('Diego Ramos')
+
+    expect(
+      screen.queryByRole('button', { name: 'Ações para Diego Ramos' }),
+    ).toBeNull()
+    expect(
+      screen.getByRole('button', { name: 'Ações para Visitante Técnico' }),
+    ).toBeInTheDocument()
   })
 })

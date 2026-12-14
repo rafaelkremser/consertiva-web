@@ -13,6 +13,8 @@ import { PageTitle } from '@/components/page-title'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { isDemoStore } from '@/demo/demo'
+import { DemoSignIn } from '@/demo/demo-sign-in'
 import { useSession } from '@/hooks/use-session'
 import { startSession } from '@/lib/session'
 import { getCurrentTenantSlug, getPublicSiteUrl } from '@/lib/tenant'
@@ -58,6 +60,11 @@ export function SignIn() {
 
   if (isSignedIn) {
     return <Navigate to="/" replace />
+  }
+
+  // The demo store signs in with its public accounts, one click per role
+  if (isDemoStore()) {
+    return <DemoSignIn />
   }
 
   async function handleSignIn(data: SignInForm) {

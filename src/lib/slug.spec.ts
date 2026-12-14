@@ -33,6 +33,7 @@ describe('hasValidSlugFormat', () => {
 describe('isReservedSlug', () => {
   it('should flag subdomains the platform keeps', () => {
     expect(isReservedSlug('api')).toBe(true)
+    expect(isReservedSlug('demo')).toBe(true)
     expect(isReservedSlug('loja-a')).toBe(false)
   })
 })

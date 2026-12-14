@@ -16,6 +16,7 @@ import { useCurrentUser } from '@/hooks/use-current-user'
 import { useTeam } from '@/hooks/use-team'
 import { formatDate } from '@/lib/format'
 import { canCreateUsers } from '@/lib/permissions'
+import { isDemoAccountEmail, isDemoStore } from '@/demo/demo'
 import { canManageUser, ROLE_LABELS } from '@/lib/roles'
 
 import { TeamMemberActions } from './team-member-actions'
@@ -49,7 +50,7 @@ export function Team() {
           )}
         </div>
 
-        <div className="rounded-md border">
+        <div data-tour="team-table" className="rounded-md border">
           <Table>
             <TableHeader>
               <TableRow>
@@ -109,12 +110,14 @@ export function Team() {
                   </TableCell>
                   {isManager && (
                     <TableCell>
-                      {canManageUser(currentUser, user) && (
-                        <TeamMemberActions
-                          user={user}
-                          managerRole={currentUser?.role}
-                        />
-                      )}
+                      {/* The API keeps the demo accounts as they are */}
+                      {canManageUser(currentUser, user) &&
+                        !(isDemoStore() && isDemoAccountEmail(user.email)) && (
+                          <TeamMemberActions
+                            user={user}
+                            managerRole={currentUser?.role}
+                          />
+                        )}
                     </TableCell>
                   )}
                 </TableRow>

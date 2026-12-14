@@ -14,6 +14,17 @@ vi.mock('@/api/change-password', () => ({ changePassword: vi.fn() }))
 vi.mock('@/api/get-tenant', () => ({ getTenant: vi.fn() }))
 vi.mock('@/api/get-user', () => ({ getUser: vi.fn() }))
 
+const tenant = vi.hoisted(() => ({ slug: null as string | null }))
+
+vi.mock('@/lib/tenant', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/tenant')>()),
+  getCurrentTenantSlug: () => tenant.slug,
+}))
+
+afterEach(() => {
+  tenant.slug = null
+})
+
 beforeEach(() => {
   vi.mocked(getTenant).mockResolvedValue({
     id: 'loja-1',
@@ -77,5 +88,18 @@ describe('AccountMenu', () => {
       await dialog.findByText('A senha atual está incorreta.'),
     ).toBeInTheDocument()
     expect(screen.getByRole('dialog')).toBeInTheDocument()
+  })
+
+  it('should keep the demo accounts with their public password', async () => {
+    tenant.slug = 'demo'
+    const user = userEvent.setup()
+    renderWithProviders(<AccountMenu />)
+
+    await user.click(
+      await screen.findByRole('button', { name: /Oficina Demo/ }),
+    )
+
+    expect(screen.getByRole('menuitem', { name: 'Sair' })).toBeInTheDocument()
+    expect(screen.queryByRole('menuitem', { name: 'Trocar senha' })).toBeNull()
   })
 })

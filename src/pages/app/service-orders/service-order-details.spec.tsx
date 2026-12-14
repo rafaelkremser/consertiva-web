@@ -17,6 +17,17 @@ import { makeServiceOrder, makeUser } from '../../../../test/factories'
 import { renderWithProviders } from '../../../../test/render-with-providers'
 import { ServiceOrderDetails } from './service-order-details'
 
+const tenant = vi.hoisted(() => ({ slug: null as string | null }))
+
+vi.mock('@/lib/tenant', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/tenant')>()),
+  getCurrentTenantSlug: () => tenant.slug,
+}))
+
+afterEach(() => {
+  tenant.slug = null
+})
+
 vi.mock('@/api/change-service-order-status', () => ({
   changeServiceOrderStatus: vi.fn(),
 }))
@@ -289,5 +300,21 @@ describe('Service Order Details', () => {
     expect(
       screen.queryByRole('region', { name: 'Aviso ao cliente' }),
     ).toBeNull()
+  })
+
+  it('should leave WhatsApp out of the demo store, whose phones are made up', async () => {
+    tenant.slug = 'demo'
+    vi.mocked(getServiceOrder).mockResolvedValue(ready)
+    renderAs('RECEPTIONIST')
+
+    const callout = within(
+      await screen.findByRole('region', { name: 'Aviso ao cliente' }),
+    )
+    await screen.findByText('Maria Souza')
+
+    expect(
+      callout.getByRole('button', { name: 'Registrar aviso' }),
+    ).toBeInTheDocument()
+    expect(callout.queryByRole('link', { name: 'Abrir WhatsApp' })).toBeNull()
   })
 })

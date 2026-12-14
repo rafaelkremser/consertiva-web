@@ -1,6 +1,9 @@
 import { Navigate, Outlet } from 'react-router'
 
 import { Header } from '@/components/header'
+import { isDemoStore } from '@/demo/demo'
+import { DemoBanner } from '@/demo/demo-banner'
+import { DemoTour } from '@/demo/tour/demo-tour'
 import { useSession } from '@/hooks/use-session'
 
 export function AppLayout() {
@@ -14,11 +17,14 @@ export function AppLayout() {
 
   return (
     <div className="flex min-h-screen flex-col antialiased">
+      {isDemoStore() && <DemoBanner />}
       <Header />
 
       <div className="flex flex-1 flex-col gap-4 p-8 pt-6">
         <Outlet />
       </div>
+
+      {isDemoStore() && <DemoTour />}
     </div>
   )
 }

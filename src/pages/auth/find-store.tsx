@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { hasValidSlugFormat } from '@/lib/slug'
+import { getDemoStoreUrl } from '@/demo/demo'
 import { getTenantUrl } from '@/lib/tenant'
 
 const findStoreForm = z.object({
@@ -78,6 +79,13 @@ export function FindStore() {
             <Link to="/sign-up" className="underline">
               Cadastre sua loja
             </Link>
+          </p>
+
+          <p className="text-center text-xs text-muted-foreground">
+            Só quer conhecer?{' '}
+            <a href={getDemoStoreUrl()} className="underline">
+              Veja a loja de demonstração
+            </a>
           </p>
         </div>
       </div>

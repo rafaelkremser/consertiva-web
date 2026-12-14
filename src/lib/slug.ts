@@ -25,6 +25,8 @@ const RESERVED = new Set([
   'dashboard',
   'dev',
   'staging',
+  // The public demo store (src/demo)
+  'demo',
 ])
 
 export function hasValidSlugFormat(slug: string) {

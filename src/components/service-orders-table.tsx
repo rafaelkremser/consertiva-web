@@ -70,11 +70,12 @@ export function ServiceOrdersTable({
             </TableRow>
           )}
 
-          {serviceOrders?.map((serviceOrder) => (
+          {serviceOrders?.map((serviceOrder, index) => (
             <TableRow key={serviceOrder.id}>
               <TableCell className="font-medium">
                 <Link
                   to={`/service-orders/${serviceOrder.id}`}
+                  data-tour={index === 0 ? 'first-order' : undefined}
                   className="font-mono hover:underline"
                 >
                   {serviceOrder.number}

@@ -31,6 +31,7 @@ import { describeDevice } from '@/lib/device-types'
 import { formatPhone } from '@/lib/format'
 import { SERVICE_ORDER_PRIORITIES } from '@/lib/service-order'
 import { cn } from '@/lib/utils'
+import { MUTATION_KEYS } from '@/lib/mutation-keys'
 
 import { DeviceDialog } from '../customers/device-dialog'
 
@@ -58,7 +59,7 @@ export function NewServiceOrder() {
   return (
     <>
       <PageTitle title="Nova OS" />
-      <div className="flex max-w-3xl flex-col gap-6">
+      <div data-tour="new-order-form" className="flex max-w-3xl flex-col gap-6">
         <div className="space-y-2">
           <Link
             to="/service-orders"
@@ -195,6 +196,7 @@ function ServiceOrderDetailsForm({
   })
 
   const { mutateAsync: createServiceOrderFn } = useMutation({
+    mutationKey: [MUTATION_KEYS.createServiceOrder],
     mutationFn: createServiceOrder,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['service-orders'] })

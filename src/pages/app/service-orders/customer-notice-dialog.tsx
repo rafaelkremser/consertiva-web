@@ -24,6 +24,7 @@ import {
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { NOTICE_CHANNELS } from '@/lib/customer-notice'
+import { MUTATION_KEYS } from '@/lib/mutation-keys'
 
 import { updateServiceOrderCache } from './service-order-cache'
 
@@ -68,6 +69,7 @@ function CustomerNoticeDialogContent({
   })
 
   const { mutateAsync: registerNotice } = useMutation({
+    mutationKey: [MUTATION_KEYS.registerCustomerNotice],
     mutationFn: registerCustomerNotice,
     onSuccess: (updated) => updateServiceOrderCache(queryClient, updated),
   })
