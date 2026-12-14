@@ -4,9 +4,9 @@ O projeto parte do `pizza-shop`, um projeto de escola com React, shadcn e TanSta
 
 ## Como usar este documento
 
-- Cada etapa é feita numa branch curta, com squash merge na `main`.
-- O PR de cada etapa atualiza este arquivo: o status, o link do PR e as decisões tomadas.
-- O que depende da API fica em "Mudanças na API". Cada mudança vira um PR no `consertiva-api`, feito antes da etapa que precisa dela.
+- Cada etapa é commitada direto na `main`, sem branch nem PR. Até 2026-12-14, cada uma teve uma branch curta e um PR, que as tabelas citam.
+- O commit de cada etapa atualiza este arquivo: o status, o commit e as decisões tomadas.
+- O que depende da API fica em "Mudanças na API". Cada mudança vira um commit no `consertiva-api`, feito antes da etapa que precisa dela.
 
 ## Etapas
 
@@ -305,3 +305,4 @@ Pedido do dono do projeto em 2026-12-14: deixar a Consertiva no ar para recrutad
 | 2026-12-14 | O tour avança quando a ação dá certo, ouvindo o `MutationCache` | O visitante faz a ação de verdade, e o tour não precisa mexer nas telas: basta a `mutationKey` | Só botões "Próximo"; um evento próprio em cada tela |
 | 2026-12-14 | Na demo, esconder o que a API recusa para as três contas, e o WhatsApp | Os visitantes dividem as contas; o WhatsApp abriria conversa com números fictícios | Mostrar e tratar o 403 |
 | 2026-12-14 | Repositórios renomeados para `consertiva-api` e `consertiva-web` | O produto se chama Consertiva desde 2026-10-31, e os repositórios ficam à vista de quem avalia o projeto. O GitHub redireciona os endereços antigos, inclusive os dos PRs | Manter `fastos-api` e `fastos-web` |
+| 2026-12-14 | Commits direto na `main`, sem branch por tarefa nem PR | Pedido do dono do projeto, que trabalha sozinho: a branch e o PR só atrasavam. O deploy continua manual (`fly deploy` e `npm run deploy`), então um commit na `main` não vai sozinho para produção. A branch `dev` prevista para o primeiro deploy volta a ser decidida nele | Manter a branch curta e o PR por tarefa, o fluxo usado desde 2026-10-14 |
