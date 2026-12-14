@@ -1,6 +1,6 @@
 // Runs the end-to-end tests against the real API, on a database of their own:
 //
-//   1. builds the API in ../fastos-api (E2E_API_DIR changes it)
+//   1. builds the API in ../consertiva-api (E2E_API_DIR changes it)
 //   2. creates a temporary Neon branch from dev (E2E_NEON_PARENT changes it).
 //      It expires in two hours, in case this script stops before deleting it
 //   3. applies the API's migrations to the branch
@@ -18,7 +18,7 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 
 const webDir = path.resolve(import.meta.dirname, '..')
-const apiDir = process.env.E2E_API_DIR ?? path.resolve(webDir, '../fastos-api')
+const apiDir = process.env.E2E_API_DIR ?? path.resolve(webDir, '../consertiva-api')
 const parent = process.env.E2E_NEON_PARENT ?? 'dev'
 const branch = `e2e-${new Date().toISOString().replace(/\D/g, '').slice(0, 14)}`
 const expiresAt = new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString()
