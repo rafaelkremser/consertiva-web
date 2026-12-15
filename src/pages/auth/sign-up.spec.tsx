@@ -97,6 +97,36 @@ describe('Sign Up', () => {
     expect(assign).not.toHaveBeenCalled()
   })
 
+  it("should send the store's phone with digits only", async () => {
+    vi.mocked(registerTenant).mockResolvedValue({
+      name: 'Loja A',
+      slug: 'loja-a',
+      isActive: false,
+    })
+    renderWithProviders(<SignUp />)
+
+    await fillForm({
+      ...validForm,
+      'Telefone da loja (opcional)': '1134567890',
+    })
+
+    expect(registerTenant).toHaveBeenCalledWith(
+      expect.objectContaining({ tenantPhone: '1134567890' }),
+      expect.anything(),
+    )
+  })
+
+  it("should not send the store's phone when it is incomplete", async () => {
+    renderWithProviders(<SignUp />)
+
+    await fillForm({ ...validForm, 'Telefone da loja (opcional)': '113456' })
+
+    expect(
+      await screen.findByText('Informe o telefone completo, com DDD.'),
+    ).toBeInTheDocument()
+    expect(registerTenant).not.toHaveBeenCalled()
+  })
+
   it("should send the owner to the store's sign-in when approval is automatic", async () => {
     vi.mocked(registerTenant).mockResolvedValue({
       name: 'Loja A',

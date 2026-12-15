@@ -48,16 +48,33 @@ describe('Customer Dialog', () => {
     expect(onSaved).toHaveBeenCalledWith(saved)
   })
 
-  it('should ask for the area code', async () => {
+  it('should show the phone formatted as it is typed', async () => {
+    const user = userEvent.setup()
     renderDialog()
 
-    await fill('Maria Souza', '98765-4321')
+    await user.type(screen.getByLabelText('Telefone'), '11987654321')
+    await user.type(screen.getByLabelText('Outro telefone'), '1134567890')
 
-    expect(
-      await screen.findByText('Informe o telefone com DDD.'),
-    ).toBeInTheDocument()
-    expect(createCustomer).not.toHaveBeenCalled()
+    expect(screen.getByLabelText('Telefone')).toHaveValue('(11) 98765-4321')
+    expect(screen.getByLabelText('Outro telefone')).toHaveValue(
+      '(11) 3456-7890',
+    )
   })
+
+  // Without the area code; a mobile missing a digit
+  it.each(['98765-4321', '1198765432'])(
+    'should ask for the whole phone when it is %s',
+    async (phone) => {
+      renderDialog()
+
+      await fill('Maria Souza', phone)
+
+      expect(
+        await screen.findByText('Informe o telefone completo, com DDD.'),
+      ).toBeInTheDocument()
+      expect(createCustomer).not.toHaveBeenCalled()
+    },
+  )
 
   it('should point at the phone when another customer has it', async () => {
     vi.mocked(createCustomer).mockRejectedValue(apiError(409))

@@ -10,9 +10,12 @@ import { z } from '@/lib/zod'
 import { registerTenant } from '@/api/register-tenant'
 import { FormError } from '@/components/form-error'
 import { PageTitle } from '@/components/page-title'
+import { PhoneInput } from '@/components/phone-input'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { onlyDigits } from '@/lib/format'
+import { isCompletePhone } from '@/lib/phone'
 import { hasValidSlugFormat, isReservedSlug, slugify } from '@/lib/slug'
 import { getDemoStoreUrl } from '@/demo/demo'
 import { getTenantUrl } from '@/lib/tenant'
@@ -34,7 +37,14 @@ const signUpForm = z.object({
       'Esse endereço é reservado. Escolha outro.',
     ),
   tenantEmail: z.email('Informe um e-mail válido.'),
-  tenantPhone: z.string().trim(),
+  // Digits only, like a customer's phone
+  tenantPhone: z
+    .string()
+    .transform(onlyDigits)
+    .refine(
+      (phone) => phone === '' || isCompletePhone(phone),
+      'Informe o telefone completo, com DDD.',
+    ),
   ownerName: z.string().trim().min(2, 'Informe o seu nome.'),
   ownerEmail: z.email('Informe um e-mail válido.'),
   ownerPassword: z
@@ -193,11 +203,14 @@ export function SignUp() {
 
               <div className="space-y-2">
                 <Label htmlFor="tenantPhone">Telefone da loja (opcional)</Label>
-                <Input
+                <PhoneInput
                   id="tenantPhone"
-                  type="tel"
+                  placeholder="(11) 3456-7890"
+                  autoComplete="tel-national"
+                  aria-invalid={!!errors.tenantPhone}
                   {...register('tenantPhone')}
                 />
+                <FormError message={errors.tenantPhone?.message} />
               </div>
             </div>
 

@@ -8,6 +8,7 @@ import { createCustomer } from '@/api/create-customer'
 import { editCustomer } from '@/api/edit-customer'
 import type { Customer, CustomerBody } from '@/api/types'
 import { FormField } from '@/components/form-field'
+import { PhoneInput } from '@/components/phone-input'
 import { Button } from '@/components/ui/button'
 import {
   DialogContent,
@@ -21,10 +22,9 @@ import { Textarea } from '@/components/ui/textarea'
 import { getErrorStatus } from '@/lib/api-error'
 import { formatPhone, onlyDigits } from '@/lib/format'
 import { MUTATION_KEYS } from '@/lib/mutation-keys'
+import { isCompletePhone } from '@/lib/phone'
 
-function hasAreaCode(phone: string) {
-  return phone.length === 10 || phone.length === 11
-}
+const INCOMPLETE_PHONE = 'Informe o telefone completo, com DDD.'
 
 // Phones are sent with digits only, so the same number typed with or without
 // punctuation is the same number for the API's duplicate check
@@ -33,13 +33,13 @@ const customerForm = z.object({
   phone: z
     .string()
     .transform(onlyDigits)
-    .refine(hasAreaCode, 'Informe o telefone com DDD.'),
+    .refine(isCompletePhone, INCOMPLETE_PHONE),
   phone2: z
     .string()
     .transform(onlyDigits)
     .refine(
-      (phone) => phone === '' || hasAreaCode(phone),
-      'Informe o telefone com DDD.',
+      (phone) => phone === '' || isCompletePhone(phone),
+      INCOMPLETE_PHONE,
     ),
   email: z.union([z.literal(''), z.email('Informe um e-mail válido.')]),
   document: z.string().trim(),
@@ -179,10 +179,10 @@ function CustomerDialogContent({ customer, onSaved }: CustomerDialogProps) {
           htmlFor="phone"
           error={errors.phone?.message}
         >
-          <Input
+          <PhoneInput
             id="phone"
-            type="tel"
             placeholder="(11) 98765-4321"
+            autoComplete="off"
             aria-invalid={!!errors.phone}
             {...register('phone')}
           />
@@ -193,9 +193,10 @@ function CustomerDialogContent({ customer, onSaved }: CustomerDialogProps) {
           htmlFor="phone2"
           error={errors.phone2?.message}
         >
-          <Input
+          <PhoneInput
             id="phone2"
-            type="tel"
+            placeholder="(11) 3456-7890"
+            autoComplete="off"
             aria-invalid={!!errors.phone2}
             {...register('phone2')}
           />

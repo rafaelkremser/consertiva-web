@@ -25,6 +25,7 @@ O projeto parte do `pizza-shop`, um projeto de escola com React, shadcn e TanSta
 | F6 | Testes de ponta a ponta (Playwright) contra a API e um banco reais | Feito ([PR #8](https://github.com/rafaelkremser/consertiva-web/pull/8)) |
 | F7 | Deploy: hospedagem da API e do front, domínio, e o checklist do primeiro deploy da API | **Em andamento**: domínio e Cloudflare prontos, arquivos do deploy no [PR #9](https://github.com/rafaelkremser/consertiva-web/pull/9) e no [consertiva-api #22](https://github.com/rafaelkremser/consertiva-api/pull/22); falta a conta no Fly.io e publicar |
 | F8 | Loja demo para recrutadores: entrada com as três contas, aviso fixo e um tour guiado para cada papel | Feito ([PR #14](https://github.com/rafaelkremser/consertiva-web/pull/14)) |
+| F9 | Máscara nos campos de telefone: os dois do cliente e o da loja no cadastro | Feito em 2026-12-15 |
 
 ### F0: base do projeto
 
@@ -211,6 +212,29 @@ Pedido do dono do projeto em 2026-12-14: deixar a Consertiva no ar para recrutad
   - depois de salvar, a tela às vezes abre outra página (a OS nova abre a própria OS), e o passo seguinte ia para a página dele antes disso, ficando para trás. O tour agora espera um instante antes de seguir;
   - no celular, o botão da conta no cabeçalho não encolhia e passava da tela com nomes de loja compridos, como "Loja Demonstração". Agora ele encolhe e corta o nome.
 
+### F9: máscara de telefone
+
+Pedido do dono do projeto em 2026-12-15. Os três campos de telefone formatam o número enquanto ele é digitado: o telefone e o outro telefone do cliente, e o da loja no cadastro. O campo fica em `src/components/phone-input.tsx`, e a regra, em `src/lib/phone.ts`.
+
+- **O hífen fica no lugar desde o começo:**
+  - o número que começa com 9 depois do DDD é celular, "(11) 98765-4321";
+  - os outros são fixos, "(11) 3456-7890".
+- **O cursor não se perde:** digitando ou apagando no meio do número, ele continua depois dos mesmos dígitos. O Backspace e o Delete num parêntese ou num hífen apagam o dígito ao lado, em vez de parar no separador.
+- **Até 11 dígitos:** o que passa disso fica de fora, e um número completo não muda.
+- **Colar funciona,** com ou sem pontuação. O "+55" sai do número colado ou preenchido pelo navegador. Digitado, o 55 é o DDD.
+- **No celular abre o teclado de telefone.** Nos campos do cliente, o navegador não sugere o telefone de quem está usando.
+- **A validação ficou mais justa:**
+  - o celular precisa de 11 dígitos e o fixo de 10, então "(11) 98765-432" pede o número completo;
+  - o telefone da loja, que é opcional, passa a ser conferido e enviado só com os números, como o do cliente.
+- **Testes:**
+  - Vitest: a regra (digitar, apagar, colar, o limite e o cursor);
+  - Vitest: o campo com o react-hook-form;
+  - Vitest: as mensagens no cadastro do cliente e da loja.
+- **Testado à mão no Chromium:**
+  - digitar dígito por dígito, e o 12º dígito, que não entra;
+  - o Backspace depois do hífen e o Delete antes do parêntese;
+  - um número com "+55" inserido de uma vez, como faz o preenchimento automático.
+
 ## Mudanças na API
 
 | # | Mudança | Precisa para | Status |
@@ -305,4 +329,6 @@ Pedido do dono do projeto em 2026-12-14: deixar a Consertiva no ar para recrutad
 | 2026-12-14 | O tour avança quando a ação dá certo, ouvindo o `MutationCache` | O visitante faz a ação de verdade, e o tour não precisa mexer nas telas: basta a `mutationKey` | Só botões "Próximo"; um evento próprio em cada tela |
 | 2026-12-14 | Na demo, esconder o que a API recusa para as três contas, e o WhatsApp | Os visitantes dividem as contas; o WhatsApp abriria conversa com números fictícios | Mostrar e tratar o 403 |
 | 2026-12-14 | Repositórios renomeados para `consertiva-api` e `consertiva-web` | O produto se chama Consertiva desde 2026-10-31, e os repositórios ficam à vista de quem avalia o projeto. O GitHub redireciona os endereços antigos, inclusive os dos PRs | Manter `fastos-api` e `fastos-web` |
+| 2026-12-15 | Máscara de telefone feita no projeto, sem biblioteca | É um formato só, em umas cem linhas com testes, e o campo continua o `<Input>` do shadcn com o `register` do react-hook-form | react-imask, @react-input/mask, react-number-format |
+| 2026-12-15 | O celular é reconhecido pelo 9 depois do DDD, e não pela quantidade de dígitos | Assim o hífen não muda de lugar no último dígito. Desde 2016, todo celular do Brasil tem 9 dígitos e começa com 9, e nenhum fixo começa com 9 | Formatar pela quantidade de dígitos, "(11) 9876-5432" até chegar o 11º |
 | 2026-12-14 | Commits direto na `main`, sem branch por tarefa nem PR | Pedido do dono do projeto, que trabalha sozinho: a branch e o PR só atrasavam. O deploy continua manual (`fly deploy` e `npm run deploy`), então um commit na `main` não vai sozinho para produção. A branch `dev` prevista para o primeiro deploy volta a ser decidida nele | Manter a branch curta e o PR por tarefa, o fluxo usado desde 2026-10-14 |
