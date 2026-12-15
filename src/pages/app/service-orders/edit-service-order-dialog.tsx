@@ -38,10 +38,7 @@ const money = z
   )
 
 const editServiceOrderForm = z.object({
-  problemDescription: z
-    .string()
-    .trim()
-    .min(10, 'Descreva o problema com pelo menos 10 caracteres.'),
+  problemDescription: z.string().trim().min(1, 'Descreva o problema.'),
   diagnosis: z.string().trim(),
   solution: z.string().trim(),
   priority: z.enum(['LOW', 'NORMAL', 'HIGH', 'URGENT']),

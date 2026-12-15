@@ -73,6 +73,7 @@ describe('New Service Order', () => {
     ).toBeInTheDocument()
   })
 
+  // As short as the customer said it
   it('should open the order for the chosen device', async () => {
     vi.mocked(createServiceOrder).mockResolvedValue(
       makeServiceOrder({ id: 'so9', number: 9 }),
@@ -85,7 +86,7 @@ describe('New Service Order', () => {
     )
     await user.type(
       screen.getByLabelText('O que o cliente relatou'),
-      'Não liga, mesmo no carregador',
+      'Não liga',
     )
     await user.click(screen.getByRole('button', { name: 'Abrir OS' }))
 
@@ -93,7 +94,7 @@ describe('New Service Order', () => {
       {
         customerId: 'c1',
         deviceId: 'd1',
-        problemDescription: 'Não liga, mesmo no carregador',
+        problemDescription: 'Não liga',
         priority: 'NORMAL',
         estimatedDate: null,
         internalNotes: null,
@@ -103,18 +104,16 @@ describe('New Service Order', () => {
     expect(await screen.findByText('Página da OS')).toBeInTheDocument()
   })
 
-  it('should ask for the device and a real description', async () => {
+  it('should ask for the device and the problem', async () => {
     const user = userEvent.setup()
     renderPage('/service-orders/new?customerId=c1')
 
     await screen.findByText('Maria Souza')
-    await user.type(screen.getByLabelText('O que o cliente relatou'), 'quebrou')
+    await user.type(screen.getByLabelText('O que o cliente relatou'), '   ')
     await user.click(screen.getByRole('button', { name: 'Abrir OS' }))
 
     expect(await screen.findByText('Escolha o aparelho.')).toBeInTheDocument()
-    expect(
-      screen.getByText('Descreva o problema com pelo menos 10 caracteres.'),
-    ).toBeInTheDocument()
+    expect(screen.getByText('Descreva o problema.')).toBeInTheDocument()
     expect(createServiceOrder).not.toHaveBeenCalled()
   })
 
@@ -135,7 +134,7 @@ describe('New Service Order', () => {
     )
     await user.type(
       screen.getByLabelText('O que o cliente relatou'),
-      'Não liga, mesmo no carregador',
+      'Não liga',
     )
     await user.click(screen.getByRole('button', { name: 'Novo aparelho' }))
     const dialog = screen.getByRole('dialog')

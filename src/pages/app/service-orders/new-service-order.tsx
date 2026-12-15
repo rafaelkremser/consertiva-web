@@ -37,10 +37,7 @@ import { DeviceDialog } from '../customers/device-dialog'
 
 const serviceOrderForm = z.object({
   deviceId: z.string().min(1, 'Escolha o aparelho.'),
-  problemDescription: z
-    .string()
-    .trim()
-    .min(10, 'Descreva o problema com pelo menos 10 caracteres.'),
+  problemDescription: z.string().trim().min(1, 'Descreva o problema.'),
   priority: z.enum(['LOW', 'NORMAL', 'HIGH', 'URGENT']),
   estimatedDate: z.string(),
   internalNotes: z.string().trim(),
