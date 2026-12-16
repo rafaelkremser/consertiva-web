@@ -1,8 +1,9 @@
 # Headers that Cloudflare sends with every file of the site. connect-src
 # follows VITE_API_URL in .env.production. The cloudflareinsights hosts are
 # Cloudflare Web Analytics, which Cloudflare adds to the pages by itself: the
-# beacon script comes from static.cloudflareinsights.com and reports the visit
-# to cloudflareinsights.com
+# beacon script comes from static.cloudflareinsights.com. On this site it
+# reports the visit to /cdn-cgi/rum, on the site itself (self);
+# cloudflareinsights.com is where Cloudflare documents it can report as well
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

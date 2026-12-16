@@ -192,7 +192,7 @@ Pedido do dono do projeto em 2026-10-30. Tudo só para dono e administrador: o t
   - `consertiva.com.br`, as lojas pelo subdomínio e `demo.consertiva.com.br` abrem, com os cabeçalhos de segurança, e o `http://` leva ao `https://`;
   - as três contas da demo entram, e o tour de cada uma abre sozinho;
   - a API responde em `api.consertiva.com.br`, com o certificado emitido pelo Fly. Ela ficou em Ashburn, na Virgínia, e não em São Paulo, porque o Fly deixou de aceitar máquinas lá; o motivo está nas decisões do `consertiva-api`.
-  - A CSP só acusou o script do Web Analytics que o Cloudflare põe nas páginas (`static.cloudflareinsights.com`). O dono do projeto quis manter as estatísticas de visita, então a CSP libera esse script e o envio dele para `cloudflareinsights.com`, e passou a bloquear todo o resto.
+  - A CSP só acusou o script do Web Analytics que o Cloudflare põe nas páginas (`static.cloudflareinsights.com`). O dono do projeto quis manter as estatísticas de visita, então a CSP libera esse script e passou a bloquear todo o resto. Aqui o script manda a visita para `/cdn-cgi/rum`, no próprio site; a CSP também libera `cloudflareinsights.com`, o endereço que o Cloudflare indica para ele.
 
 ### F8: loja demo para recrutadores
 
