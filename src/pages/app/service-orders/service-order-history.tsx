@@ -44,7 +44,9 @@ export function ServiceOrderHistory({
 
   return (
     <section data-tour="history" className="space-y-2.5">
-      <h2 className="text-xl font-semibold tracking-tight">Histórico</h2>
+      <h2 className="title-dot text-xl font-semibold tracking-tight">
+        Histórico
+      </h2>
 
       {!history && <Skeleton className="h-16 w-full" />}
 

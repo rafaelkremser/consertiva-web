@@ -16,12 +16,17 @@ export function AppLayout() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col antialiased">
+    <div className="flex min-h-screen flex-col bg-frame antialiased">
       {isDemoStore() && <DemoBanner />}
-      <Header />
 
-      <div className="flex flex-1 flex-col gap-4 p-8 pt-6">
-        <Outlet />
+      {/* On wider screens the panel sits in a frame; a phone keeps the whole
+          width for the content */}
+      <div className="flex flex-1 flex-col bg-background sm:m-3 sm:rounded-2xl sm:border">
+        <Header />
+
+        <div className="flex flex-1 flex-col gap-4 p-8 pt-6">
+          <Outlet />
+        </div>
       </div>
 
       {isDemoStore() && <DemoTour />}

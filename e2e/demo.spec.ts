@@ -234,6 +234,10 @@ async function walkReceptionistTour(page: Page) {
 
   await step(page, 'Quem precisa de aviso', '5 de 9')
   await page.getByRole('button', { name: 'Precisa avisar' }).click()
+  // The list keeps showing the previous rows until the filtered ones arrive
+  await expect(page.getByRole('table').getByRole('row').nth(1)).toContainText(
+    'Avisar cliente',
+  )
 
   await step(page, 'Abra uma OS', '6 de 9')
   await firstOrder(page).click()

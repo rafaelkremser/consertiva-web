@@ -20,7 +20,7 @@ export function CustomerServiceOrders({ customerId }: { customerId: string }) {
   return (
     <section className="space-y-2.5">
       <div className="flex items-center justify-between gap-4">
-        <h2 className="text-xl font-semibold tracking-tight">
+        <h2 className="title-dot text-xl font-semibold tracking-tight">
           Ordens de serviço
         </h2>
 

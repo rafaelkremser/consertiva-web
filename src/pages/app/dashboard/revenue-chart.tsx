@@ -46,7 +46,7 @@ export function RevenueChart({ daily }: { daily: DailyDeliveredTotals[] }) {
       className="space-y-4 rounded-md border p-4"
     >
       <div>
-        <h2 id="revenue-chart-title" className="font-semibold">
+        <h2 id="revenue-chart-title" className="title-dot font-semibold">
           Faturamento nos últimos 30 dias
         </h2>
         <p className="text-sm text-muted-foreground">

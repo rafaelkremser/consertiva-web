@@ -14,7 +14,7 @@ export function StageTimes({ stages }: { stages: StageTime[] }) {
       className="space-y-3 rounded-md border p-4"
     >
       <div>
-        <h2 id="stage-times-title" className="font-semibold">
+        <h2 id="stage-times-title" className="title-dot font-semibold">
           Tempo em cada etapa
         </h2>
         <p className="text-sm text-muted-foreground">

@@ -9,7 +9,7 @@ export function Header() {
   return (
     <div className="border-b">
       <div className="flex h-16 items-center gap-3 px-4 sm:gap-6 sm:px-6">
-        <Wrench className="hidden size-6 sm:block" />
+        <Wrench className="hidden size-6 text-primary sm:block" />
 
         {/* The separator stretches to the full height by default; here it is
             a short line centered by the logo */}

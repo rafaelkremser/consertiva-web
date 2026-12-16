@@ -29,7 +29,7 @@ export function StatusBreakdown({ byStatus }: StatusBreakdownProps) {
       className="space-y-3 rounded-md border p-4"
     >
       <div>
-        <h2 id="status-breakdown-title" className="font-semibold">
+        <h2 id="status-breakdown-title" className="title-dot font-semibold">
           OS na loja
         </h2>
         <p className="text-sm text-muted-foreground">

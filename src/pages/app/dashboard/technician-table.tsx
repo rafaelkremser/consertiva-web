@@ -56,7 +56,7 @@ export function TechnicianTable({
       className="space-y-3 rounded-md border p-4"
     >
       <div>
-        <h2 id="technicians-title" className="font-semibold">
+        <h2 id="technicians-title" className="title-dot font-semibold">
           Por técnico
         </h2>
         <p className="text-sm text-muted-foreground">

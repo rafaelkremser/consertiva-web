@@ -26,6 +26,7 @@ O projeto parte do `pizza-shop`, um projeto de escola com React, shadcn e TanSta
 | F7 | Deploy: hospedagem da API e do front, domínio, e o checklist do primeiro deploy da API | Feito em 2026-12-16: no ar, com o front no Cloudflare e a API no Fly, em Ashburn, na Virgínia (arquivos do deploy no [PR #9](https://github.com/rafaelkremser/consertiva-web/pull/9) e no [consertiva-api #22](https://github.com/rafaelkremser/consertiva-api/pull/22)) |
 | F8 | Loja demo para recrutadores: entrada com as três contas, aviso fixo e um tour guiado para cada papel | Feito ([PR #14](https://github.com/rafaelkremser/consertiva-web/pull/14)) |
 | F9 | Máscara nos campos de telefone: os dois do cliente e o da loja no cadastro | Feito em 2026-12-15 |
+| F10 | Cor da marca: o violeta nos botões, no menu, no logo e no gráfico; a moldura em volta do painel; o ponto antes dos títulos | Feito em 2026-12-16 |
 
 ### F0: base do projeto
 
@@ -245,6 +246,28 @@ Pedido do dono do projeto em 2026-12-15. Os três campos de telefone formatam o 
   - o Backspace depois do hífen e o Delete antes do parêntese;
   - um número com "+55" inserido de uma vez, como faz o preenchimento automático.
 
+### F10: cor da marca e moldura
+
+Pedido do dono do projeto em 2026-12-16, depois de ver um layout no Dribbble: dar ao painel uma identidade visual. Uma prévia comparou o atual com azul, laranja e violeta, aplicados só no navegador, e ele escolheu o violeta, com a moldura e os pontos.
+
+- **O violeta é o `--primary`** (`src/index.css`), então entra sozinho em tudo que já usava a cor principal:
+  - os botões principais, do painel e do site público;
+  - o anel de foco;
+  - o contorno do tour;
+  - o aparelho escolhido na Nova OS.
+- **Os tons, conferidos pelo contraste:**
+  - no tema claro, `#7c3aed`, com texto quase branco no botão (5,5:1) e 5,7:1 sobre o fundo branco;
+  - no escuro, `#a78bfa`, com texto escuro (6,6:1) e 7,3:1 sobre o fundo, como o cinza claro que ele substitui;
+  - o laranja ficou de fora porque se confunde com os alertas ("Aguardando peças", "Avisar cliente" e a faixa da demo), e o azul porque mudava pouco e se confundia com "Em reparo".
+- **O item atual do menu** fica em violeta, sobre um fundo violeta a 10% (4,9:1 no claro, 6,5:1 no escuro). O logo, no cabeçalho e na tela de entrada, e o favicon também ficaram violeta; o favicon antes era quase preto e sumia nas abas escuras.
+- **O gráfico do Início** usa o mesmo violeta (`#7c3aed` no claro, `#8b5cf6` no escuro), conferido com o script da skill dataviz nos dois temas.
+- **A moldura:** em telas a partir de 640 px, o painel fica num cartão de cantos arredondados sobre um fundo cinza (`--frame`). No escuro, o fundo é mais escuro que o painel, com a borda. No celular, o conteúdo continua ocupando a largura toda.
+- **O ponto antes dos títulos** é o utilitário `title-dot`, nos títulos dos cartões do Início e nas seções do cliente e da OS. Os passos numerados da Nova OS e o balão do tour ficam sem.
+- **Testes:**
+  - Vitest, tipos, oxlint e os 10 do Playwright passam;
+  - o teste dos três tours falhou uma vez numa corrida antiga: a lista mantém as linhas anteriores enquanto busca a filtrada (`keepPreviousData`), e o teste clicava na primeira linha antes do filtro chegar. Agora ele espera a primeira linha mostrar "Avisar cliente".
+- **Conferido à mão** no painel do navegador, no tema claro e no escuro, e no celular, sem nada passando da tela.
+
 ## Mudanças na API
 
 | # | Mudança | Precisa para | Status |
@@ -349,3 +372,4 @@ Pedido do dono do projeto em 2026-12-15. Os três campos de telefone formatam o 
 | 2026-12-16 | O endereço da OS leva o número (`/service-orders/30`), e um endereço antigo, com o id, ainda abre e passa para o número | O número é o que a loja vê e fala com o cliente, e o subdomínio já diz qual é a loja. O site está no ar desde a véspera, então pode haver link guardado com o id | Manter o id no endereço; deixar de abrir os endereços antigos |
 | 2026-12-16 | Licença "todos os direitos reservados" (`LICENSE` e `"license": "UNLICENSED"`), com o código aberto para leitura e avaliação | O repositório é público para recrutadores avaliarem, mas a Consertiva é um produto, e uma licença aberta deixaria qualquer um usar o código num serviço concorrente | MIT ou outra licença aberta; nenhum arquivo de licença, que tem o mesmo efeito legal mas não diz nada a quem lê |
 | 2026-12-16 | As telas do README em `<picture>`, uma versão clara e uma escura, e o GIF do tour só no tema escuro | O GitHub mostra a versão do tema de quem lê. O GIF é um só porque são 11 quadros e 512 kB, e o tema escuro é o que mais aparece nas capturas do tour | Só imagens claras; um vídeo, que o GitHub só toca quando enviado pelo site, fora do repositório |
+| 2026-12-16 | Violeta como a cor da marca, no `--primary`, com uma moldura em volta do painel e um ponto antes dos títulos | Uma prévia com as três cores mostrou que o violeta não se confunde com nenhum sinal do app (status, atraso, aviso), e o dono do projeto o escolheu. Ficar no `--primary` faz a cor chegar a todo componente sem mudar cada um | Laranja, com mais cara de oficina, mas que exigiria mudar as cores de alerta; azul, que mudava pouco; manter o preto e branco do shadcn; o menu lateral do layout de referência, que sobra para quatro seções e pediria uma gaveta no celular |
