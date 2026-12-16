@@ -27,6 +27,7 @@ O projeto parte do `pizza-shop`, um projeto de escola com React, shadcn e TanSta
 | F8 | Loja demo para recrutadores: entrada com as três contas, aviso fixo e um tour guiado para cada papel | Feito ([PR #14](https://github.com/rafaelkremser/consertiva-web/pull/14)) |
 | F9 | Máscara nos campos de telefone: os dois do cliente e o da loja no cadastro | Feito em 2026-12-15 |
 | F10 | Cor da marca: o violeta nos botões, no menu, no logo e no gráfico; a moldura em volta do painel; o ponto antes dos títulos | Feito em 2026-12-16 |
+| F11 | Máscara nos campos de dinheiro, como nos apps de banco: o orçamento, o valor final e o desconto da OS, e o valor unitário do item | Feito em 2026-12-16 |
 
 ### F0: base do projeto
 
@@ -269,6 +270,26 @@ Pedido do dono do projeto em 2026-12-16, depois de ver um layout no Dribbble: da
 - **Conferido à mão** no painel do navegador, no tema claro e no escuro, e no celular, sem nada passando da tela.
 - **As telas e o GIF dos READMEs** foram refeitos com o violeta, nos dois repositórios, a partir de uma cópia limpa do commit e com a demo recriada antes de cada captura.
 
+### F11: máscara de dinheiro
+
+Pedido do dono do projeto em 2026-12-16: os campos de valor como nos apps de banco, com o número entrando da direita para a esquerda. É o padrão conhecido como "caixa eletrônico". A regra fica em `src/lib/money.ts` e o campo em `src/components/money-input.tsx`, no mesmo jeito da máscara de telefone (F9): sem biblioteca e sem controlar o campo, então o `register` do react-hook-form continua igual.
+
+- **Os quatro campos:** o orçamento, o valor final e o desconto, na edição da OS, e o valor unitário, no item.
+- **Cada dígito entra como centavo** e empurra os outros para a esquerda: 1, 5, 0, 0, 0 mostra "150,00". Digitar "150,00" inteiro também dá 150,00, porque a vírgula é ignorada.
+- **O Backspace tira o último dígito.** Apagar tudo esvazia o campo; o orçamento e o valor final vazios continuam sem valor.
+- **Um zero digitado é R$ 0,00,** para um valor final zero, como num conserto na garantia.
+- **O cursor fica sempre no fim,** onde entra o próximo dígito, mesmo com um clique no meio. Uma seleção continua valendo, então selecionar tudo e digitar troca o valor.
+- **Colar troca o valor** e lê do jeito que a pessoa escreveu: "R$ 1.234,56", "1234.5" e "1,234.56". Um número sem centavos, como "150" ou "1.500", é lido em reais. Um texto sem dígitos não muda nada.
+- **Até R$ 99.999.999,99,** o que cabe nas colunas `Decimal(10, 2)` do banco. O dígito além disso fica de fora.
+- **O "R$" aparece dentro do campo,** à esquerda, e saiu dos rótulos. No celular, abre o teclado só de números (`inputmode="numeric"`), sem vírgula, porque ela não faz falta.
+- **O form recebe o texto formatado** ("1.234,56"), que o `parseMoney` já lia. Com o campo vazio, o valor unitário avisa "Informe o valor.".
+- **Testes:**
+  - Vitest: a regra (digitar, apagar, o zero, o limite e colar);
+  - Vitest: o campo com o react-hook-form, inclusive o clique no meio e a seleção;
+  - mutação: as oito regras quebradas uma a uma, todas pegas pelos testes;
+  - os 10 do Playwright passam sem mudança, porque o `fill('350,00')` continua dando R$ 350,00.
+- **Testado à mão no Chromium:** digitar, o Backspace, o clique no meio, selecionar tudo e digitar, o zero no valor final salvo como 0 pela API, o aviso do valor unitário vazio, e o campo no celular.
+
 ## Mudanças na API
 
 | # | Mudança | Precisa para | Status |
@@ -374,3 +395,4 @@ Pedido do dono do projeto em 2026-12-16, depois de ver um layout no Dribbble: da
 | 2026-12-16 | Licença "todos os direitos reservados" (`LICENSE` e `"license": "UNLICENSED"`), com o código aberto para leitura e avaliação | O repositório é público para recrutadores avaliarem, mas a Consertiva é um produto, e uma licença aberta deixaria qualquer um usar o código num serviço concorrente | MIT ou outra licença aberta; nenhum arquivo de licença, que tem o mesmo efeito legal mas não diz nada a quem lê |
 | 2026-12-16 | As telas do README em `<picture>`, uma versão clara e uma escura, e o GIF do tour só no tema escuro | O GitHub mostra a versão do tema de quem lê. O GIF é um só porque são 11 quadros e 512 kB, e o tema escuro é o que mais aparece nas capturas do tour | Só imagens claras; um vídeo, que o GitHub só toca quando enviado pelo site, fora do repositório |
 | 2026-12-16 | Violeta como a cor da marca, no `--primary`, com uma moldura em volta do painel e um ponto antes dos títulos | Uma prévia com as três cores mostrou que o violeta não se confunde com nenhum sinal do app (status, atraso, aviso), e o dono do projeto o escolheu. Ficar no `--primary` faz a cor chegar a todo componente sem mudar cada um | Laranja, com mais cara de oficina, mas que exigiria mudar as cores de alerta; azul, que mudava pouco; manter o preto e branco do shadcn; o menu lateral do layout de referência, que sobra para quatro seções e pediria uma gaveta no celular |
+| 2026-12-16 | Máscara de dinheiro no estilo dos bancos, com o cursor sempre no fim e o valor colado lido como a pessoa escreveu | É o jeito que o dono do projeto pediu e que os clientes já usam no Pix: não precisa da vírgula, e o valor nunca fica num formato inválido. Prender o cursor no fim evita que um dígito entre no meio do valor | Uma biblioteca (react-currency-mask, react-hook-currency), que pediria um `Controller` em cada campo; uma máscara que formata enquanto a pessoa digita a vírgula, que não tem o efeito da direita para a esquerda; deixar o cursor livre, como na máscara de telefone |

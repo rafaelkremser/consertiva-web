@@ -11,6 +11,7 @@ import { removeServiceOrderItem } from '@/api/remove-service-order-item'
 import type { ServiceOrder, ServiceOrderItem } from '@/api/types'
 import { ConfirmDeleteDialog } from '@/components/confirm-delete-dialog'
 import { FormField } from '@/components/form-field'
+import { MoneyInput } from '@/components/money-input'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -216,10 +217,7 @@ const addItemForm = z.object({
     .min(1, 'A quantidade mínima é 1.'),
   unitPrice: z
     .string()
-    .refine(
-      (value) => parseMoney(value) !== null,
-      'Informe um valor como 150,00.',
-    ),
+    .refine((value) => parseMoney(value) !== null, 'Informe o valor.'),
 })
 
 type AddItemFormInput = z.input<typeof addItemForm>
@@ -351,13 +349,12 @@ function AddItemDialogContent({ serviceOrder, onDone }: AddItemDialogProps) {
         </FormField>
 
         <FormField
-          label="Valor unitário (R$)"
+          label="Valor unitário"
           htmlFor="unitPrice"
           error={errors.unitPrice?.message}
         >
-          <Input
+          <MoneyInput
             id="unitPrice"
-            inputMode="decimal"
             placeholder="0,00"
             aria-invalid={!!errors.unitPrice}
             {...register('unitPrice')}

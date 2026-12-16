@@ -7,6 +7,7 @@ import { z } from '@/lib/zod'
 import { editServiceOrder } from '@/api/edit-service-order'
 import type { ServiceOrder } from '@/api/types'
 import { FormField } from '@/components/form-field'
+import { MoneyInput } from '@/components/money-input'
 import { Button } from '@/components/ui/button'
 import {
   DialogContent,
@@ -198,13 +199,12 @@ function EditServiceOrderDialogContent({
         </FormField>
 
         <FormField
-          label="Orçamento (R$)"
+          label="Orçamento"
           htmlFor="estimatedCost"
           error={errors.estimatedCost?.message}
         >
-          <Input
+          <MoneyInput
             id="estimatedCost"
-            inputMode="decimal"
             placeholder="0,00"
             aria-invalid={!!errors.estimatedCost}
             {...register('estimatedCost')}
@@ -212,13 +212,12 @@ function EditServiceOrderDialogContent({
         </FormField>
 
         <FormField
-          label="Valor final (R$)"
+          label="Valor final"
           htmlFor="finalCost"
           error={errors.finalCost?.message}
         >
-          <Input
+          <MoneyInput
             id="finalCost"
-            inputMode="decimal"
             placeholder="0,00"
             aria-invalid={!!errors.finalCost}
             {...register('finalCost')}
@@ -226,13 +225,12 @@ function EditServiceOrderDialogContent({
         </FormField>
 
         <FormField
-          label="Desconto (R$)"
+          label="Desconto"
           htmlFor="discount"
           error={errors.discount?.message}
         >
-          <Input
+          <MoneyInput
             id="discount"
-            inputMode="decimal"
             placeholder="0,00"
             aria-invalid={!!errors.discount}
             {...register('discount')}
