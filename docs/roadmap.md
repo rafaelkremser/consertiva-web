@@ -23,7 +23,7 @@ O projeto parte do `pizza-shop`, um projeto de escola com React, shadcn e TanSta
 | F5 | Dashboard | Feito ([PR #6](https://github.com/rafaelkremser/consertiva-web/pull/6)) |
 | F5.1 | Métricas por técnico e tempo em cada etapa, só para dono e administrador | Feito ([PR #7](https://github.com/rafaelkremser/consertiva-web/pull/7)) |
 | F6 | Testes de ponta a ponta (Playwright) contra a API e um banco reais | Feito ([PR #8](https://github.com/rafaelkremser/consertiva-web/pull/8)) |
-| F7 | Deploy: hospedagem da API e do front, domínio, e o checklist do primeiro deploy da API | **Em andamento**: domínio e Cloudflare prontos, arquivos do deploy no [PR #9](https://github.com/rafaelkremser/consertiva-web/pull/9) e no [consertiva-api #22](https://github.com/rafaelkremser/consertiva-api/pull/22); falta a conta no Fly.io e publicar |
+| F7 | Deploy: hospedagem da API e do front, domínio, e o checklist do primeiro deploy da API | **Em andamento**: no ar desde 2026-12-16, com o front no Cloudflare e a API no Fly, em Ashburn, na Virgínia (arquivos do deploy no [PR #9](https://github.com/rafaelkremser/consertiva-web/pull/9) e no [consertiva-api #22](https://github.com/rafaelkremser/consertiva-api/pull/22)); falta a CSP passar a bloquear |
 | F8 | Loja demo para recrutadores: entrada com as três contas, aviso fixo e um tour guiado para cada papel | Feito ([PR #14](https://github.com/rafaelkremser/consertiva-web/pull/14)) |
 | F9 | Máscara nos campos de telefone: os dois do cliente e o da loja no cadastro | Feito em 2026-12-15 |
 
@@ -188,6 +188,11 @@ Pedido do dono do projeto em 2026-10-30. Tudo só para dono e administrador: o t
   - a validação do cadastro funciona;
   - a CSP não acusa nada.
 - **A API (Dockerfile, `fly.toml`, segredos) e o passo a passo** estão no `consertiva-api` (`docs/deploy.md`). O ensaio contra uma cópia do banco de produção passou.
+- **No ar em 2026-12-16:**
+  - `consertiva.com.br`, as lojas pelo subdomínio e `demo.consertiva.com.br` abrem, com os cabeçalhos de segurança, e o `http://` leva ao `https://`;
+  - as três contas da demo entram, e o tour de cada uma abre sozinho;
+  - a API responde em `api.consertiva.com.br`, com o certificado emitido pelo Fly. Ela ficou em Ashburn, na Virgínia, e não em São Paulo, porque o Fly deixou de aceitar máquinas lá; o motivo está nas decisões do `consertiva-api`.
+  - A CSP só acusou o script do Web Analytics que o Cloudflare põe nas páginas (`static.cloudflareinsights.com`). Antes de ela passar a bloquear, falta decidir se esse script fica.
 
 ### F8: loja demo para recrutadores
 
