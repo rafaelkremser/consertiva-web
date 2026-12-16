@@ -4,7 +4,7 @@ O projeto parte do `pizza-shop`, um projeto de escola com React, shadcn e TanSta
 
 ## Como usar este documento
 
-- Cada etapa é commitada direto na `main`, sem branch nem PR. Até 2026-12-14, cada uma teve uma branch curta e um PR, que as tabelas citam.
+- Cada etapa é commitada direto na `dev`, sem PR. A `main` guarda só o que está em produção: a cada deploy, ela avança até a `dev` (`git merge --ff-only dev`), e o `npm run deploy` sai dela. Até 2026-12-14, cada etapa teve uma branch curta e um PR, que as tabelas citam; de 2026-12-14 a 2026-12-16, os commits foram direto na `main`.
 - O commit de cada etapa atualiza este arquivo: o status, o commit e as decisões tomadas.
 - O que depende da API fica em "Mudanças na API". Cada mudança vira um commit no `consertiva-api`, feito antes da etapa que precisa dela.
 
@@ -338,3 +338,4 @@ Pedido do dono do projeto em 2026-12-15. Os três campos de telefone formatam o 
 | 2026-12-15 | Máscara de telefone feita no projeto, sem biblioteca | É um formato só, em umas cem linhas com testes, e o campo continua o `<Input>` do shadcn com o `register` do react-hook-form | react-imask, @react-input/mask, react-number-format |
 | 2026-12-15 | O celular é reconhecido pelo 9 depois do DDD, e não pela quantidade de dígitos | Assim o hífen não muda de lugar no último dígito. Desde 2016, todo celular do Brasil tem 9 dígitos e começa com 9, e nenhum fixo começa com 9 | Formatar pela quantidade de dígitos, "(11) 9876-5432" até chegar o 11º |
 | 2026-12-14 | Commits direto na `main`, sem branch por tarefa nem PR | Pedido do dono do projeto, que trabalha sozinho: a branch e o PR só atrasavam. O deploy continua manual (`fly deploy` e `npm run deploy`), então um commit na `main` não vai sozinho para produção. A branch `dev` prevista para o primeiro deploy volta a ser decidida nele | Manter a branch curta e o PR por tarefa, o fluxo usado desde 2026-10-14 |
+| 2026-12-16 | Branch `dev` para o trabalho do dia a dia, e a `main` só com o que está em produção. Cada commit vai direto na `dev`, sem PR; a cada deploy, a `main` avança até ela (`git merge --ff-only dev`) e o deploy sai da `main`. A `dev` corresponde ao branch `dev` do Neon, e a `main`, ao projeto `consertiva-production` | Pedido do dono do projeto, como boa prática: a `main` mostra sempre o que está no ar, e dá para voltar a ela sem procurar o commit do último deploy | Continuar só com a `main`, que mistura o que está no ar com o que ainda não foi publicado |
