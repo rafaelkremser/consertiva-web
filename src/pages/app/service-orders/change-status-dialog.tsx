@@ -94,10 +94,10 @@ function ChangeStatusDialogContent({
         notes: notes || undefined,
       })
 
-      toast.success(`OS agora está como "${getStatusLabel(status)}".`)
+      toast.success(`Status da OS alterado para "${getStatusLabel(status)}".`)
       onDone()
     } catch {
-      toast.error('Não foi possível mudar o status. Tente de novo.')
+      toast.error('Não foi possível alterar o status. Tente novamente.')
     }
   }
 
@@ -106,7 +106,7 @@ function ChangeStatusDialogContent({
       <DialogHeader>
         <DialogTitle>Mudar status</DialogTitle>
         <DialogDescription>
-          Hoje a OS está como "{getStatusLabel(serviceOrder.status)}".
+          Status atual: "{getStatusLabel(serviceOrder.status)}".
         </DialogDescription>
       </DialogHeader>
 
@@ -143,7 +143,7 @@ function ChangeStatusDialogContent({
         <FormField label="Observação (opcional)" htmlFor="notes">
           <Textarea
             id="notes"
-            placeholder="Aparece no histórico da OS"
+            placeholder="Fica registrada no histórico da OS"
             {...register('notes')}
           />
         </FormField>

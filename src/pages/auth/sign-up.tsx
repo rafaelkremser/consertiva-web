@@ -123,7 +123,7 @@ export function SignUp() {
       } else if (response?.status === 429) {
         toast.error('Muitos cadastros feitos desta rede. Tente mais tarde.')
       } else {
-        toast.error('Não foi possível cadastrar a loja. Tente de novo.')
+        toast.error('Não foi possível cadastrar a loja. Tente novamente.')
       }
     }
   }
@@ -181,11 +181,11 @@ export function SignUp() {
                   id="tenantSlug-host"
                   className="text-xs text-muted-foreground"
                 >
-                  Sua loja vai abrir em{' '}
+                  Sua loja ficará disponível em{' '}
                   <span className="font-medium text-foreground">
                     {tenantHost}
                   </span>
-                  . Não será possível mudar depois.
+                  . O endereço não poderá ser alterado depois.
                 </p>
                 <FormError message={errors.tenantSlug?.message} />
               </div>
@@ -266,7 +266,7 @@ export function SignUp() {
           </p>
 
           <p className="text-center text-xs text-muted-foreground">
-            Só quer conhecer?{' '}
+            Quer apenas conhecer o sistema?{' '}
             <a href={getDemoStoreUrl()} className="underline">
               Veja a loja de demonstração
             </a>

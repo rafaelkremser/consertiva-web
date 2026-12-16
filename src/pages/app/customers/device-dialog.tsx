@@ -123,7 +123,7 @@ function DeviceDialogContent({
       toast.success(device ? 'Aparelho atualizado.' : 'Aparelho cadastrado.')
       onSaved(saved)
     } catch {
-      toast.error('Não foi possível salvar o aparelho. Tente de novo.')
+      toast.error('Não foi possível salvar o aparelho. Tente novamente.')
     }
   }
 
@@ -142,7 +142,7 @@ function DeviceDialogContent({
         <DialogTitle>
           {device ? 'Editar aparelho' : 'Novo aparelho'}
         </DialogTitle>
-        <DialogDescription>Só o tipo é obrigatório.</DialogDescription>
+        <DialogDescription>Apenas o tipo é obrigatório.</DialogDescription>
       </DialogHeader>
 
       <form

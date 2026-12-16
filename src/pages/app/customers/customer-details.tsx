@@ -48,7 +48,7 @@ export function CustomerDetails() {
       toast.error(
         getErrorStatus(error) === 409
           ? 'Este cliente tem ordens de serviço e não pode ser excluído.'
-          : 'Não foi possível excluir o cliente. Tente de novo.',
+          : 'Não foi possível excluir o cliente. Tente novamente.',
       )
     },
   })
@@ -125,7 +125,7 @@ export function CustomerDetails() {
               {canDelete && (
                 <ConfirmDeleteDialog
                   title="Excluir cliente?"
-                  description={`${customer.name} e os aparelhos dele serão excluídos. Clientes com ordens de serviço não podem ser excluídos.`}
+                  description={`${customer.name} e os aparelhos vinculados serão excluídos. Clientes com ordens de serviço não podem ser excluídos.`}
                   isDeleting={isDeleting}
                   onConfirm={() => deleteCustomerFn(customer.id)}
                   trigger={

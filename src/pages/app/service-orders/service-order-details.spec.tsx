@@ -302,7 +302,9 @@ describe('Service Order Details', () => {
       await screen.findByRole('region', { name: 'Aviso ao cliente' }),
     )
     expect(
-      callout.getByText('Pronta: falta avisar o cliente para retirar.'),
+      callout.getByText(
+        'Pronta: o cliente ainda precisa ser avisado para a retirada.',
+      ),
     ).toBeInTheDocument()
     expect(screen.getByText('Ainda não avisado')).toBeInTheDocument()
     // The header's button gives way to the callout's
@@ -314,7 +316,7 @@ describe('Service Order Details', () => {
     const url = new URL(link.getAttribute('href')!)
     expect(url.origin + url.pathname).toBe('https://wa.me/5511987654321')
     expect(url.searchParams.get('text')?.replace(/\s/g, ' ')).toBe(
-      'Olá, Maria! Aqui é da Oficina Demo. O seu celular Samsung A54 (OS nº 12) está pronto para retirada. O valor ficou em R$ 169,90.',
+      'Olá, Maria. Esta é uma mensagem da Oficina Demo. O seu celular Samsung A54 (OS nº 12) está pronto para retirada. O valor total é de R$ 169,90.',
     )
     expect(link).toHaveAttribute('target', '_blank')
 
@@ -388,7 +390,7 @@ describe('Service Order Details', () => {
     )
     const dialog = screen.getByRole('dialog')
     await user.click(
-      within(dialog).getByRole('combobox', { name: 'Como avisou' }),
+      within(dialog).getByRole('combobox', { name: 'Canal do aviso' }),
     )
     await user.click(screen.getByRole('option', { name: 'Ligação' }))
     await user.type(

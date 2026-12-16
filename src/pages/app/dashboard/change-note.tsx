@@ -15,7 +15,7 @@ export function ChangeNote({ current, previous }: ChangeNoteProps) {
   const change = getChange(current, previous)
 
   if (change === null) {
-    return <span>Nada entregue no mesmo período de {month}</span>
+    return <span>Nenhuma entrega no mesmo período de {month}</span>
   }
 
   if (change === 0) {

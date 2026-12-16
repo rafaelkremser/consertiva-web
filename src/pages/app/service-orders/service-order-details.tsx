@@ -354,12 +354,12 @@ function ServiceOrderPage({ number }: { number: number }) {
             <div className="space-y-1">
               <h2 className="text-sm font-semibold">
                 {serviceOrder.status === 'COMPLETED'
-                  ? 'Pronta: falta avisar o cliente para retirar.'
-                  : 'Orçamento pronto: falta avisar o cliente para aprovar.'}
+                  ? 'Pronta: o cliente ainda precisa ser avisado para a retirada.'
+                  : 'Orçamento pronto: o cliente ainda precisa ser avisado para a aprovação.'}
               </h2>
               <p className="text-sm text-muted-foreground">
-                Depois de avisar, registre aqui para a OS sair da lista "Precisa
-                avisar".
+                Após avisar o cliente, registre o aviso aqui para retirar a OS
+                da lista "Aviso pendente".
               </p>
             </div>
 

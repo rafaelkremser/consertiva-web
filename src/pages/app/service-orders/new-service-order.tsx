@@ -214,7 +214,7 @@ function ServiceOrderDetailsForm({
       toast.success(`OS nº ${serviceOrder.number} aberta.`)
       navigate(`/service-orders/${serviceOrder.number}`)
     } catch {
-      toast.error('Não foi possível abrir a OS. Tente de novo.')
+      toast.error('Não foi possível abrir a OS. Tente novamente.')
     }
   }
 
@@ -265,8 +265,8 @@ function ServiceOrderDetailsForm({
 
           {devices?.length === 0 && (
             <p className="rounded-md border p-3 text-sm text-muted-foreground">
-              Este cliente ainda não tem aparelho. Cadastre o aparelho que veio
-              para o conserto.
+              Este cliente ainda não tem aparelhos cadastrados. Cadastre o
+              aparelho trazido para o conserto.
             </p>
           )}
 
@@ -360,7 +360,7 @@ function ServiceOrderDetailsForm({
           <FormField label="Observações internas" htmlFor="internalNotes">
             <Textarea
               id="internalNotes"
-              placeholder="Só a equipe vê"
+              placeholder="Visível apenas para a equipe"
               {...register('internalNotes')}
             />
           </FormField>

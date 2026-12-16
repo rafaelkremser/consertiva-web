@@ -17,6 +17,7 @@ import {
   getDemoAccount,
   isDemoRole,
 } from '../demo'
+import { getScrollForBalloon, isTallTarget, VIEW_MARGIN } from './balloon-room'
 import {
   isCustomerPage,
   isOrderPage,
@@ -90,20 +91,35 @@ function useOverlayOpen() {
 
 function scrollIntoViewIfNeeded(element: Element) {
   const rect = element.getBoundingClientRect()
-  const margin = 96
+  const behavior = window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    .matches
+    ? 'auto'
+    : 'smooth'
 
-  if (rect.top >= margin && rect.bottom <= window.innerHeight - margin) {
+  // Beside a short target, the balloon needs its room on one side; otherwise
+  // its buttons can end up below the screen, out of reach
+  if (!isTallTarget(rect.height, window.innerHeight)) {
+    const top = getScrollForBalloon(rect, window.innerHeight)
+
+    if (top !== 0) {
+      window.scrollBy?.({ top, behavior })
+    }
+
     return
   }
 
-  const reduceMotion = window.matchMedia?.(
-    '(prefers-reduced-motion: reduce)',
-  ).matches
+  if (
+    rect.top >= VIEW_MARGIN &&
+    rect.bottom <= window.innerHeight - VIEW_MARGIN
+  ) {
+    return
+  }
 
   element.scrollIntoView?.({
     // A form taller than the screen shows from its top
-    block: rect.height > window.innerHeight - 2 * margin ? 'start' : 'center',
-    behavior: reduceMotion ? 'auto' : 'smooth',
+    block:
+      rect.height > window.innerHeight - 2 * VIEW_MARGIN ? 'start' : 'center',
+    behavior,
   })
 }
 
@@ -391,9 +407,6 @@ function useTrackedElement(selector: string) {
   return tracked
 }
 
-// Room the balloon needs beside its target
-const TALL_MARGIN = 240
-
 const BALLOON_CLASS =
   'z-50 w-80 max-w-[calc(100vw-2rem)] rounded-lg border bg-popover p-4 text-popover-foreground shadow-lg outline-none'
 
@@ -414,9 +427,7 @@ function TargetBalloon({ selector, title, children }: TargetBalloonProps) {
     return null
   }
 
-  // A balloon beside a target taller than the screen (a whole form) would
-  // end up off it, so it waits in the corner instead
-  const isTall = rect.height > window.innerHeight - TALL_MARGIN
+  const isTall = isTallTarget(rect.height, window.innerHeight)
 
   return (
     <>
@@ -588,7 +599,7 @@ function SwitchRoleActions({ role }: { role: DemoRole }) {
       startSession(tokens)
       window.location.assign('/')
     } catch {
-      toast.error('Não foi possível trocar de papel. Tente de novo.')
+      toast.error('Não foi possível trocar de papel. Tente novamente.')
       setIsSwitching(false)
     }
   }

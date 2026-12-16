@@ -49,7 +49,7 @@ export function SignIn() {
   useEffect(() => {
     if (searchParams.has('created')) {
       toast.success(
-        'Loja cadastrada! Entre com o e-mail e a senha que você criou.',
+        'Loja cadastrada. Entre com o e-mail e a senha que você criou.',
         {
           id: 'store-created',
         },
@@ -79,12 +79,12 @@ export function SignIn() {
       } else if (status === 403) {
         // The API only says so when the email and password are right
         toast.warning(
-          'Sua loja ainda está aguardando aprovação. Assim que ela for liberada, você já pode entrar.',
+          'Sua loja ainda está aguardando aprovação. Você poderá entrar assim que ela for liberada.',
         )
       } else if (status === 429) {
-        toast.error('Muitas tentativas. Aguarde um minuto e tente de novo.')
+        toast.error('Muitas tentativas. Aguarde um minuto e tente novamente.')
       } else {
-        toast.error('Não foi possível entrar. Tente de novo.')
+        toast.error('Não foi possível entrar. Tente novamente.')
       }
     }
   }

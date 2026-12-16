@@ -52,7 +52,7 @@ describe('getTotalLines', () => {
       ),
     ).toEqual([
       'Soma dos itens: R$ 340,00',
-      'Valor final (é ele que vale no total): R$ 350,00',
+      'Valor final (considerado no total): R$ 350,00',
       'Desconto: − R$ 25,50',
       'Total: R$ 324,50',
     ])
@@ -74,7 +74,7 @@ describe('getTotalLines', () => {
     expect(
       lines(makeServiceOrder({ estimatedCost: 200, totalWithDiscount: 200 })),
     ).toEqual([
-      'Orçamento (é ele que vale no total): R$ 200,00',
+      'Orçamento (considerado no total): R$ 200,00',
       'Total: R$ 200,00',
     ])
   })

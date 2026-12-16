@@ -93,7 +93,7 @@ describe('Sign Up', () => {
       // TanStack Query passes its own context as the second argument
       expect.anything(),
     )
-    expect(await screen.findByText('Cadastro recebido!')).toBeInTheDocument()
+    expect(await screen.findByText('Cadastro recebido')).toBeInTheDocument()
     expect(assign).not.toHaveBeenCalled()
   })
 

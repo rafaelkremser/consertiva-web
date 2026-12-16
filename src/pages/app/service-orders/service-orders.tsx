@@ -85,7 +85,7 @@ export function ServiceOrders() {
               isFiltered
                 ? 'Nenhuma OS com esses filtros.'
                 : needsCustomerNotice
-                  ? 'Nenhum cliente esperando aviso.'
+                  ? 'Nenhum cliente aguardando aviso.'
                   : 'Nenhuma OS aberta ainda.'
             }
           />

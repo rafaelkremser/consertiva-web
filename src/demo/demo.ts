@@ -28,7 +28,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     name: 'Marina Duarte',
     email: 'dono@demo.consertiva.test',
     description:
-      'Vê o faturamento e os números da equipe, distribui o trabalho e cuida das contas.',
+      'Acompanha o faturamento e os indicadores da equipe, distribui o trabalho e gerencia os acessos.',
   },
   {
     role: 'TECHNICIAN',
@@ -36,7 +36,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     name: 'Diego Ramos',
     email: 'tecnico@demo.consertiva.test',
     description:
-      'Faz o diagnóstico, lança peças e serviços e acompanha cada conserto.',
+      'Registra o diagnóstico, lança peças e serviços e acompanha cada conserto.',
   },
   {
     role: 'RECEPTIONIST',
@@ -44,7 +44,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     name: 'Paula Nogueira',
     email: 'atendente@demo.consertiva.test',
     description:
-      'Recebe o cliente e o aparelho, abre a OS e avisa quando está pronto.',
+      'Recebe o cliente e o aparelho, abre a OS e avisa o cliente quando o conserto é concluído.',
   },
 ]
 

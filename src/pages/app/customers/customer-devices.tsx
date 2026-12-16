@@ -149,7 +149,7 @@ function DeviceRow({ customerId, device, canDelete }: DeviceRowProps) {
       toast.error(
         getErrorStatus(error) === 409
           ? 'Este aparelho tem ordens de serviço e não pode ser excluído.'
-          : 'Não foi possível excluir o aparelho. Tente de novo.',
+          : 'Não foi possível excluir o aparelho. Tente novamente.',
       )
     },
   })

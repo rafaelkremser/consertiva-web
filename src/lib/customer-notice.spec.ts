@@ -19,7 +19,7 @@ describe('buildNoticeMessage', () => {
         }),
       ),
     ).toBe(
-      'Olá, Maria! Aqui é da Oficina Demo. O seu celular Samsung Galaxy A54 (OS nº 12) está pronto para retirada. O valor ficou em R$ 520,00.',
+      'Olá, Maria. Esta é uma mensagem da Oficina Demo. O seu celular Samsung Galaxy A54 (OS nº 12) está pronto para retirada. O valor total é de R$ 520,00.',
     )
   })
 
@@ -36,7 +36,7 @@ describe('buildNoticeMessage', () => {
         }),
       ),
     ).toBe(
-      'Olá, Conceição! Aqui é da Oficina Demo. O orçamento do seu notebook Dell (OS nº 3) ficou em R$ 269,90. Podemos seguir com o conserto?',
+      'Olá, Conceição. Esta é uma mensagem da Oficina Demo. O orçamento do seu notebook Dell (OS nº 3) é de R$ 269,90. Podemos prosseguir com o conserto?',
     )
   })
 
@@ -51,7 +51,7 @@ describe('buildNoticeMessage', () => {
         total: 0,
       }),
     ).toBe(
-      'Olá, Ana! Aqui é da Oficina Demo. O seu aparelho (OS nº 5) está pronto para retirada.',
+      'Olá, Ana. Esta é uma mensagem da Oficina Demo. O seu aparelho (OS nº 5) está pronto para retirada.',
     )
   })
 })

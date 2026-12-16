@@ -28,6 +28,7 @@ O projeto parte do `pizza-shop`, um projeto de escola com React, shadcn e TanSta
 | F9 | Máscara nos campos de telefone: os dois do cliente e o da loja no cadastro | Feito em 2026-12-15 |
 | F10 | Cor da marca: o violeta nos botões, no menu, no logo e no gráfico; a moldura em volta do painel; o ponto antes dos títulos | Feito em 2026-12-16 |
 | F11 | Máscara nos campos de dinheiro, como nos apps de banco: o orçamento, o valor final e o desconto da OS, e o valor unitário do item | Feito em 2026-12-16 |
+| F12 | Textos em tom formal nas telas, no tour e na mensagem ao cliente; o tema claro como padrão | Feito em 2026-12-16 |
 
 ### F0: base do projeto
 
@@ -107,9 +108,9 @@ O projeto parte do `pizza-shop`, um projeto de escola com React, shadcn e TanSta
 ### F4.1: desativar e mudar o papel
 
 - **Um menu em cada linha da equipe,** para dono e administrador, com "Mudar papel" e "Desativar acesso" (ou "Reativar acesso", para quem está inativo). Ele só aparece em quem a pessoa pode alterar, com a mesma regra da API:
-  - o dono mexe em administradores, técnicos e atendentes;
-  - o administrador, só em técnicos e atendentes;
-  - ninguém mexe no dono nem em si mesmo.
+  - o dono altera administradores, técnicos e atendentes;
+  - o administrador, só técnicos e atendentes;
+  - ninguém altera o dono nem a si mesmo.
 - **Mudar papel:** um diálogo com os papéis que a pessoa pode dar. Avisa que o papel novo vale em até 15 minutos, quando a loja da pessoa renovar o acesso.
 - **Desativar pede confirmação,** que explica que a pessoa não entra mais, que quem já estiver com a loja aberta sai em até 15 minutos, e que as OS e o histórico continuam. Se a API recusar, o diálogo fica aberto com o erro. Reativar é direto, sem confirmação.
 - **A lista e os técnicos das OS atualizam na hora:** quem foi desativado some da escolha de técnico.
@@ -292,6 +293,32 @@ Pedido do dono do projeto em 2026-12-16: os campos de valor como nos apps de ban
   - os 10 do Playwright passam sem mudança, porque o `fill('350,00')` continua dando R$ 350,00.
 - **Testado à mão no Chromium:** digitar, o Backspace, o clique no meio, selecionar tudo e digitar, o zero no valor final salvo como 0 pela API, o aviso do valor unitário vazio, e o campo no celular.
 
+### F12: tom formal e tema claro
+
+Pedido do dono do projeto em 2026-12-16: textos mais formais e sérios, sem frases como "pode mexer à vontade", e o tema claro como padrão.
+
+- **Os textos foram revistos** em todas as telas, nos avisos, no tour e na mensagem ao cliente:
+  - "alterar" no lugar de "mexer" e de "trocar" (o menu tem "Alterar senha");
+  - "aguardando aviso" no lugar de "esperando aviso", e o filtro "Precisa avisar" passou a "Aviso pendente";
+  - "Tente novamente" no lugar de "Tente de novo", e nenhuma exclamação: "Ops! Algo deu errado..." passou a "Ocorreu um erro inesperado";
+  - as frases de conversa ganharam a forma impessoal: "O número da OS sai sozinho" passou a "O número da OS é gerado automaticamente", e "Ninguém na equipe pega OS ainda" a "Ainda não há técnicos na equipe";
+  - doze títulos do tour mudaram, como "O dinheiro da loja", que passou a "Resultados financeiros";
+  - a mensagem ao cliente começa com "Olá, Maria. Esta é uma mensagem da Oficina Demo." e pergunta "Podemos prosseguir com o conserto?".
+- **Os botões continuam com os nomes de antes** ("Mudar status", "Nova OS", "Avisar os clientes"): já eram neutros, e o tour aponta para eles.
+- **O "Close" dos diálogos passou a "Fechar".** Era o nome, em inglês, que o leitor de tela lia no X do canto, herdado do shadcn. Com isso, o "Fechar" do novo usuário passou a "Concluir", para o diálogo não ter dois botões com o mesmo nome.
+- **O tempo em cada etapa é a mediana** (a decisão da API de 2026-10-30), então a descrição diz "Duração mediana", e o README deixou de falar em tempo médio.
+- **Os READMEs e os roadmaps** usam os mesmos termos, nos dois repositórios.
+- **O tema claro é o padrão** para quem ainda não escolheu um, mesmo com o sistema no escuro. Quem escolhe "Escuro" ou "Sistema" no menu continua com a escolha, que fica guardada no navegador.
+- **O balão do tour cabe na tela.** Com o texto mais longo, o balão do faturamento passou a 212 px de altura, e numa tela de 720 px não cabia nem abaixo nem acima dos cartões e do gráfico, que somam 358 px. O "Próximo" ficava fora da tela, e como o balão acompanha o alvo, rolar a página não o alcançava. Agora o tour rola até sobrar espaço para o balão de um dos lados (`src/demo/tour/balloon-room.ts`): centra o alvo quando dá, ou o sobe até caber o balão abaixo.
+- **Testes:**
+  - Vitest: o tema começa claro com o sistema no escuro, e a escolha guardada vale;
+  - Vitest: o espaço do balão, com o caso dos cartões do faturamento numa tela de 720 px;
+  - mutação: o tema voltando a seguir o sistema e as duas regras do espaço do balão, todas pegas pelos testes;
+  - os testes que procuravam os textos antigos passaram aos novos;
+  - Vitest (233), tipos, oxlint e os 10 do Playwright passam. O teste dos três tours travava no segundo balão antes da correção acima.
+- **Conferido à mão** no painel do navegador, num branch temporário do Neon: a página clara com o sistema no escuro, a entrada da demo, o Início, a OS e o diálogo de aviso com os textos novos, e o balão do faturamento inteiro numa tela de 1280 × 720.
+- **Pendente:** as telas e o GIF dos READMEs ainda mostram os textos antigos (o GIF ainda tem "pode mexer à vontade") e o tema escuro.
+
 ## Mudanças na API
 
 | # | Mudança | Precisa para | Status |
@@ -386,7 +413,7 @@ Pedido do dono do projeto em 2026-12-16: os campos de valor como nos apps de ban
 | 2026-10-28 | Tipos de aparelho numa lista do front (Celular, Tablet, Notebook...), com o código salvo em inglês | A API aceita qualquer texto; a lista padroniza sem mudar a API, e um tipo desconhecido aparece como foi salvo | Tipo como enum na API |
 | 2026-12-14 | A demo é reconhecida pelo endereço da loja (`demo`) | Um build só para todas as lojas, e nenhuma loja de verdade muda | Variável de build `VITE_DEMO_MODE`; um deploy à parte |
 | 2026-12-14 | Tour próprio, com o Popover do Radix, em vez do driver.js | O driver.js cobre a página com uma camada que briga com os diálogos do Radix, que prendem o foco e fecham com clique fora, e não sabe esperar uma página carregar nem avançar quando uma ação dá certo. O Popover já faz parte do projeto, então nada entra no build | driver.js (MIT, uns 5 kB), previsto no plano; react-joyride |
-| 2026-12-14 | O tour avança quando a ação dá certo, ouvindo o `MutationCache` | O visitante faz a ação de verdade, e o tour não precisa mexer nas telas: basta a `mutationKey` | Só botões "Próximo"; um evento próprio em cada tela |
+| 2026-12-14 | O tour avança quando a ação dá certo, ouvindo o `MutationCache` | O visitante faz a ação de verdade, e o tour não precisa alterar as telas: basta a `mutationKey` | Só botões "Próximo"; um evento próprio em cada tela |
 | 2026-12-14 | Na demo, esconder o que a API recusa para as três contas, e o WhatsApp | Os visitantes dividem as contas; o WhatsApp abriria conversa com números fictícios | Mostrar e tratar o 403 |
 | 2026-12-14 | Repositórios renomeados para `consertiva-api` e `consertiva-web` | O produto se chama Consertiva desde 2026-10-31, e os repositórios ficam à vista de quem avalia o projeto. O GitHub redireciona os endereços antigos, inclusive os dos PRs | Manter `fastos-api` e `fastos-web` |
 | 2026-12-15 | Máscara de telefone feita no projeto, sem biblioteca | É um formato só, em umas cem linhas com testes, e o campo continua o `<Input>` do shadcn com o `register` do react-hook-form | react-imask, @react-input/mask, react-number-format |
@@ -399,3 +426,6 @@ Pedido do dono do projeto em 2026-12-16: os campos de valor como nos apps de ban
 | 2026-12-16 | As telas do README em `<picture>`, uma versão clara e uma escura, e o GIF do tour só no tema escuro | O GitHub mostra a versão do tema de quem lê. O GIF é um só porque são 11 quadros e 512 kB, e o tema escuro é o que mais aparece nas capturas do tour | Só imagens claras; um vídeo, que o GitHub só toca quando enviado pelo site, fora do repositório |
 | 2026-12-16 | Violeta como a cor da marca, no `--primary`, com uma moldura em volta do painel e um ponto antes dos títulos | Uma prévia com as três cores mostrou que o violeta não se confunde com nenhum sinal do app (status, atraso, aviso), e o dono do projeto o escolheu. Ficar no `--primary` faz a cor chegar a todo componente sem mudar cada um | Laranja, com mais cara de oficina, mas que exigiria mudar as cores de alerta; azul, que mudava pouco; manter o preto e branco do shadcn; o menu lateral do layout de referência, que sobra para quatro seções e pediria uma gaveta no celular |
 | 2026-12-16 | Máscara de dinheiro no estilo dos bancos, com o cursor sempre no fim e o valor colado lido como a pessoa escreveu | É o jeito que o dono do projeto pediu e que os clientes já usam no Pix: não precisa da vírgula, e o valor nunca fica num formato inválido. Prender o cursor no fim evita que um dígito entre no meio do valor | Uma biblioteca (react-currency-mask, react-hook-currency), que pediria um `Controller` em cada campo; uma máscara que formata enquanto a pessoa digita a vírgula, que não tem o efeito da direita para a esquerda; deixar o cursor livre, como na máscara de telefone |
+| 2026-12-16 | Tom formal em todos os textos: a forma impessoal, "alterar", "aguardando", "Tente novamente" e nenhuma exclamação | Pedido do dono do projeto, que achou o tom de conversa pouco sério para um produto de loja. Os botões ficaram com os nomes de antes, porque já eram neutros e o tour e os testes apontam para eles | Manter o tom de conversa; trocar também os botões ("Alterar status"), que mudaria o vocabulário das telas sem ganhar em formalidade |
+| 2026-12-16 | O tema claro como padrão, no lugar de seguir o sistema | Pedido do dono do projeto. A escolha de cada pessoa continua guardada no navegador, e "Sistema" continua no menu para quem prefere | Seguir o sistema, como até aqui; tirar a opção do tema escuro |
+| 2026-12-16 | O tour rola até sobrar espaço para o balão abaixo ou acima do alvo, e não só até o alvo aparecer | Um alvo alto, como os cartões e o gráfico do faturamento, deixava o balão sem espaço dos dois lados numa tela baixa, com o "Próximo" fora dela. Subir o alvo resolve sem mudar o balão nem os textos | Encurtar o texto do balão, que voltaria a quebrar com o próximo texto longo; mandar todo balão para o canto da tela, longe do que ele explica |

@@ -99,7 +99,7 @@ export function Dashboard() {
           </MetricCard>
 
           <MetricCard
-            title="Esperando aviso"
+            title="Aguardando aviso"
             icon={BellRing}
             value={operations?.needsCustomerNotice}
           >

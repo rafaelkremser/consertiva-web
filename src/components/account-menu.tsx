@@ -89,7 +89,7 @@ export function AccountMenu() {
           {!isDemoStore() && (
             <DropdownMenuItem onSelect={() => setIsChangingPassword(true)}>
               <KeyRound />
-              <span>Trocar senha</span>
+              <span>Alterar senha</span>
             </DropdownMenuItem>
           )}
           <DropdownMenuItem variant="destructive" onSelect={handleSignOut}>

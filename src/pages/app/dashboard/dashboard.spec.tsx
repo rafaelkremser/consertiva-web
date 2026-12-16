@@ -123,7 +123,7 @@ describe('Dashboard', () => {
       (await findCard('Prontas para retirada')).getByText('2'),
     ).toBeInTheDocument()
     expect(
-      (await findCard('Esperando aviso')).getByRole('link', {
+      (await findCard('Aguardando aviso')).getByRole('link', {
         name: 'Avisar os clientes',
       }),
     ).toHaveAttribute('href', '/service-orders?needsCustomerNotice=true')
@@ -216,7 +216,7 @@ describe('Dashboard', () => {
     ).toBeInTheDocument()
     expect(
       (await findCard('Faturamento do mês')).getByText(
-        'Nada entregue no mesmo período de setembro',
+        'Nenhuma entrega no mesmo período de setembro',
       ),
     ).toBeInTheDocument()
   })

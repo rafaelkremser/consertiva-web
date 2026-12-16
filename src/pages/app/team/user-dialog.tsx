@@ -91,9 +91,9 @@ function UserDialogContent({ creatorRole }: UserDialogProps) {
           message: 'Já existe alguém com esse e-mail na loja.',
         })
       } else if (status === 403) {
-        toast.error('Você não pode dar esse papel.')
+        toast.error('Você não tem permissão para atribuir esse papel.')
       } else {
-        toast.error('Não foi possível cadastrar. Tente de novo.')
+        toast.error('Não foi possível cadastrar. Tente novamente.')
       }
     }
   }
@@ -117,7 +117,7 @@ function UserDialogContent({ creatorRole }: UserDialogProps) {
         <DialogHeader>
           <DialogTitle>{created.name} entrou na equipe</DialogTitle>
           <DialogDescription>
-            Passe o acesso para a pessoa. A senha é a que você definiu.
+            Envie os dados de acesso à pessoa. A senha é a que você definiu.
           </DialogDescription>
         </DialogHeader>
 
@@ -142,7 +142,7 @@ function UserDialogContent({ creatorRole }: UserDialogProps) {
             Copiar acesso
           </Button>
           <DialogClose asChild>
-            <Button>Fechar</Button>
+            <Button>Concluir</Button>
           </DialogClose>
         </DialogFooter>
       </>

@@ -70,7 +70,7 @@ function ChangePasswordDialogContent({ onDone }: ChangePasswordDialogProps) {
   }: ChangePasswordForm) {
     try {
       await changePasswordFn({ currentPassword, newPassword })
-      toast.success('Senha trocada. Use a nova na próxima vez que entrar.')
+      toast.success('Senha alterada. Use a nova senha no próximo acesso.')
       onDone()
     } catch (error) {
       const status = getErrorStatus(error)
@@ -80,9 +80,9 @@ function ChangePasswordDialogContent({ onDone }: ChangePasswordDialogProps) {
           message: 'A senha atual está incorreta.',
         })
       } else if (status === 429) {
-        toast.error('Muitas tentativas. Aguarde um minuto e tente de novo.')
+        toast.error('Muitas tentativas. Aguarde um minuto e tente novamente.')
       } else {
-        toast.error('Não foi possível trocar a senha. Tente de novo.')
+        toast.error('Não foi possível alterar a senha. Tente novamente.')
       }
     }
   }
@@ -90,10 +90,9 @@ function ChangePasswordDialogContent({ onDone }: ChangePasswordDialogProps) {
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Trocar senha</DialogTitle>
+        <DialogTitle>Alterar senha</DialogTitle>
         <DialogDescription>
-          Quem está com a loja aberta em outro aparelho continua conectado até a
-          sessão vencer.
+          Sessões abertas em outros aparelhos continuam ativas até expirarem.
         </DialogDescription>
       </DialogHeader>
 
@@ -151,7 +150,7 @@ function ChangePasswordDialogContent({ onDone }: ChangePasswordDialogProps) {
           form="change-password-form"
           disabled={isSubmitting}
         >
-          Trocar senha
+          Alterar senha
         </Button>
       </DialogFooter>
     </>

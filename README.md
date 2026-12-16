@@ -15,17 +15,17 @@ Este repositório é o front, em React. A API, em NestJS, fica no [consertiva-ap
 
 ## Experimente
 
-A loja de demonstração está em **[demo.consertiva.com.br](https://demo.consertiva.com.br)**. Escolha com que papel entrar, e um tour com balões atravessa as telas mostrando o que aquele papel faz.
+A loja de demonstração está em **[demo.consertiva.com.br](https://demo.consertiva.com.br)**. Escolha um papel para entrar: um tour guiado percorre as telas e apresenta as atribuições daquele papel.
 
 | Papel | E-mail | O que faz |
 |---|---|---|
-| Dono | `dono@demo.consertiva.test` | Vê o faturamento e os números da equipe, distribui o trabalho e cuida das contas |
-| Técnico | `tecnico@demo.consertiva.test` | Faz o diagnóstico, lança peças e serviços e acompanha cada conserto |
-| Atendente | `atendente@demo.consertiva.test` | Recebe o cliente e o aparelho, abre a OS e avisa quando está pronto |
+| Dono | `dono@demo.consertiva.test` | Acompanha o faturamento e os indicadores da equipe, distribui o trabalho e gerencia os acessos |
+| Técnico | `tecnico@demo.consertiva.test` | Registra o diagnóstico, lança peças e serviços e acompanha cada conserto |
+| Atendente | `atendente@demo.consertiva.test` | Recebe o cliente e o aparelho, abre a OS e avisa o cliente quando o conserto é concluído |
 
 - **Senha:** as três contas usam `consertiva-demo`.
-- **Dados:** são fictícios e são recriados todo dia às 4h (horário de Brasília).
-- **Primeiro acesso:** a API dorme quando ninguém usa, então o primeiro acesso pode levar alguns segundos.
+- **Dados:** são fictícios e recriados diariamente às 4h (horário de Brasília).
+- **Primeiro acesso:** a API é suspensa quando fica sem uso, por isso o primeiro acesso pode levar alguns segundos.
 
 ![O começo do tour do dono: os números da loja, o aviso ao cliente e a entrega que entra no faturamento](docs/images/tour.gif)
 
@@ -36,13 +36,13 @@ A loja de demonstração está em **[demo.consertiva.com.br](https://demo.conser
   - nove status, de "Aberta" a "Entregue" ou "Cancelada";
   - peças e serviços, orçamento, desconto, prioridade, previsão de entrega e garantia;
   - um histórico com cada mudança, quem fez e quando.
-- **Aviso ao cliente:** a loja registra que avisou o cliente, e a lista mostra quem ainda espera aviso. Fora da demo, o botão "Abrir WhatsApp" já leva ao número do cliente.
+- **Aviso ao cliente:** a loja registra que avisou o cliente, e a lista mostra quem ainda aguarda aviso. Fora da demo, o botão "Abrir WhatsApp" já leva ao número do cliente.
 - **Clientes e aparelhos:** o cadastro de cada cliente, com os aparelhos dele. O telefone tem máscara.
 - **Início:**
-  - as OS em andamento, as atrasadas, as prontas para retirada e as que esperam aviso;
+  - as OS em andamento, as atrasadas, as prontas para retirada e as que aguardam aviso;
   - o faturamento do mês, comparado ao mesmo período do mês anterior;
   - o gráfico dos últimos 30 dias;
-  - os números por técnico e o tempo médio em cada etapa.
+  - os números por técnico e o tempo mediano em cada etapa.
 - **Equipe:** são quatro papéis (dono, administrador, técnico e atendente). Cada um vê só o que pode fazer: a tela esconde o resto, e a API recusa.
 - **Cadastro de loja:** é público, e a loja nasce aguardando aprovação.
 
@@ -52,14 +52,14 @@ O Início, com os números da loja:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
-  <img alt="O Início: OS em andamento, prontas e esperando aviso, o faturamento do mês e o gráfico dos últimos 30 dias" src="docs/images/dashboard-light.png">
+  <img alt="O Início: OS em andamento, prontas e aguardando aviso, o faturamento do mês e o gráfico dos últimos 30 dias" src="docs/images/dashboard-light.png">
 </picture>
 
 A lista de ordens de serviço, com os filtros:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/orders-dark.png">
-  <img alt="A lista de ordens de serviço, com filtros por número, status, técnico e precisa de aviso" src="docs/images/orders-light.png">
+  <img alt="A lista de ordens de serviço, com filtros por número, status, técnico e aviso pendente" src="docs/images/orders-light.png">
 </picture>
 
 Uma OS em reparo, com as peças e os serviços:

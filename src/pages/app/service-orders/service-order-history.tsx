@@ -52,7 +52,7 @@ export function ServiceOrderHistory({
 
       {history?.length === 0 && (
         <p className="text-sm text-muted-foreground">
-          Nenhuma mudança de status ou de técnico ainda.
+          Nenhuma alteração de status ou de técnico registrada.
         </p>
       )}
 

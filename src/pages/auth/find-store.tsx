@@ -82,7 +82,7 @@ export function FindStore() {
           </p>
 
           <p className="text-center text-xs text-muted-foreground">
-            Só quer conhecer?{' '}
+            Quer apenas conhecer o sistema?{' '}
             <a href={getDemoStoreUrl()} className="underline">
               Veja a loja de demonstração
             </a>

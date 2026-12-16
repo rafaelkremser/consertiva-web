@@ -87,12 +87,12 @@ export function getTotalLines(serviceOrder: ServiceOrder) {
 
   if (serviceOrder.finalCost !== null) {
     lines.push({
-      label: 'Valor final (é ele que vale no total)',
+      label: 'Valor final (considerado no total)',
       value: formatMoney(serviceOrder.finalCost),
     })
   } else if (serviceOrder.estimatedCost !== null) {
     lines.push({
-      label: 'Orçamento (é ele que vale no total)',
+      label: 'Orçamento (considerado no total)',
       value: formatMoney(serviceOrder.estimatedCost),
     })
   }

@@ -39,7 +39,7 @@ async function openPasswordDialog() {
   renderWithProviders(<AccountMenu />)
 
   await user.click(await screen.findByRole('button', { name: /Oficina Demo/ }))
-  await user.click(screen.getByRole('menuitem', { name: 'Trocar senha' }))
+  await user.click(screen.getByRole('menuitem', { name: 'Alterar senha' }))
 
   return { user, dialog: within(screen.getByRole('dialog')) }
 }
@@ -52,7 +52,7 @@ describe('AccountMenu', () => {
     await user.type(dialog.getByLabelText('Senha atual'), 'antiga-1')
     await user.type(dialog.getByLabelText('Nova senha'), 'nova-senha')
     await user.type(dialog.getByLabelText('Repita a nova senha'), 'nova-sneha')
-    await user.click(dialog.getByRole('button', { name: 'Trocar senha' }))
+    await user.click(dialog.getByRole('button', { name: 'Alterar senha' }))
 
     expect(
       await dialog.findByText('A confirmação está diferente da nova senha.'),
@@ -61,7 +61,7 @@ describe('AccountMenu', () => {
 
     await user.clear(dialog.getByLabelText('Repita a nova senha'))
     await user.type(dialog.getByLabelText('Repita a nova senha'), 'nova-senha')
-    await user.click(dialog.getByRole('button', { name: 'Trocar senha' }))
+    await user.click(dialog.getByRole('button', { name: 'Alterar senha' }))
 
     expect(changePassword).toHaveBeenCalledWith(
       { currentPassword: 'antiga-1', newPassword: 'nova-senha' },
@@ -69,7 +69,7 @@ describe('AccountMenu', () => {
     )
     expect(
       await screen.findByText(
-        'Senha trocada. Use a nova na próxima vez que entrar.',
+        'Senha alterada. Use a nova senha no próximo acesso.',
       ),
     ).toBeInTheDocument()
     expect(screen.queryByRole('dialog')).toBeNull()
@@ -82,7 +82,7 @@ describe('AccountMenu', () => {
     await user.type(dialog.getByLabelText('Senha atual'), 'chute')
     await user.type(dialog.getByLabelText('Nova senha'), 'nova-senha')
     await user.type(dialog.getByLabelText('Repita a nova senha'), 'nova-senha')
-    await user.click(dialog.getByRole('button', { name: 'Trocar senha' }))
+    await user.click(dialog.getByRole('button', { name: 'Alterar senha' }))
 
     expect(
       await dialog.findByText('A senha atual está incorreta.'),
@@ -100,6 +100,6 @@ describe('AccountMenu', () => {
     )
 
     expect(screen.getByRole('menuitem', { name: 'Sair' })).toBeInTheDocument()
-    expect(screen.queryByRole('menuitem', { name: 'Trocar senha' })).toBeNull()
+    expect(screen.queryByRole('menuitem', { name: 'Alterar senha' })).toBeNull()
   })
 })

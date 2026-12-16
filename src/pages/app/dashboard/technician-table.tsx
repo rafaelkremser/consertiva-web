@@ -67,7 +67,7 @@ export function TechnicianTable({
 
       {technicians.length === 0 && !hasUnassigned ? (
         <p className="py-4 text-center text-sm text-muted-foreground">
-          Ninguém na equipe pega OS ainda.
+          Ainda não há técnicos na equipe.
         </p>
       ) : (
         // The table scrolls sideways inside the card on a phone

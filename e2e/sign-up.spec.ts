@@ -20,7 +20,7 @@ test('should sign up a store and sign in on its own address', async ({
   await page.getByRole('button', { name: 'Cadastrar loja' }).click()
 
   await expect(page).toHaveURL(storeUrl(slug, '/sign-in'))
-  await expect(page.getByText('Loja cadastrada!')).toBeVisible()
+  await expect(page.getByText('Loja cadastrada.')).toBeVisible()
 
   await signInThroughPage(page, slug, owner)
   await expect(page.getByRole('heading', { name: 'Início' })).toBeVisible()

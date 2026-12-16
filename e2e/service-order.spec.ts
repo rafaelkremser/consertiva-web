@@ -12,7 +12,9 @@ async function changeStatus(page: Page, label: string) {
   await dialog.getByLabel('Novo status').click()
   await page.getByRole('option', { name: label, exact: true }).click()
   await dialog.getByRole('button', { name: 'Mudar status' }).click()
-  await expect(page.getByText(`OS agora está como "${label}".`)).toBeVisible()
+  await expect(
+    page.getByText(`Status da OS alterado para "${label}".`),
+  ).toBeVisible()
   await expect(dialog).toBeHidden()
 }
 
@@ -71,7 +73,9 @@ test('should take a device from check-in to delivery', async ({
 
   // Ready, so the customer has to be told before the order leaves the list
   const notice = page.getByRole('region', { name: 'Aviso ao cliente' })
-  await expect(notice).toContainText('Pronta: falta avisar o cliente')
+  await expect(notice).toContainText(
+    'Pronta: o cliente ainda precisa ser avisado',
+  )
   await notice.getByRole('button', { name: 'Registrar aviso' }).click()
   await page
     .getByRole('dialog')

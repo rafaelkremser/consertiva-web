@@ -50,7 +50,7 @@ export function RevenueChart({ daily }: { daily: DailyDeliveredTotals[] }) {
           Faturamento nos últimos 30 dias
         </h2>
         <p className="text-sm text-muted-foreground">
-          Cada OS conta no dia em que foi entregue.
+          Cada OS é contabilizada na data de entrega.
         </p>
       </div>
 
@@ -165,7 +165,7 @@ export function RevenueChart({ daily }: { daily: DailyDeliveredTotals[] }) {
 
       <details className="pt-4 text-sm">
         <summary className="cursor-pointer text-muted-foreground hover:text-foreground">
-          Ver os números
+          Ver os valores
         </summary>
         <table className="mt-2 w-full max-w-md text-left">
           <thead className="text-muted-foreground">

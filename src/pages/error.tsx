@@ -10,9 +10,9 @@ export function ErrorPage() {
     <>
       <PageTitle title="Erro" />
       <div className="flex h-screen flex-col items-center justify-center gap-2">
-        <h1 className="text-4xl font-bold">Ops! Algo deu errado...</h1>
+        <h1 className="text-4xl font-bold">Ocorreu um erro inesperado</h1>
         <p className="text-accent-foreground">
-          Não foi culpa sua. Abaixo estão mais detalhes:
+          Tente novamente em instantes. Detalhes do erro:
         </p>
         <pre>{message}</pre>
         <p className="text-accent-foreground">

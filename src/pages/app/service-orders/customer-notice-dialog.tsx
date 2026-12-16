@@ -85,7 +85,7 @@ function CustomerNoticeDialogContent({
       toast.success('Aviso registrado.')
       onDone()
     } catch {
-      toast.error('Não foi possível registrar o aviso. Tente de novo.')
+      toast.error('Não foi possível registrar o aviso. Tente novamente.')
     }
   }
 
@@ -94,7 +94,8 @@ function CustomerNoticeDialogContent({
       <DialogHeader>
         <DialogTitle>Registrar aviso</DialogTitle>
         <DialogDescription>
-          Anote que o cliente foi avisado sobre a OS nº {serviceOrder.number}.
+          Registre que o cliente foi avisado sobre a OS nº {serviceOrder.number}
+          .
         </DialogDescription>
       </DialogHeader>
 
@@ -103,7 +104,7 @@ function CustomerNoticeDialogContent({
         onSubmit={handleSubmit(handleRegisterNotice)}
         className="space-y-4"
       >
-        <FormField label="Como avisou" htmlFor="channel">
+        <FormField label="Canal do aviso" htmlFor="channel">
           <Controller
             name="channel"
             control={control}
@@ -127,7 +128,7 @@ function CustomerNoticeDialogContent({
         <FormField label="Observação (opcional)" htmlFor="notice-notes">
           <Textarea
             id="notice-notes"
-            placeholder="Ex.: vai buscar amanhã à tarde"
+            placeholder="Ex.: retirada prevista para amanhã à tarde"
             {...register('notes')}
           />
         </FormField>

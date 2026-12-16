@@ -43,7 +43,7 @@ export function buildNoticeMessage({
   device,
   total,
 }: NoticeMessageParams) {
-  const greeting = `Olá, ${customerName.split(' ')[0]}! Aqui é da ${storeName}.`
+  const greeting = `Olá, ${customerName.split(' ')[0]}. Esta é uma mensagem da ${storeName}.`
   const subject = `seu ${deviceInSentence(device)} (OS nº ${number})`
   const amount = total > 0 ? formatMoney(total) : null
 
@@ -51,7 +51,7 @@ export function buildNoticeMessage({
     return [
       greeting,
       `O ${subject} está pronto para retirada.`,
-      amount && `O valor ficou em ${amount}.`,
+      amount && `O valor total é de ${amount}.`,
     ]
       .filter(Boolean)
       .join(' ')
@@ -61,13 +61,13 @@ export function buildNoticeMessage({
     return [
       greeting,
       amount
-        ? `O orçamento do ${subject} ficou em ${amount}.`
+        ? `O orçamento do ${subject} é de ${amount}.`
         : `O orçamento do ${subject} está pronto.`,
-      'Podemos seguir com o conserto?',
+      'Podemos prosseguir com o conserto?',
     ].join(' ')
   }
 
-  return `${greeting} É sobre o ${subject}.`
+  return `${greeting} Entramos em contato sobre o ${subject}.`
 }
 
 // A link that opens WhatsApp with the message typed in. Null when the phone

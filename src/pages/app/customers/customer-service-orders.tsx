@@ -39,7 +39,7 @@ export function CustomerServiceOrders({ customerId }: { customerId: string }) {
 
       <ServiceOrdersTable
         serviceOrders={result?.serviceOrders}
-        emptyMessage="Nenhuma OS para este cliente ainda."
+        emptyMessage="Nenhuma OS registrada para este cliente."
         showCustomer={false}
       />
 

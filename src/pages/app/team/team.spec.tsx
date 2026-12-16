@@ -136,7 +136,7 @@ describe('Team', () => {
     expect(fetchUsers).toHaveBeenCalledTimes(2)
 
     // Opening it again starts a new form, not the last one's summary
-    await user.click(done.getByRole('button', { name: 'Fechar' }))
+    await user.click(done.getByRole('button', { name: 'Concluir' }))
     await user.click(screen.getByRole('button', { name: 'Novo usuário' }))
     const again = within(screen.getByRole('dialog'))
     expect(again.getByLabelText('Nome')).toHaveValue('')
@@ -271,7 +271,9 @@ describe('Team', () => {
       )
 
       expect(
-        await screen.findByText('Você não pode mudar o acesso dessa pessoa.'),
+        await screen.findByText(
+          'Você não tem permissão para alterar o acesso dessa pessoa.',
+        ),
       ).toBeInTheDocument()
       expect(screen.getByRole('alertdialog')).toBeInTheDocument()
     })

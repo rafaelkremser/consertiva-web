@@ -96,7 +96,7 @@ describe('Service Orders', () => {
     expect(await table.findByText('Avisar cliente')).toBeInTheDocument()
 
     // Applies at once, without "Filtrar"
-    const toggle = screen.getByRole('button', { name: 'Precisa avisar' })
+    const toggle = screen.getByRole('button', { name: 'Aviso pendente' })
     await user.click(toggle)
 
     await waitFor(() =>

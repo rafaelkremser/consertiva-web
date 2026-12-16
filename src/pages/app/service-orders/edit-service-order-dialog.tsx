@@ -125,7 +125,7 @@ function EditServiceOrderDialogContent({
       toast.success('OS atualizada.')
       onDone()
     } catch {
-      toast.error('Não foi possível salvar a OS. Tente de novo.')
+      toast.error('Não foi possível salvar a OS. Tente novamente.')
     }
   }
 
@@ -134,8 +134,9 @@ function EditServiceOrderDialogContent({
       <DialogHeader>
         <DialogTitle>Editar OS nº {serviceOrder.number}</DialogTitle>
         <DialogDescription>
-          Diagnóstico, solução, prazos e valores. Com valor final, ele substitui
-          a soma dos itens no total; sem ele, vale o orçamento.
+          Diagnóstico, solução, prazos e valores. Quando informado, o valor
+          final substitui a soma dos itens no total; sem ele, prevalece o
+          orçamento.
         </DialogDescription>
       </DialogHeader>
 
@@ -244,7 +245,7 @@ function EditServiceOrderDialogContent({
         >
           <Textarea
             id="internalNotes"
-            placeholder="Só a equipe vê"
+            placeholder="Visível apenas para a equipe"
             {...register('internalNotes')}
           />
         </FormField>

@@ -60,8 +60,8 @@ export function TeamMemberActions({
     } catch (error) {
       toast.error(
         getErrorStatus(error) === 403
-          ? 'Você não pode mudar o acesso dessa pessoa.'
-          : 'Não foi possível mudar o acesso. Tente de novo.',
+          ? 'Você não tem permissão para alterar o acesso dessa pessoa.'
+          : 'Não foi possível alterar o acesso. Tente novamente.',
       )
     }
   }
@@ -120,9 +120,9 @@ export function TeamMemberActions({
           <AlertDialogHeader>
             <AlertDialogTitle>Desativar {user.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              A pessoa não consegue mais entrar, e quem estiver com a loja
-              aberta sai em até 15 minutos. As OS e o histórico dela continuam,
-              e dá para reativar depois.
+              A pessoa não poderá mais entrar, e as sessões abertas serão
+              encerradas em até 15 minutos. As OS e o histórico dela são
+              mantidos, e o acesso pode ser reativado depois.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

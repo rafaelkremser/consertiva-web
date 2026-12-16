@@ -169,7 +169,7 @@ function ItemRow({ serviceOrder, item, canEdit }: ItemRowProps) {
       })
     },
     onError: () => {
-      toast.error('Não foi possível remover o item. Tente de novo.')
+      toast.error('Não foi possível remover o item. Tente novamente.')
     },
   })
 
@@ -190,7 +190,7 @@ function ItemRow({ serviceOrder, item, canEdit }: ItemRowProps) {
         <TableCell>
           <ConfirmDeleteDialog
             title="Remover item?"
-            description={`"${item.description}" sai da OS.`}
+            description={`"${item.description}" será removido da OS.`}
             confirmLabel="Remover"
             isDeleting={isPending}
             onConfirm={() =>
@@ -295,7 +295,7 @@ function AddItemDialogContent({ serviceOrder, onDone }: AddItemDialogProps) {
       toast.success('Item adicionado.')
       onDone()
     } catch {
-      toast.error('Não foi possível adicionar o item. Tente de novo.')
+      toast.error('Não foi possível adicionar o item. Tente novamente.')
     }
   }
 
@@ -304,7 +304,7 @@ function AddItemDialogContent({ serviceOrder, onDone }: AddItemDialogProps) {
       <DialogHeader>
         <DialogTitle>Adicionar item</DialogTitle>
         <DialogDescription>
-          Uma peça trocada ou um serviço feito, com o valor cobrado.
+          Uma peça substituída ou um serviço realizado, com o valor cobrado.
         </DialogDescription>
       </DialogHeader>
 

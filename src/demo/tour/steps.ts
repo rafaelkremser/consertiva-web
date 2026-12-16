@@ -84,32 +84,32 @@ const statusChangedTo =
     variables.status === status
 
 const NOTICE_FALLBACK =
-  'Nenhuma OS esperando aviso agora: alguém já avisou todos os clientes. Siga para o próximo passo.'
+  'No momento, nenhuma OS aguarda aviso: todos os clientes já foram avisados. Siga para o próximo passo.'
 
 const OWNER_TOUR: TourStep[] = [
   {
     route: '/',
     target: 'dashboard-operations',
-    title: 'Como a loja está agora',
-    text: 'OS em andamento, prontas para retirada e clientes esperando aviso. A loja é fictícia e volta ao original todo dia às 4h.',
+    title: 'Visão geral da loja',
+    text: 'OS em andamento, prontas para retirada e clientes aguardando aviso. A loja é fictícia e é restaurada diariamente às 4h.',
   },
   {
     route: '/',
     target: 'dashboard-revenue',
-    title: 'O dinheiro da loja',
-    text: 'Faturamento e entregas do mês, comparados com o mês anterior, e o gráfico dos últimos 30 dias. Só o dono e os administradores veem esta parte.',
+    title: 'Resultados financeiros',
+    text: 'Faturamento e entregas do mês, em comparação com o mês anterior, e o gráfico dos últimos 30 dias. Esta seção é exibida apenas ao dono e aos administradores.',
   },
   {
     route: '/',
     target: 'dashboard-team',
     title: 'Por técnico e por etapa',
-    text: 'Quantas OS cada técnico tem e entregou no mês. Logo abaixo, quanto tempo as OS ficam em cada etapa.',
+    text: 'As OS atribuídas a cada técnico e as entregas do mês. Logo abaixo, o tempo que as OS levam em cada etapa.',
   },
   {
     route: '/',
     target: 'notice-list-link',
-    title: 'Clientes esperando aviso',
-    text: 'Orçamentos e consertos prontos que ninguém avisou ainda. Clique em "Avisar os clientes".',
+    title: 'Clientes aguardando aviso',
+    text: 'Orçamentos e consertos prontos cujo cliente ainda não foi avisado. Clique em "Avisar os clientes".',
     fallback: NOTICE_FALLBACK,
     advance: {
       on: 'route',
@@ -120,7 +120,7 @@ const OWNER_TOUR: TourStep[] = [
     route: '/service-orders?needsCustomerNotice=true',
     target: 'first-order',
     title: 'Abra uma OS',
-    text: 'A lista mostra só quem precisa de aviso. Clique no número da primeira OS.',
+    text: 'A lista exibe apenas as OS que precisam de aviso. Clique no número da primeira OS.',
     fallback: NOTICE_FALLBACK,
     advance: { on: 'route', when: ({ pathname }) => isOrderPage(pathname) },
   },
@@ -128,7 +128,7 @@ const OWNER_TOUR: TourStep[] = [
     route: lastOrder,
     target: 'notice-action',
     title: 'Registre o aviso',
-    text: 'Depois de falar com o cliente, registre o aviso com o canal usado. A OS sai da lista e o aviso entra no histórico.',
+    text: 'Após contatar o cliente, registre o aviso e o canal utilizado. A OS é retirada da lista e o aviso fica registrado no histórico.',
     fallback:
       'Abra uma OS para registrar o aviso, ou siga para o próximo passo.',
     advance: { on: 'mutation', key: MUTATION_KEYS.registerCustomerNotice },
@@ -136,10 +136,10 @@ const OWNER_TOUR: TourStep[] = [
   {
     route: () => firstOrder({ status: 'COMPLETED' }),
     target: 'status-action',
-    title: 'Entregue ao cliente',
-    text: 'Esta OS está pronta. Clique em "Mudar status" e marque como "Entregue": o valor entra no faturamento de hoje.',
+    title: 'Entrega ao cliente',
+    text: 'Esta OS está pronta. Clique em "Mudar status" e selecione "Entregue": o valor passa a compor o faturamento de hoje.',
     fallback:
-      'Nenhuma OS pronta para entregar agora. Siga para o próximo passo.',
+      'No momento, não há OS pronta para entrega. Siga para o próximo passo.',
     advance: {
       on: 'mutation',
       key: MUTATION_KEYS.changeServiceOrderStatus,
@@ -149,8 +149,8 @@ const OWNER_TOUR: TourStep[] = [
   {
     route: '/',
     target: 'dashboard-revenue',
-    title: 'Já está no faturamento',
-    text: 'Uma entrega conta no faturamento do mês e no gráfico, no dia em que acontece.',
+    title: 'Entrega no faturamento',
+    text: 'Cada entrega é contabilizada no faturamento do mês e no gráfico, na data em que ocorre.',
   },
   {
     route: () =>
@@ -160,15 +160,16 @@ const OWNER_TOUR: TourStep[] = [
       ),
     target: 'technician-action',
     title: 'Distribua o trabalho',
-    text: 'Esta OS chegou e ainda não tem técnico. Clique em "Técnico" e escolha quem vai cuidar dela.',
-    fallback: 'Todas as OS abertas já têm técnico. Siga para o próximo passo.',
+    text: 'Esta OS ainda não tem técnico responsável. Clique em "Técnico" e selecione quem fará o conserto.',
+    fallback:
+      'Todas as OS abertas já têm técnico responsável. Siga para o próximo passo.',
     advance: { on: 'mutation', key: MUTATION_KEYS.assignTechnician },
   },
   {
     route: '/service-orders',
     target: 'new-order',
-    title: 'Uma OS nova',
-    text: 'Toda OS começa aqui. Clique em "Nova OS".',
+    title: 'Abertura da OS',
+    text: 'Todas as OS são abertas por aqui. Clique em "Nova OS".',
     advance: {
       on: 'route',
       when: ({ pathname }) => pathname === '/service-orders/new',
@@ -178,18 +179,18 @@ const OWNER_TOUR: TourStep[] = [
     route: newOrderPage,
     target: 'new-order-form',
     title: 'Preencha a OS',
-    text: 'Busque um cliente pelo nome (tente "Ana"), escolha o aparelho e descreva o problema. O número da OS sai sozinho.',
+    text: 'Busque um cliente pelo nome (por exemplo, "Ana"), escolha o aparelho e descreva o problema. O número da OS é gerado automaticamente.',
     advance: { on: 'mutation', key: MUTATION_KEYS.createServiceOrder },
   },
   {
     route: '/team',
     target: 'team-table',
     title: 'A equipe',
-    text: 'Quem trabalha na loja e o papel de cada um. O dono cria contas, muda papéis e tira o acesso de quem saiu. As três contas da demonstração ficam travadas.',
+    text: 'A equipe da loja e o papel de cada pessoa. O dono cria contas, altera papéis e desativa o acesso de quem deixou a loja. As três contas da demonstração não podem ser alteradas.',
   },
   {
     title: 'Agora, o técnico',
-    text: 'Você viu a loja como dono. Veja o mesmo dia pelos olhos do técnico, que cuida dos consertos.',
+    text: 'Você conheceu a loja pela visão do dono. Veja agora a rotina do técnico, responsável pelos consertos.',
     switchTo: 'TECHNICIAN',
   },
 ]
@@ -199,30 +200,31 @@ const TECHNICIAN_TOUR: TourStep[] = [
     route: '/',
     target: 'dashboard-operations',
     title: 'O painel do técnico',
-    text: 'O técnico vê como está o trabalho da loja. O faturamento e os números da equipe ficam com o dono.',
+    text: 'O técnico acompanha o andamento do trabalho na loja. O faturamento e os indicadores da equipe ficam restritos ao dono e aos administradores.',
   },
   {
     route: () => firstOrder({ status: 'IN_ANALYSIS' }),
     target: 'edit-action',
     title: 'Registre o diagnóstico',
-    text: 'Esta OS está em análise. Clique em "Editar" e escreva o diagnóstico. Orçamento e previsão de entrega ficam no mesmo lugar.',
-    fallback: 'Nenhuma OS em análise agora. Siga para o próximo passo.',
+    text: 'Esta OS está em análise. Clique em "Editar" e registre o diagnóstico. O orçamento e a previsão de entrega são informados na mesma tela.',
+    fallback: 'No momento, não há OS em análise. Siga para o próximo passo.',
     advance: { on: 'mutation', key: MUTATION_KEYS.editServiceOrder },
   },
   {
     route: lastOrder,
     target: 'add-item',
     title: 'Lance a peça',
-    text: 'Adicione a peça ou o serviço com o valor. O total da OS soma sozinho.',
+    text: 'Adicione a peça ou o serviço com o respectivo valor. O total da OS é calculado automaticamente.',
     fallback: 'Abra uma OS para lançar a peça, ou siga para o próximo passo.',
     advance: { on: 'mutation', key: MUTATION_KEYS.addServiceOrderItem },
   },
   {
     route: lastOrder,
     target: 'status-action',
-    title: 'Faltou a peça?',
-    text: 'Mude o status para "Aguardando peças" e escreva uma observação, como o pedido feito ao fornecedor.',
-    fallback: 'Abra uma OS para mudar o status, ou siga para o próximo passo.',
+    title: 'Peça em falta',
+    text: 'Altere o status para "Aguardando peças" e registre uma observação, como o pedido feito ao fornecedor.',
+    fallback:
+      'Abra uma OS para alterar o status, ou siga para o próximo passo.',
     advance: {
       on: 'mutation',
       key: MUTATION_KEYS.changeServiceOrderStatus,
@@ -232,19 +234,19 @@ const TECHNICIAN_TOUR: TourStep[] = [
   {
     route: lastOrder,
     target: 'history',
-    title: 'Tudo fica no histórico',
-    text: 'Cada mudança de status, técnico e aviso aparece aqui, com quem fez e quando.',
-    fallback: 'Cada OS guarda o histórico de status, técnico e avisos.',
+    title: 'Histórico da OS',
+    text: 'Cada alteração de status ou de técnico e cada aviso ficam registrados aqui, com o autor e a data.',
+    fallback: 'Cada OS mantém o histórico de status, técnicos e avisos.',
   },
   {
     route: '/team',
     target: 'team-table',
     title: 'A equipe',
-    text: 'O técnico vê quem está na loja, mas não cria contas nem muda papéis.',
+    text: 'O técnico consulta a equipe da loja, mas não cria contas nem altera papéis.',
   },
   {
     title: 'Agora, a atendente',
-    text: 'Veja o balcão: o cadastro do cliente e do aparelho, a abertura da OS e os avisos.',
+    text: 'Veja agora o atendimento no balcão: o cadastro do cliente e do aparelho, a abertura da OS e os avisos.',
     switchTo: 'RECEPTIONIST',
   },
 ]
@@ -253,15 +255,15 @@ const RECEPTIONIST_TOUR: TourStep[] = [
   {
     route: '/customers',
     target: 'new-customer',
-    title: 'Cliente novo no balcão',
-    text: 'Clique em "Novo cliente" e cadastre o nome e o telefone. O resto é opcional.',
+    title: 'Cadastro do cliente',
+    text: 'Clique em "Novo cliente" e informe o nome e o telefone. Os demais campos são opcionais.',
     advance: { on: 'mutation', key: MUTATION_KEYS.createCustomer },
   },
   {
     route: ({ lastCustomerPath }) => lastCustomerPath,
     target: 'new-device',
-    title: 'O aparelho',
-    text: 'Cadastre o aparelho que o cliente trouxe: o tipo, a marca, o modelo e o estado em que chegou.',
+    title: 'Cadastro do aparelho',
+    text: 'Cadastre o aparelho trazido pelo cliente: o tipo, a marca, o modelo e o estado em que foi recebido.',
     fallback:
       'Abra um cliente para cadastrar o aparelho, ou siga para o próximo passo.',
     advance: { on: 'mutation', key: MUTATION_KEYS.createDevice },
@@ -270,9 +272,9 @@ const RECEPTIONIST_TOUR: TourStep[] = [
     route: ({ lastCustomerPath }) => lastCustomerPath,
     target: 'customer-new-order',
     title: 'Abra a OS',
-    text: 'Clique em "Abrir OS": daqui, a OS já começa com este cliente.',
+    text: 'Clique em "Abrir OS": a partir desta tela, a OS já é aberta com este cliente.',
     fallback:
-      'Abra um cliente para abrir a OS por ele, ou siga para o próximo passo.',
+      'Abra um cliente para abrir a OS a partir dele, ou siga para o próximo passo.',
     advance: {
       on: 'route',
       when: ({ pathname }) => pathname === '/service-orders/new',
@@ -282,14 +284,14 @@ const RECEPTIONIST_TOUR: TourStep[] = [
     route: newOrderPage,
     target: 'new-order-form',
     title: 'Descreva o problema',
-    text: 'Escolha o aparelho e descreva o que o cliente contou. A prioridade e a previsão de entrega são opcionais.',
+    text: 'Escolha o aparelho e descreva o problema relatado pelo cliente. A prioridade e a previsão de entrega são opcionais.',
     advance: { on: 'mutation', key: MUTATION_KEYS.createServiceOrder },
   },
   {
     route: '/service-orders',
     target: 'notice-filter',
-    title: 'Quem precisa de aviso',
-    text: 'Este filtro deixa só as OS com orçamento ou conserto pronto que ninguém avisou ainda. Clique nele.',
+    title: 'Clientes a avisar',
+    text: 'Este filtro exibe apenas as OS com orçamento ou conserto pronto cujo cliente ainda não foi avisado. Clique nele.',
     advance: {
       on: 'route',
       when: ({ search }) =>
@@ -308,7 +310,7 @@ const RECEPTIONIST_TOUR: TourStep[] = [
     route: lastOrder,
     target: 'notice-action',
     title: 'Registre o aviso',
-    text: 'Avise o cliente pelo canal de sempre e registre aqui. Na demonstração, o botão que abre o WhatsApp fica escondido.',
+    text: 'Avise o cliente pelo canal habitual e registre o aviso aqui. Na demonstração, o botão do WhatsApp fica oculto.',
     fallback:
       'Abra uma OS para registrar o aviso, ou siga para o próximo passo.',
     advance: { on: 'mutation', key: MUTATION_KEYS.registerCustomerNotice },
@@ -316,14 +318,14 @@ const RECEPTIONIST_TOUR: TourStep[] = [
   {
     route: lastOrder,
     target: 'order-actions',
-    title: 'O que a atendente faz na OS',
-    text: 'A atendente muda o status e registra avisos. Editar valores, itens e técnico fica com o dono e os técnicos.',
+    title: 'Permissões da atendente',
+    text: 'A atendente altera o status e registra avisos. A edição de valores, itens e técnico cabe ao dono e aos técnicos.',
     fallback:
-      'Na OS, a atendente muda o status e registra avisos. Editar valores, itens e técnico fica com o dono e os técnicos.',
+      'Na OS, a atendente altera o status e registra avisos. A edição de valores, itens e técnico cabe ao dono e aos técnicos.',
   },
   {
     title: 'Agora, o dono',
-    text: 'Por fim, veja a loja como dono: o faturamento, os números da equipe e a distribuição do trabalho.',
+    text: 'Por fim, veja a loja pela visão do dono: o faturamento, os indicadores da equipe e a distribuição do trabalho.',
     switchTo: 'OWNER',
   },
 ]

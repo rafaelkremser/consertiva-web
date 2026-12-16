@@ -16,7 +16,7 @@ export function DemoBanner() {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 sm:px-6">
         <p className="min-w-60 flex-1 text-sm">
           <span className="font-semibold">Ambiente de demonstração.</span> Os
-          dados são fictícios e são recriados todo dia às 4h. Não use dados
+          dados são fictícios e recriados diariamente às 4h. Não use dados
           reais.
         </p>
 

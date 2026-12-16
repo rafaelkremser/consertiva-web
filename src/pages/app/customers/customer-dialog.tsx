@@ -144,7 +144,7 @@ function CustomerDialogContent({ customer, onSaved }: CustomerDialogProps) {
           message: 'Já existe um cliente com esse telefone.',
         })
       } else {
-        toast.error('Não foi possível salvar o cliente. Tente de novo.')
+        toast.error('Não foi possível salvar o cliente. Tente novamente.')
       }
     }
   }
@@ -156,7 +156,7 @@ function CustomerDialogContent({ customer, onSaved }: CustomerDialogProps) {
           {customer ? 'Editar cliente' : 'Novo cliente'}
         </DialogTitle>
         <DialogDescription>
-          Só o nome e o telefone são obrigatórios.
+          Apenas o nome e o telefone são obrigatórios.
         </DialogDescription>
       </DialogHeader>
 

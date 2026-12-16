@@ -62,8 +62,8 @@ function RoleDialogContent({ user, managerRole, onDone }: RoleDialogProps) {
     } catch (error) {
       toast.error(
         getErrorStatus(error) === 403
-          ? 'Você não pode dar esse papel a essa pessoa.'
-          : 'Não foi possível mudar o papel. Tente de novo.',
+          ? 'Você não tem permissão para atribuir esse papel a essa pessoa.'
+          : 'Não foi possível alterar o papel. Tente novamente.',
       )
     }
   }
@@ -73,8 +73,8 @@ function RoleDialogContent({ user, managerRole, onDone }: RoleDialogProps) {
       <DialogHeader>
         <DialogTitle>Mudar o papel de {user.name}</DialogTitle>
         <DialogDescription>
-          O novo papel vale em até 15 minutos, quando a loja dessa pessoa
-          renovar o acesso.
+          O novo papel passa a valer em até 15 minutos, quando a sessão dessa
+          pessoa for renovada.
         </DialogDescription>
       </DialogHeader>
 

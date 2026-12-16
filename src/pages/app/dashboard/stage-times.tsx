@@ -18,7 +18,7 @@ export function StageTimes({ stages }: { stages: StageTime[] }) {
           Tempo em cada etapa
         </h2>
         <p className="text-sm text-muted-foreground">
-          Duração média por status nos últimos 90 dias. Em "Pronta", mede o
+          Duração mediana por status nos últimos 90 dias. Em "Pronta", mede o
           tempo até o cliente retirar o equipamento.
         </p>
       </div>

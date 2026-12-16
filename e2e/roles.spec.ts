@@ -97,7 +97,7 @@ test.describe('owner', () => {
     await dialog.getByLabel('Senha', { exact: true }).fill(technician.password)
     await dialog.getByRole('button', { name: 'Cadastrar usuário' }).click()
     await expect(dialog).toContainText(`${technician.name} entrou na equipe`)
-    await dialog.getByRole('button', { name: 'Fechar' }).click()
+    await dialog.getByRole('button', { name: 'Concluir' }).click()
     await expect(
       page.getByRole('row', { name: new RegExp(technician.name) }),
     ).toContainText('Técnico')

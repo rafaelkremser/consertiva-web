@@ -69,7 +69,9 @@ async function changeStatus(page: Page, label: string, note?: string) {
   }
 
   await dialog.getByRole('button', { name: 'Mudar status' }).click()
-  await expect(page.getByText(`OS agora está como "${label}".`)).toBeVisible()
+  await expect(
+    page.getByText(`Status da OS alterado para "${label}".`),
+  ).toBeVisible()
 }
 
 async function registerNotice(page: Page) {
@@ -99,16 +101,16 @@ test('should open the demo with the three accounts and the notice', async ({
 
   await expect(page.getByText('Ambiente de demonstração.')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Ver o código' })).toBeVisible()
-  await step(page, 'Como a loja está agora', '1 de 13')
+  await step(page, 'Visão geral da loja', '1 de 13')
 
   // Not for the demo accounts
-  await balloon(page, 'Como a loja está agora')
+  await balloon(page, 'Visão geral da loja')
     .getByRole('button', { name: 'Fechar o tour' })
     .click()
   await page.getByRole('button', { name: 'Loja Demonstração' }).click()
   await expect(page.getByRole('menuitem', { name: 'Sair' })).toBeVisible()
   await expect(
-    page.getByRole('menuitem', { name: 'Trocar senha' }),
+    page.getByRole('menuitem', { name: 'Alterar senha' }),
   ).toBeHidden()
 })
 
@@ -121,11 +123,11 @@ test('should walk the three tours, one role after the other', async ({
   await page.getByRole('button', { name: /^Entrar como dono/ }).click()
 
   // The owner
-  await next(page, 'Como a loja está agora', '1 de 13')
-  await next(page, 'O dinheiro da loja', '2 de 13')
+  await next(page, 'Visão geral da loja', '1 de 13')
+  await next(page, 'Resultados financeiros', '2 de 13')
   await next(page, 'Por técnico e por etapa', '3 de 13')
 
-  await step(page, 'Clientes esperando aviso', '4 de 13')
+  await step(page, 'Clientes aguardando aviso', '4 de 13')
   await page.getByRole('link', { name: 'Avisar os clientes' }).click()
 
   await step(page, 'Abra uma OS', '5 de 13')
@@ -134,12 +136,12 @@ test('should walk the three tours, one role after the other', async ({
   await step(page, 'Registre o aviso', '6 de 13')
   await registerNotice(page)
 
-  await step(page, 'Entregue ao cliente', '7 de 13')
+  await step(page, 'Entrega ao cliente', '7 de 13')
   await changeStatus(page, 'Entregue')
 
   // The delivery counts in the month's revenue
   await expect(page).toHaveURL(storeUrl(DEMO, '/'))
-  await next(page, 'Já está no faturamento', '8 de 13')
+  await next(page, 'Entrega no faturamento', '8 de 13')
 
   await step(page, 'Distribua o trabalho', '9 de 13')
   await page.getByRole('button', { name: 'Técnico', exact: true }).click()
@@ -149,7 +151,7 @@ test('should walk the three tours, one role after the other', async ({
   await dialog.getByRole('button', { name: 'Atribuir' }).click()
   await expect(page.getByText('Técnico atribuído.')).toBeVisible()
 
-  await step(page, 'Uma OS nova', '10 de 13')
+  await step(page, 'Abertura da OS', '10 de 13')
   await page.getByRole('link', { name: 'Nova OS' }).click()
 
   await step(page, 'Preencha a OS', '11 de 13')
@@ -182,12 +184,12 @@ test('should walk the three tours, one role after the other', async ({
   await dialog.getByRole('button', { name: 'Adicionar' }).click()
   await expect(page.getByText('Item adicionado.')).toBeVisible()
 
-  await step(page, 'Faltou a peça?', '4 de 7')
+  await step(page, 'Peça em falta', '4 de 7')
   await changeStatus(page, 'Aguardando peças', 'Pedido feito ao fornecedor')
 
   // With the note, in the history the next step shows
   await expect(page.getByText('Pedido feito ao fornecedor')).toBeVisible()
-  await next(page, 'Tudo fica no histórico', '5 de 7')
+  await next(page, 'Histórico da OS', '5 de 7')
   await next(page, 'A equipe', '6 de 7')
   await switchRole(
     await step(page, 'Agora, a atendente', '7 de 7'),
@@ -205,7 +207,7 @@ test('should walk the three tours, one role after the other', async ({
 async function walkReceptionistTour(page: Page) {
   const customerName = `Cliente ${Date.now().toString(36)}`
 
-  await step(page, 'Cliente novo no balcão', '1 de 9')
+  await step(page, 'Cadastro do cliente', '1 de 9')
   await page.getByRole('button', { name: 'Novo cliente' }).click()
   let dialog = appDialog(page)
   await dialog.getByLabel('Nome', { exact: true }).fill(customerName)
@@ -213,7 +215,7 @@ async function walkReceptionistTour(page: Page) {
   await dialog.getByRole('button', { name: 'Cadastrar cliente' }).click()
   await expect(page.getByRole('heading', { name: customerName })).toBeVisible()
 
-  await step(page, 'O aparelho', '2 de 9')
+  await step(page, 'Cadastro do aparelho', '2 de 9')
   await page.getByRole('button', { name: 'Novo aparelho' }).click()
   dialog = appDialog(page)
   await dialog.getByLabel('Tipo').click()
@@ -232,8 +234,8 @@ async function walkReceptionistTour(page: Page) {
   await page.getByLabel('O que o cliente relatou').fill('Não carrega')
   await page.getByRole('button', { name: 'Abrir OS' }).click()
 
-  await step(page, 'Quem precisa de aviso', '5 de 9')
-  await page.getByRole('button', { name: 'Precisa avisar' }).click()
+  await step(page, 'Clientes a avisar', '5 de 9')
+  await page.getByRole('button', { name: 'Aviso pendente' }).click()
   // The list keeps showing the previous rows until the filtered ones arrive
   await expect(page.getByRole('table').getByRole('row').nth(1)).toContainText(
     'Avisar cliente',
@@ -245,7 +247,7 @@ async function walkReceptionistTour(page: Page) {
   await step(page, 'Registre o aviso', '7 de 9')
   await registerNotice(page)
 
-  await next(page, 'O que a atendente faz na OS', '8 de 9')
+  await next(page, 'Permissões da atendente', '8 de 9')
 }
 
 test.describe('on a phone', () => {
@@ -258,7 +260,7 @@ test.describe('on a phone', () => {
     await page.getByRole('button', { name: /^Entrar como atendente/ }).click()
 
     // Nothing wider than the screen, the header included
-    await step(page, 'Cliente novo no balcão', '1 de 9')
+    await step(page, 'Cadastro do cliente', '1 de 9')
     expect(
       await page.evaluate<number>('document.documentElement.scrollWidth'),
     ).toBeLessThanOrEqual(375)

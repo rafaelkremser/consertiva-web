@@ -34,8 +34,8 @@ export function DemoSignIn() {
     } catch (error) {
       toast.error(
         getErrorStatus(error) === 429
-          ? 'Muitas entradas seguidas. Aguarde um minuto e tente de novo.'
-          : 'Não foi possível entrar. Tente de novo.',
+          ? 'Muitas tentativas de acesso. Aguarde um minuto e tente novamente.'
+          : 'Não foi possível entrar. Tente novamente.',
       )
       setSigningIn(null)
     }
@@ -52,8 +52,8 @@ export function DemoSignIn() {
             </h1>
             <p className="text-sm text-muted-foreground">
               Uma assistência técnica fictícia, com ordens de serviço em todas
-              as etapas. Escolha com que papel entrar: um tour mostra o que cada
-              um faz.
+              as etapas. Escolha um papel para entrar: um tour guiado apresenta
+              as atribuições de cada um.
             </p>
           </div>
 
@@ -88,7 +88,7 @@ export function DemoSignIn() {
           </ul>
 
           <p className="text-center text-xs text-muted-foreground">
-            Os dados são fictícios e são recriados todo dia às 4h. A senha das
+            Os dados são fictícios e recriados diariamente às 4h. A senha das
             três contas é{' '}
             <span className="font-mono text-foreground">{DEMO_PASSWORD}</span>.
           </p>

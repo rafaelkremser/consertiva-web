@@ -137,7 +137,7 @@ describe('Sign In', () => {
 
     expect(
       await screen.findByText(
-        'Muitas entradas seguidas. Aguarde um minuto e tente de novo.',
+        'Muitas tentativas de acesso. Aguarde um minuto e tente novamente.',
       ),
     ).toBeInTheDocument()
     expect(

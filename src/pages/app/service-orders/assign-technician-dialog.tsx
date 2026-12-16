@@ -61,7 +61,7 @@ function AssignTechnicianDialogContent({
       onDone()
     },
     onError: () => {
-      toast.error('Não foi possível atribuir o técnico. Tente de novo.')
+      toast.error('Não foi possível atribuir o técnico. Tente novamente.')
     },
   })
 
@@ -70,7 +70,7 @@ function AssignTechnicianDialogContent({
       <DialogHeader>
         <DialogTitle>Técnico responsável</DialogTitle>
         <DialogDescription>
-          Quem vai cuidar do conserto. A troca fica no histórico.
+          Responsável pelo conserto. A alteração fica registrada no histórico.
         </DialogDescription>
       </DialogHeader>
 
@@ -78,7 +78,7 @@ function AssignTechnicianDialogContent({
         <Label htmlFor="technician">Técnico</Label>
         <Select value={technicianId} onValueChange={setTechnicianId}>
           <SelectTrigger id="technician" className="w-full">
-            <SelectValue placeholder="Escolha quem vai fazer o serviço" />
+            <SelectValue placeholder="Selecione o técnico" />
           </SelectTrigger>
           <SelectContent>
             {technicians.map((technician) => (

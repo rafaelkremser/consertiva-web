@@ -42,7 +42,7 @@ The demo shop is at **[demo.consertiva.com.br](https://demo.consertiva.com.br)**
   - orders in progress, late, ready for pickup and awaiting a notice;
   - the month's revenue, compared with the same period of the previous month;
   - a chart of the last 30 days;
-  - numbers per technician and the average time in each stage.
+  - numbers per technician and the median time in each stage.
 - **Team:** there are four roles (owner, admin, technician and receptionist). Each one sees only what it can do: the screen hides the rest, and the API refuses it.
 - **Shop sign-up:** it is public, and a new shop starts out awaiting approval.
 
@@ -59,7 +59,7 @@ The list of service orders, with its filters:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/orders-dark.png">
-  <img alt="The list of service orders, filtered by number, status, technician and needs a notice" src="docs/images/orders-light.png">
+  <img alt="The list of service orders, filtered by number, status, technician and pending notice" src="docs/images/orders-light.png">
 </picture>
 
 A service order being repaired, with its parts and services:
