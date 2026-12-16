@@ -216,6 +216,11 @@ Pedido do dono do projeto em 2026-12-14: deixar a Consertiva no ar para recrutad
   - o realce em volta do alvo não aparecia: a sombra escrita no `style` apagava o contorno, e o escurecimento de 40% some no tema escuro. Agora o contorno é um `outline`, e o escurecimento é maior no tema escuro;
   - depois de salvar, a tela às vezes abre outra página (a OS nova abre a própria OS), e o passo seguinte ia para a página dele antes disso, ficando para trás. O tour agora espera um instante antes de seguir;
   - no celular, o botão da conta no cabeçalho não encolhia e passava da tela com nomes de loja compridos, como "Loja Demonstração". Agora ele encolhe e corta o nome.
+- **README e licença (2026-12-16):**
+  - o `README.md`, em português, e o `README.en.md` apresentam o projeto, as contas da demo, o que a loja faz, as telas e como o front é feito;
+  - as imagens ficam em `docs/images/`: o GIF do começo do tour do dono e quatro telas (Início, lista, uma OS e o Início no celular), cada uma no tema claro e no escuro;
+  - as capturas saíram da demo local, recriada antes de cada rodada, por um script do Playwright que segue o tour;
+  - o `LICENSE` diz "todos os direitos reservados", em português e em inglês, e o `package.json` ganhou `"license": "UNLICENSED"`.
 
 ### F9: máscara de telefone
 
@@ -342,3 +347,5 @@ Pedido do dono do projeto em 2026-12-15. Os três campos de telefone formatam o 
 | 2026-12-16 | Branch `dev` para o trabalho do dia a dia, e a `main` só com o que está em produção. Cada commit vai direto na `dev`, sem PR; a cada deploy, a `main` avança até ela (`git merge --ff-only dev`) e o deploy sai da `main`. A `dev` corresponde ao branch `dev` do Neon, e a `main`, ao projeto `consertiva-production` | Pedido do dono do projeto, como boa prática: a `main` mostra sempre o que está no ar, e dá para voltar a ela sem procurar o commit do último deploy | Continuar só com a `main`, que mistura o que está no ar com o que ainda não foi publicado |
 | 2026-12-16 | A CSP passa a bloquear e libera o Web Analytics do Cloudflare | O dono do projeto quer saber quantas pessoas visitam o site, principalmente a demo. O Web Analytics é grátis, já vinha ligado no Cloudflare e não usa cookies nem identifica quem visita, então não pede aviso de consentimento | Desligar o Web Analytics no painel do Cloudflare; um analytics com cookies, como o Google Analytics, que pediria aviso de consentimento |
 | 2026-12-16 | O endereço da OS leva o número (`/service-orders/30`), e um endereço antigo, com o id, ainda abre e passa para o número | O número é o que a loja vê e fala com o cliente, e o subdomínio já diz qual é a loja. O site está no ar desde a véspera, então pode haver link guardado com o id | Manter o id no endereço; deixar de abrir os endereços antigos |
+| 2026-12-16 | Licença "todos os direitos reservados" (`LICENSE` e `"license": "UNLICENSED"`), com o código aberto para leitura e avaliação | O repositório é público para recrutadores avaliarem, mas a Consertiva é um produto, e uma licença aberta deixaria qualquer um usar o código num serviço concorrente | MIT ou outra licença aberta; nenhum arquivo de licença, que tem o mesmo efeito legal mas não diz nada a quem lê |
+| 2026-12-16 | As telas do README em `<picture>`, uma versão clara e uma escura, e o GIF do tour só no tema escuro | O GitHub mostra a versão do tema de quem lê. O GIF é um só porque são 11 quadros e 512 kB, e o tema escuro é o que mais aparece nas capturas do tour | Só imagens claras; um vídeo, que o GitHub só toca quando enviado pelo site, fora do repositório |

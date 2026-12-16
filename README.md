@@ -1,17 +1,97 @@
 # Consertiva Web
 
-Frontend da Consertiva, o sistema de ordens de serviço para assistências técnicas. Ele conversa com a [Consertiva API](https://github.com/rafaelkremser/consertiva-api).
+**Português** · [English](README.en.md)
 
-## Uma loja por subdomínio
+A Consertiva é um sistema de ordens de serviço para assistências técnicas. Com ela, a loja:
 
-Cada loja tem o próprio endereço, e o front descobre qual é a loja pelo subdomínio:
+- recebe o aparelho e abre a OS;
+- acompanha o conserto etapa por etapa;
+- avisa o cliente;
+- vê quanto faturou.
 
-| Endereço local | O que abre |
-|---|---|
-| `http://localhost:5173` | Site público, onde as lojas se cadastram |
-| `http://loja-a.localhost:5173` | A loja `loja-a` |
+Várias lojas usam o mesmo sistema, cada uma no próprio endereço (`sualoja.consertiva.com.br`) e com uma equipe de papéis diferentes.
 
-Chrome e Edge mandam qualquer `*.localhost` para o próprio computador, então nada precisa ser configurado. Em produção, o domínio troca por variável de ambiente, sem mudar código.
+Este repositório é o front, em React. A API, em NestJS, fica no [consertiva-api](https://github.com/rafaelkremser/consertiva-api).
+
+## Experimente
+
+A loja de demonstração está em **[demo.consertiva.com.br](https://demo.consertiva.com.br)**. Escolha com que papel entrar, e um tour com balões atravessa as telas mostrando o que aquele papel faz.
+
+| Papel | E-mail | O que faz |
+|---|---|---|
+| Dono | `dono@demo.consertiva.test` | Vê o faturamento e os números da equipe, distribui o trabalho e cuida das contas |
+| Técnico | `tecnico@demo.consertiva.test` | Faz o diagnóstico, lança peças e serviços e acompanha cada conserto |
+| Atendente | `atendente@demo.consertiva.test` | Recebe o cliente e o aparelho, abre a OS e avisa quando está pronto |
+
+- **Senha:** as três contas usam `consertiva-demo`.
+- **Dados:** são fictícios e são recriados todo dia às 4h (horário de Brasília).
+- **Primeiro acesso:** a API dorme quando ninguém usa, então o primeiro acesso pode levar alguns segundos.
+
+![O começo do tour do dono: os números da loja, o aviso ao cliente e a entrega que entra no faturamento](docs/images/tour.gif)
+
+## O que a loja faz nela
+
+- **Ordens de serviço:**
+  - numeradas por loja;
+  - nove status, de "Aberta" a "Entregue" ou "Cancelada";
+  - peças e serviços, orçamento, desconto, prioridade, previsão de entrega e garantia;
+  - um histórico com cada mudança, quem fez e quando.
+- **Aviso ao cliente:** a loja registra que avisou o cliente, e a lista mostra quem ainda espera aviso. Fora da demo, o botão "Abrir WhatsApp" já leva ao número do cliente.
+- **Clientes e aparelhos:** o cadastro de cada cliente, com os aparelhos dele. O telefone tem máscara.
+- **Início:**
+  - as OS em andamento, as atrasadas, as prontas para retirada e as que esperam aviso;
+  - o faturamento do mês, comparado ao mesmo período do mês anterior;
+  - o gráfico dos últimos 30 dias;
+  - os números por técnico e o tempo médio em cada etapa.
+- **Equipe:** são quatro papéis (dono, administrador, técnico e atendente). Cada um vê só o que pode fazer: a tela esconde o resto, e a API recusa.
+- **Cadastro de loja:** é público, e a loja nasce aguardando aprovação.
+
+## Telas
+
+O Início, com os números da loja:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
+  <img alt="O Início: OS em andamento, prontas e esperando aviso, o faturamento do mês e o gráfico dos últimos 30 dias" src="docs/images/dashboard-light.png">
+</picture>
+
+A lista de ordens de serviço, com os filtros:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/orders-dark.png">
+  <img alt="A lista de ordens de serviço, com filtros por número, status, técnico e precisa de aviso" src="docs/images/orders-light.png">
+</picture>
+
+Uma OS em reparo, com as peças e os serviços:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/order-dark.png">
+  <img alt="A OS nº 21, em reparo: cliente, aparelho, técnico, datas, diagnóstico, peças e serviços" src="docs/images/order-light.png">
+</picture>
+
+No celular:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/phone-dark.png">
+  <img alt="O Início no celular" src="docs/images/phone-light.png" width="300">
+</picture>
+
+## Como o front é feito
+
+- **Uma loja por subdomínio:** o front descobre a loja pelo endereço (`loja.consertiva.com.br`) e manda o endereço dela no login. Depois disso, a loja vem do token. O domínio vem de variável de ambiente, nunca fixo no código.
+- **Sessão:**
+  - o token de acesso fica só na memória, e o de renovação no `localStorage`;
+  - um 401 renova o token pelo interceptor do axios e repete o pedido;
+  - um 403 é uma recusa de verdade.
+- **Papéis:** cada tela pergunta o papel antes de mostrar um botão. Quem garante a regra é a API; a tela só não oferece o que vai ser recusado.
+- **O tour da demo** ([`src/demo/tour/`](src/demo/tour)):
+  - é um motor próprio, sobre o Popover do Radix, com os passos declarados por papel;
+  - navega entre as telas, espera o elemento aparecer e avança quando a ação dá certo, ouvindo as mutações do TanStack Query;
+  - o porquê de não usar o driver.js está nas Decisões do roadmap.
+- **Uma CSP que bloqueia:** o site só carrega o que vem dele mesmo, da API e do Web Analytics do Cloudflare. Por isso:
+  - o zod roda sem `new Function` (`jitless`);
+  - o gráfico do Início é feito à mão, em SVG: a página inteira tem 3,8 kB comprimidos, contra 108 kB só do recharts.
+- **Endereços que a loja lê:** a OS abre pelo número que a loja vê (`/service-orders/21`), e os filtros da lista ficam no endereço.
 
 ## Rodando localmente
 
@@ -24,6 +104,16 @@ Requisitos:
 npm install
 npm run dev
 ```
+
+Cada loja tem o próprio endereço, e o front descobre qual é a loja pelo subdomínio:
+
+| Endereço local | O que abre |
+|---|---|
+| `http://localhost:5173` | Site público, onde as lojas se cadastram |
+| `http://demo.localhost:5173` | A loja demo, que a API cria ao subir |
+| `http://loja-a.localhost:5173` | A loja `loja-a` |
+
+Chrome e Edge mandam qualquer `*.localhost` para o próprio computador, então nada precisa ser configurado.
 
 As variáveis de ambiente de desenvolvimento ficam no `.env.development`, que é versionado porque não guarda segredos. Para mudar um valor só na sua máquina, crie um `.env.development.local`, que o git ignora.
 
@@ -44,9 +134,12 @@ As variáveis de ambiente de desenvolvimento ficam no `.env.development`, que é
 | `npm run test:e2e` | Roda os testes de ponta a ponta contra a API de verdade (veja abaixo) |
 | `npm run deploy` | Gera o build com o `.env.production` e publica no Cloudflare (veja "Produção") |
 
-## Testes de ponta a ponta
+## Testes
 
-Os testes em `e2e/` usam o Playwright e passam pelas telas como uma pessoa faria, contra a API e um banco reais. O `npm run test:e2e`:
+- **Unidade:** Vitest com Testing Library (happy-dom) cobre os componentes, as regras de cada papel, o cache das OS e o motor do tour.
+- **Ponta a ponta:** os testes em `e2e/` usam o Playwright e passam pelas telas como uma pessoa faria, contra a API e um banco reais. Eles incluem os três tours da demo, do primeiro ao último balão.
+
+O `npm run test:e2e`:
 
 1. compila a API da pasta ao lado (`../consertiva-api`; `E2E_API_DIR` muda o caminho);
 2. cria um branch temporário do Neon a partir do `dev` e aplica nele as migrations da API;
@@ -58,15 +151,20 @@ Requisitos, além dos da API:
 - O CLI do Neon com login feito (`neon auth`). O projeto vem do `.neon` da API (`neon set-context`) ou de `NEON_PROJECT_ID`.
 - O navegador do Playwright, instalado uma vez com `npx playwright install chromium`.
 
-O que vem depois do `--` vai para o Playwright: `npm run test:e2e -- --headed` mostra o navegador, e `npm run test:e2e -- e2e/sign-up.spec.ts` roda um arquivo só. Quando um teste falha, o relatório fica em `playwright-report/` (`npx playwright show-report`), com o passo a passo de cada falha.
+O que vem depois do `--` vai para o Playwright:
+
+- `npm run test:e2e -- --headed` mostra o navegador;
+- `npm run test:e2e -- e2e/sign-up.spec.ts` roda um arquivo só.
+
+Quando um teste falha, o relatório fica em `playwright-report/` (`npx playwright show-report`), com o passo a passo de cada falha.
 
 ## Produção
 
-O site roda no Cloudflare Workers, que serve só os arquivos do build: o domínio principal é o site público, e cada loja abre no próprio subdomínio (`loja.consertiva.com.br`).
+O site roda no Cloudflare Workers, que serve só os arquivos do build. O domínio principal é o site público, e cada loja abre no próprio subdomínio (`loja.consertiva.com.br`).
 
 - **`wrangler.jsonc`:** as rotas (o domínio e o curinga das lojas) e o envio de qualquer página desconhecida para o app, porque quem cuida dos caminhos é o React Router.
 - **`.env.production`:** o endereço da API e o domínio, que entram no build. Não tem segredo, então fica no git.
-- **`public/_headers`:** os cabeçalhos de segurança. A política de conteúdo (CSP) só avisa por enquanto e passa a bloquear quando o primeiro deploy mostrar que nada a viola.
+- **`public/_headers`:** os cabeçalhos de segurança, com a CSP que bloqueia o que não for do site, da API ou do Web Analytics do Cloudflare.
 - **Antes do primeiro `npm run deploy`:** um `npx wrangler login` nesta máquina.
 
 O passo a passo completo, com a API e o DNS, está no [`docs/deploy.md` da API](https://github.com/rafaelkremser/consertiva-api/blob/main/docs/deploy.md).
@@ -79,4 +177,10 @@ O passo a passo completo, com a API e o DNS, está no [`docs/deploy.md` da API](
 - **Formulários e avisos:** react-hook-form com zod, e sonner para os avisos.
 - **Qualidade:** Vitest com Testing Library (happy-dom), Playwright, oxlint e Prettier.
 
-O plano das etapas e as decisões tomadas estão em [`docs/roadmap.md`](docs/roadmap.md).
+## Decisões
+
+O plano das etapas e as decisões, cada uma com o porquê e as alternativas descartadas, estão em [`docs/roadmap.md`](docs/roadmap.md).
+
+## Licença
+
+Todos os direitos reservados. O código está aberto para leitura e avaliação, não para uso; os detalhes estão em [`LICENSE`](LICENSE). As bibliotecas de terceiros mantêm as licenças delas.
