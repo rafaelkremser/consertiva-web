@@ -91,7 +91,7 @@ const OWNER_TOUR: TourStep[] = [
     route: '/',
     target: 'dashboard-operations',
     title: 'Como a loja está agora',
-    text: 'OS em andamento, prontas para retirada e clientes esperando aviso. A loja é fictícia e volta ao original todo dia às 4h: pode mexer à vontade.',
+    text: 'OS em andamento, prontas para retirada e clientes esperando aviso. A loja é fictícia e volta ao original todo dia às 4h.',
   },
   {
     route: '/',

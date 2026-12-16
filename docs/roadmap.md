@@ -106,7 +106,7 @@ O projeto parte do `pizza-shop`, um projeto de escola com React, shadcn e TanSta
 
 ### F4.1: desativar e mudar o papel
 
-- **Um menu em cada linha da equipe,** para dono e administrador, com "Mudar papel" e "Desativar acesso" (ou "Reativar acesso", para quem está inativo). Ele só aparece em quem a pessoa pode mexer, com a mesma regra da API:
+- **Um menu em cada linha da equipe,** para dono e administrador, com "Mudar papel" e "Desativar acesso" (ou "Reativar acesso", para quem está inativo). Ele só aparece em quem a pessoa pode alterar, com a mesma regra da API:
   - o dono mexe em administradores, técnicos e atendentes;
   - o administrador, só em técnicos e atendentes;
   - ninguém mexe no dono nem em si mesmo.

@@ -18,8 +18,8 @@ export function StageTimes({ stages }: { stages: StageTime[] }) {
           Tempo em cada etapa
         </h2>
         <p className="text-sm text-muted-foreground">
-          Quanto as OS costumam ficar em cada status, nos últimos 90 dias. Em
-          "Pronta", é o tempo até o cliente buscar.
+          Duração média por status nos últimos 90 dias. Em "Pronta", mede o
+          tempo até o cliente retirar o equipamento.
         </p>
       </div>
 
