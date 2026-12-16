@@ -23,7 +23,7 @@ O projeto parte do `pizza-shop`, um projeto de escola com React, shadcn e TanSta
 | F5 | Dashboard | Feito ([PR #6](https://github.com/rafaelkremser/consertiva-web/pull/6)) |
 | F5.1 | Métricas por técnico e tempo em cada etapa, só para dono e administrador | Feito ([PR #7](https://github.com/rafaelkremser/consertiva-web/pull/7)) |
 | F6 | Testes de ponta a ponta (Playwright) contra a API e um banco reais | Feito ([PR #8](https://github.com/rafaelkremser/consertiva-web/pull/8)) |
-| F7 | Deploy: hospedagem da API e do front, domínio, e o checklist do primeiro deploy da API | **Em andamento**: no ar desde 2026-12-16, com o front no Cloudflare e a API no Fly, em Ashburn, na Virgínia (arquivos do deploy no [PR #9](https://github.com/rafaelkremser/consertiva-web/pull/9) e no [consertiva-api #22](https://github.com/rafaelkremser/consertiva-api/pull/22)); falta a CSP passar a bloquear |
+| F7 | Deploy: hospedagem da API e do front, domínio, e o checklist do primeiro deploy da API | Feito em 2026-12-16: no ar, com o front no Cloudflare e a API no Fly, em Ashburn, na Virgínia (arquivos do deploy no [PR #9](https://github.com/rafaelkremser/consertiva-web/pull/9) e no [consertiva-api #22](https://github.com/rafaelkremser/consertiva-api/pull/22)) |
 | F8 | Loja demo para recrutadores: entrada com as três contas, aviso fixo e um tour guiado para cada papel | Feito ([PR #14](https://github.com/rafaelkremser/consertiva-web/pull/14)) |
 | F9 | Máscara nos campos de telefone: os dois do cliente e o da loja no cadastro | Feito em 2026-12-15 |
 
@@ -172,7 +172,7 @@ Pedido do dono do projeto em 2026-10-30. Tudo só para dono e administrador: o t
 - **Cada pessoa faz login uma vez por rodada,** pela API, e o teste já começa com o token de renovação no navegador. A API aceita só 10 logins por minuto do mesmo IP, por isso os testes rodam um de cada vez.
 - **Encontrado no teste e corrigido:** o aviso "No `HydrateFallback` element provided" do React Router saía em toda tela do painel. O `hydrateFallbackElement: null` das rotas não conta como fallback; agora é um componente que não mostra nada, com o mesmo efeito na tela.
 
-### F7: deploy (em andamento)
+### F7: deploy
 
 - **Feito pelo dono do projeto:** registrou o domínio `consertiva.com.br` e criou a conta no Cloudflare. Os servidores de DNS já são os do Cloudflare (em 2026-10-31, esperando o registro.br concluir a troca).
 - **Front no Cloudflare Workers,** só com os arquivos do build (`wrangler.jsonc`):
@@ -180,7 +180,7 @@ Pedido do dono do projeto em 2026-10-30. Tudo só para dono e administrador: o t
   - a rota `*.consertiva.com.br/*` serve todas as lojas;
   - qualquer caminho que não é arquivo recebe o app, porque quem cuida das rotas é o React Router.
   - Publica com `npm run deploy`, que gera o build com o `.env.production` (API em `https://api.consertiva.com.br`).
-- **Cabeçalhos de segurança** em `public/_headers`: `nosniff`, sem iframes, `Referrer-Policy` e `Permissions-Policy`. A política de conteúdo (CSP) só avisa por enquanto e passa a bloquear quando o primeiro deploy mostrar que nada a viola.
+- **Cabeçalhos de segurança** em `public/_headers`: `nosniff`, sem iframes, `Referrer-Policy` e `Permissions-Policy`. A política de conteúdo (CSP) só avisou no primeiro deploy e passou a bloquear no mesmo dia, depois de conferida.
 - **Encontrado ao preparar e corrigido:** o zod compila os esquemas com `new Function`, que a CSP não permite. Agora todo arquivo pega o `z` de `src/lib/zod.ts`, que desliga isso antes de qualquer esquema existir, e o lint recusa importar o `zod` direto. Ligar a opção só no `main.tsx` não bastava: o build junta o zod e os primeiros esquemas num pedaço que roda antes.
 - **Testado localmente,** com o build de produção servido pelo `wrangler dev`:
   - os caminhos das telas abrem o app;
@@ -192,7 +192,7 @@ Pedido do dono do projeto em 2026-10-30. Tudo só para dono e administrador: o t
   - `consertiva.com.br`, as lojas pelo subdomínio e `demo.consertiva.com.br` abrem, com os cabeçalhos de segurança, e o `http://` leva ao `https://`;
   - as três contas da demo entram, e o tour de cada uma abre sozinho;
   - a API responde em `api.consertiva.com.br`, com o certificado emitido pelo Fly. Ela ficou em Ashburn, na Virgínia, e não em São Paulo, porque o Fly deixou de aceitar máquinas lá; o motivo está nas decisões do `consertiva-api`.
-  - A CSP só acusou o script do Web Analytics que o Cloudflare põe nas páginas (`static.cloudflareinsights.com`). Antes de ela passar a bloquear, falta decidir se esse script fica.
+  - A CSP só acusou o script do Web Analytics que o Cloudflare põe nas páginas (`static.cloudflareinsights.com`). O dono do projeto quis manter as estatísticas de visita, então a CSP libera esse script e o envio dele para `cloudflareinsights.com`, e passou a bloquear todo o resto.
 
 ### F8: loja demo para recrutadores
 
@@ -339,3 +339,4 @@ Pedido do dono do projeto em 2026-12-15. Os três campos de telefone formatam o 
 | 2026-12-15 | O celular é reconhecido pelo 9 depois do DDD, e não pela quantidade de dígitos | Assim o hífen não muda de lugar no último dígito. Desde 2016, todo celular do Brasil tem 9 dígitos e começa com 9, e nenhum fixo começa com 9 | Formatar pela quantidade de dígitos, "(11) 9876-5432" até chegar o 11º |
 | 2026-12-14 | Commits direto na `main`, sem branch por tarefa nem PR | Pedido do dono do projeto, que trabalha sozinho: a branch e o PR só atrasavam. O deploy continua manual (`fly deploy` e `npm run deploy`), então um commit na `main` não vai sozinho para produção. A branch `dev` prevista para o primeiro deploy volta a ser decidida nele | Manter a branch curta e o PR por tarefa, o fluxo usado desde 2026-10-14 |
 | 2026-12-16 | Branch `dev` para o trabalho do dia a dia, e a `main` só com o que está em produção. Cada commit vai direto na `dev`, sem PR; a cada deploy, a `main` avança até ela (`git merge --ff-only dev`) e o deploy sai da `main`. A `dev` corresponde ao branch `dev` do Neon, e a `main`, ao projeto `consertiva-production` | Pedido do dono do projeto, como boa prática: a `main` mostra sempre o que está no ar, e dá para voltar a ela sem procurar o commit do último deploy | Continuar só com a `main`, que mistura o que está no ar com o que ainda não foi publicado |
+| 2026-12-16 | A CSP passa a bloquear e libera o Web Analytics do Cloudflare | O dono do projeto quer saber quantas pessoas visitam o site, principalmente a demo. O Web Analytics é grátis, já vinha ligado no Cloudflare e não usa cookies nem identifica quem visita, então não pede aviso de consentimento | Desligar o Web Analytics no painel do Cloudflare; um analytics com cookies, como o Google Analytics, que pediria aviso de consentimento |
