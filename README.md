@@ -73,7 +73,7 @@ No celular:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/phone-dark.png">
-  <img alt="O Início no celular" src="docs/images/phone-light.png" width="300">
+  <img alt="A OS nº 21 no celular" src="docs/images/phone-light.png" width="300">
 </picture>
 
 ## Como o front é feito

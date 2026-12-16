@@ -221,7 +221,7 @@ Pedido do dono do projeto em 2026-12-14: deixar a Consertiva no ar para recrutad
   - no celular, o botão da conta no cabeçalho não encolhia e passava da tela com nomes de loja compridos, como "Loja Demonstração". Agora ele encolhe e corta o nome.
 - **README e licença (2026-12-16):**
   - o `README.md`, em português, e o `README.en.md` apresentam o projeto, as contas da demo, o que a loja faz, as telas e como o front é feito;
-  - as imagens ficam em `docs/images/`: o GIF do começo do tour do dono e quatro telas (Início, lista, uma OS e o Início no celular), cada uma no tema claro e no escuro;
+  - as imagens ficam em `docs/images/`: o GIF do começo do tour do dono e quatro telas (Início, lista, uma OS e a mesma OS no celular), cada uma no tema claro e no escuro;
   - as capturas saíram da demo local, recriada antes de cada rodada, por um script do Playwright que segue o tour;
   - o `LICENSE` diz "todos os direitos reservados", em português e em inglês, e o `package.json` ganhou `"license": "UNLICENSED"`.
 
@@ -317,7 +317,7 @@ Pedido do dono do projeto em 2026-12-16: textos mais formais e sérios, sem fras
   - os testes que procuravam os textos antigos passaram aos novos;
   - Vitest (233), tipos, oxlint e os 10 do Playwright passam. O teste dos três tours travava no segundo balão antes da correção acima.
 - **Conferido à mão** no painel do navegador, num branch temporário do Neon: a página clara com o sistema no escuro, a entrada da demo, o Início, a OS e o diálogo de aviso com os textos novos, e o balão do faturamento inteiro numa tela de 1280 × 720.
-- **Pendente:** as telas e o GIF dos READMEs ainda mostram os textos antigos (o GIF ainda tem "pode mexer à vontade") e o tema escuro.
+- **As telas e o GIF dos READMEs foram refeitos** com os textos novos, nos dois repositórios, com a demo recriada antes de cada tema. O GIF passou ao tema claro, o padrão. O texto da imagem do celular dizia "O Início", mas a imagem mostra a OS nº 21, e passou a dizer isso.
 
 ## Mudanças na API
 
@@ -429,3 +429,4 @@ Pedido do dono do projeto em 2026-12-16: textos mais formais e sérios, sem fras
 | 2026-12-16 | Tom formal em todos os textos: a forma impessoal, "alterar", "aguardando", "Tente novamente" e nenhuma exclamação | Pedido do dono do projeto, que achou o tom de conversa pouco sério para um produto de loja. Os botões ficaram com os nomes de antes, porque já eram neutros e o tour e os testes apontam para eles | Manter o tom de conversa; trocar também os botões ("Alterar status"), que mudaria o vocabulário das telas sem ganhar em formalidade |
 | 2026-12-16 | O tema claro como padrão, no lugar de seguir o sistema | Pedido do dono do projeto. A escolha de cada pessoa continua guardada no navegador, e "Sistema" continua no menu para quem prefere | Seguir o sistema, como até aqui; tirar a opção do tema escuro |
 | 2026-12-16 | O tour rola até sobrar espaço para o balão abaixo ou acima do alvo, e não só até o alvo aparecer | Um alvo alto, como os cartões e o gráfico do faturamento, deixava o balão sem espaço dos dois lados numa tela baixa, com o "Próximo" fora dela. Subir o alvo resolve sem mudar o balão nem os textos | Encurtar o texto do balão, que voltaria a quebrar com o próximo texto longo; mandar todo balão para o canto da tela, longe do que ele explica |
+| 2026-12-16 | O GIF do tour no tema claro, no lugar do escuro | O tema claro passou a ser o padrão, e o GIF mostra a tela que o visitante encontra ao entrar | Um GIF por tema em `<picture>`, que dobraria o peso das imagens no repositório |

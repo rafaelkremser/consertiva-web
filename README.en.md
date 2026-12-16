@@ -73,7 +73,7 @@ On a phone:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/phone-dark.png">
-  <img alt="The dashboard on a phone" src="docs/images/phone-light.png" width="300">
+  <img alt="Service order no. 21 on a phone" src="docs/images/phone-light.png" width="300">
 </picture>
 
 ## How the front end is built
