@@ -283,9 +283,11 @@ Pedido do dono do projeto em 2026-12-16: os campos de valor como nos apps de ban
 - **Até R$ 99.999.999,99,** o que cabe nas colunas `Decimal(10, 2)` do banco. O dígito além disso fica de fora.
 - **O "R$" aparece dentro do campo,** à esquerda, e saiu dos rótulos. No celular, abre o teclado só de números (`inputmode="numeric"`), sem vírgula, porque ela não faz falta.
 - **O form recebe o texto formatado** ("1.234,56"), que o `parseMoney` já lia. Com o campo vazio, o valor unitário avisa "Informe o valor.".
+- **O total do item** (quantidade × valor unitário) também precisa caber no limite. O diálogo avisa "O total do item passa de R$ 99.999.999,99." antes de enviar, e a API recusa do mesmo jeito (A17). A quantidade ganhou o teto da coluna `Int`.
 - **Testes:**
   - Vitest: a regra (digitar, apagar, o zero, o limite e colar);
   - Vitest: o campo com o react-hook-form, inclusive o clique no meio e a seleção;
+  - Vitest: o diálogo do item, que não envia um total acima do limite e envia um no limite exato;
   - mutação: as oito regras quebradas uma a uma, todas pegas pelos testes;
   - os 10 do Playwright passam sem mudança, porque o `fill('350,00')` continua dando R$ 350,00.
 - **Testado à mão no Chromium:** digitar, o Backspace, o clique no meio, selecionar tudo e digitar, o zero no valor final salvo como 0 pela API, o aviso do valor unitário vazio, e o campo no celular.
@@ -309,6 +311,7 @@ Pedido do dono do projeto em 2026-12-16: os campos de valor como nos apps de ban
 | A14 | Loja demo: `demo` reservado, recriada todo dia às 4h pela própria API, as três contas travadas (senha, papel e desativação) e limites de gravação por IP | F8 | Feito na API, no commit [`ba9ec7d`](https://github.com/rafaelkremser/consertiva-api/commit/ba9ec7d), que entrou direto na `main`, sem PR; tela no F8 |
 | A15 | Problema relatado da OS sem mínimo de caracteres, só sem ficar vazio, ao abrir e ao editar | Pedido do dono do projeto em 2026-12-15: "Não liga", o relato mais comum, tem 8 caracteres e era recusado pelo mínimo de 10. No front, a abertura e a edição da OS pedem só "Descreva o problema." | Feito na API, no commit [`ba09151`](https://github.com/rafaelkremser/consertiva-api/commit/ba09151); front no mesmo dia |
 | A16 | OS pelo número que a loja vê (`GET /service-orders/number/:number`), procurada só entre as OS da loja | Pedido do dono do projeto em 2026-12-16: o endereço da tela da OS leva o número (`/service-orders/30`), e não o id. No front, a lista, o tour e a abertura de uma OS levam ao número; os dados da tela ficam guardados pelo número, e os diálogos continuam mandando o id à API | Feito na API, no commit [`4812164`](https://github.com/rafaelkremser/consertiva-api/commit/4812164); front no mesmo dia |
+| A17 | Valores e quantidades que não cabem no banco dão 400, e não 500: os valores de 0 a 99.999.999,99, a quantidade inteira e o total do item no limite | F11: a máscara para no limite, mas o total do item e quem chama a API direto passavam dele | Feito em 2026-12-16 |
 | A9 | Aviso ao cliente: a OS guarda quando a loja avisou o cliente, mudar o status apaga, `POST /service-orders/:id/notices` registra (com canal e observação, no histórico) e a lista filtra `needsCustomerNotice` | F3.1: marca "Avisar cliente", filtro "Precisa avisar", botão de registrar aviso e atalho de WhatsApp | Feito ([consertiva-api #19](https://github.com/rafaelkremser/consertiva-api/pull/19)); front no F3.1 |
 
 ## Débitos conhecidos

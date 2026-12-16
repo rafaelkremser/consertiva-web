@@ -2,6 +2,7 @@ import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Route, Routes, useLocation } from 'react-router'
 
+import { addServiceOrderItem } from '@/api/add-service-order-item'
 import { changeServiceOrderStatus } from '@/api/change-service-order-status'
 import { fetchServiceOrderHistory } from '@/api/fetch-service-order-history'
 import { fetchUsers } from '@/api/fetch-users'
@@ -29,6 +30,9 @@ afterEach(() => {
   tenant.slug = null
 })
 
+vi.mock('@/api/add-service-order-item', () => ({
+  addServiceOrderItem: vi.fn(),
+}))
 vi.mock('@/api/change-service-order-status', () => ({
   changeServiceOrderStatus: vi.fn(),
 }))
@@ -322,6 +326,49 @@ describe('Service Order Details', () => {
     expect(
       screen.getByRole('dialog', { name: 'Registrar aviso' }),
     ).toBeInTheDocument()
+  })
+
+  // Decimal(10, 2) holds up to R$ 99.999.999,99, and so does an item's total
+  it('should not send an item whose total does not fit', async () => {
+    vi.mocked(addServiceOrderItem).mockResolvedValue(
+      {} as Awaited<ReturnType<typeof addServiceOrderItem>>,
+    )
+    const user = userEvent.setup()
+    renderAs('TECHNICIAN')
+
+    await user.click(
+      await screen.findByRole('button', { name: 'Adicionar item' }),
+    )
+    const dialog = screen.getByRole('dialog')
+    await user.type(within(dialog).getByLabelText('Descrição'), 'Tela')
+    await user.clear(within(dialog).getByLabelText('Quantidade'))
+    await user.type(within(dialog).getByLabelText('Quantidade'), '3')
+    const price = within(dialog).getByLabelText('Valor unitário')
+    await user.type(price, '3333333334')
+    await user.click(within(dialog).getByRole('button', { name: 'Adicionar' }))
+
+    expect(
+      await within(dialog).findByText(
+        /^O total do item passa de R\$\s99\.999\.999,99\.$/,
+      ),
+    ).toBeInTheDocument()
+    expect(addServiceOrderItem).not.toHaveBeenCalled()
+
+    await user.type(price, '{Backspace}3')
+    await user.click(within(dialog).getByRole('button', { name: 'Adicionar' }))
+
+    expect(addServiceOrderItem).toHaveBeenCalledWith(
+      {
+        serviceOrderId: 'so1',
+        item: {
+          type: 'SERVICE',
+          description: 'Tela',
+          quantity: 3,
+          unitPrice: 33_333_333.33,
+        },
+      },
+      expect.anything(),
+    )
   })
 
   it('should record the notice with the channel and the note', async () => {

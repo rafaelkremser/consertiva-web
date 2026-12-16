@@ -3,6 +3,14 @@ import { onlyDigits } from '@/lib/format'
 // Up to R$ 99.999.999,99, what the database columns hold: 10 digits,
 // counting the cents
 const MAX_DIGITS = 10
+export const MAX_AMOUNT = 99_999_999.99
+
+// The quantity times the unit price, an item's total, is stored too. In
+// cents: in floating point, 41 times 2.439.024,39, exactly the limit, would
+// come out a little over it
+export function fitsItemTotal(quantity: number, unitPrice: number) {
+  return Math.round(unitPrice * 100) * quantity <= Math.round(MAX_AMOUNT * 100)
+}
 
 // "123456" -> "1.234,56": digits read as cents, as a bank app shows them
 export function formatCents(digits: string) {

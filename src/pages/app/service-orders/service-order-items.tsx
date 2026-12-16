@@ -40,6 +40,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { formatMoney, parseMoney } from '@/lib/format'
+import { fitsItemTotal, MAX_AMOUNT } from '@/lib/money'
 import {
   getItemTypeLabel,
   getTotalLines,
@@ -208,17 +209,30 @@ function ItemRow({ serviceOrder, item, canEdit }: ItemRowProps) {
   )
 }
 
-const addItemForm = z.object({
-  type: z.enum(['SERVICE', 'PART', 'OTHER']),
-  description: z.string().trim().min(1, 'Descreva o item.'),
-  quantity: z.coerce
-    .number<string>()
-    .int('Use um número inteiro.')
-    .min(1, 'A quantidade mínima é 1.'),
-  unitPrice: z
-    .string()
-    .refine((value) => parseMoney(value) !== null, 'Informe o valor.'),
-})
+// The quantity is an Int column
+const MAX_QUANTITY = 2_147_483_647
+
+const addItemForm = z
+  .object({
+    type: z.enum(['SERVICE', 'PART', 'OTHER']),
+    description: z.string().trim().min(1, 'Descreva o item.'),
+    quantity: z.coerce
+      .number<string>()
+      .int('Use um número inteiro.')
+      .min(1, 'A quantidade mínima é 1.')
+      .max(MAX_QUANTITY, 'Use uma quantidade menor.'),
+    unitPrice: z
+      .string()
+      .refine((value) => parseMoney(value) !== null, 'Informe o valor.'),
+  })
+  // The API refuses it too, but the form can say why
+  .refine(
+    (item) => fitsItemTotal(item.quantity, parseMoney(item.unitPrice) ?? 0),
+    {
+      message: `O total do item passa de ${formatMoney(MAX_AMOUNT)}.`,
+      path: ['unitPrice'],
+    },
+  )
 
 type AddItemFormInput = z.input<typeof addItemForm>
 type AddItemForm = z.output<typeof addItemForm>

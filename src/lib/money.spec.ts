@@ -1,4 +1,10 @@
-import { formatCents, maskMoney, pastedCents } from './money'
+import {
+  fitsItemTotal,
+  formatCents,
+  MAX_AMOUNT,
+  maskMoney,
+  pastedCents,
+} from './money'
 
 describe('formatCents', () => {
   it('should read the digits as cents', () => {
@@ -143,5 +149,16 @@ describe('maskMoney', () => {
         pasted: '123456789,00',
       }),
     ).toEqual('1,50')
+  })
+})
+
+describe('fitsItemTotal', () => {
+  it('should take an item whose total fits, down to the cent', () => {
+    expect(fitsItemTotal(1, MAX_AMOUNT)).toBe(true)
+    expect(fitsItemTotal(3, 33_333_333.33)).toBe(true)
+    expect(fitsItemTotal(41, 2_439_024.39)).toBe(true)
+
+    expect(fitsItemTotal(3, 33_333_333.34)).toBe(false)
+    expect(fitsItemTotal(2, 50_000_000)).toBe(false)
   })
 })
