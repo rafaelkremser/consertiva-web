@@ -267,6 +267,7 @@ Pedido do dono do projeto em 2026-12-16, depois de ver um layout no Dribbble: da
   - Vitest, tipos, oxlint e os 10 do Playwright passam;
   - o teste dos três tours falhou uma vez numa corrida antiga: a lista mantém as linhas anteriores enquanto busca a filtrada (`keepPreviousData`), e o teste clicava na primeira linha antes do filtro chegar. Agora ele espera a primeira linha mostrar "Avisar cliente".
 - **Conferido à mão** no painel do navegador, no tema claro e no escuro, e no celular, sem nada passando da tela.
+- **As telas e o GIF dos READMEs** foram refeitos com o violeta, nos dois repositórios, a partir de uma cópia limpa do commit e com a demo recriada antes de cada captura.
 
 ## Mudanças na API
 
