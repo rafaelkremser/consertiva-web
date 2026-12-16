@@ -47,6 +47,8 @@ import {
 import { cn } from '@/lib/utils'
 import { MUTATION_KEYS } from '@/lib/mutation-keys'
 
+import { serviceOrderQueryKey } from './service-order-cache'
+
 interface ServiceOrderItemsProps {
   serviceOrder: ServiceOrder
   canEdit: boolean
@@ -76,7 +78,7 @@ export function ServiceOrderItems({
             </DialogTrigger>
 
             <AddItemDialog
-              serviceOrderId={serviceOrder.id}
+              serviceOrder={serviceOrder}
               onDone={() => setIsAdding(false)}
             />
           </Dialog>
@@ -112,7 +114,7 @@ export function ServiceOrderItems({
             {serviceOrder.items.map((item) => (
               <ItemRow
                 key={item.id}
-                serviceOrderId={serviceOrder.id}
+                serviceOrder={serviceOrder}
                 item={item}
                 canEdit={canEdit}
               />
@@ -148,12 +150,12 @@ export function ServiceOrderItems({
 }
 
 interface ItemRowProps {
-  serviceOrderId: string
+  serviceOrder: ServiceOrder
   item: ServiceOrderItem
   canEdit: boolean
 }
 
-function ItemRow({ serviceOrderId, item, canEdit }: ItemRowProps) {
+function ItemRow({ serviceOrder, item, canEdit }: ItemRowProps) {
   const queryClient = useQueryClient()
 
   const { mutate: removeItem, isPending } = useMutation({
@@ -161,7 +163,7 @@ function ItemRow({ serviceOrderId, item, canEdit }: ItemRowProps) {
     onSuccess: () => {
       toast.success('Item removido.')
       queryClient.invalidateQueries({
-        queryKey: ['service-order', serviceOrderId],
+        queryKey: serviceOrderQueryKey(serviceOrder.number),
       })
     },
     onError: () => {
@@ -189,7 +191,9 @@ function ItemRow({ serviceOrderId, item, canEdit }: ItemRowProps) {
             description={`"${item.description}" sai da OS.`}
             confirmLabel="Remover"
             isDeleting={isPending}
-            onConfirm={() => removeItem({ serviceOrderId, itemId: item.id })}
+            onConfirm={() =>
+              removeItem({ serviceOrderId: serviceOrder.id, itemId: item.id })
+            }
             trigger={
               <Button variant="ghost" size="icon-sm">
                 <Trash2 className="size-4" />
@@ -222,7 +226,7 @@ type AddItemFormInput = z.input<typeof addItemForm>
 type AddItemForm = z.output<typeof addItemForm>
 
 interface AddItemDialogProps {
-  serviceOrderId: string
+  serviceOrder: ServiceOrder
   onDone: () => void
 }
 
@@ -236,7 +240,7 @@ function AddItemDialog(props: AddItemDialogProps) {
 
 // Inside <DialogContent>, which is only mounted while the dialog is open, so
 // each opening starts over from the current data
-function AddItemDialogContent({ serviceOrderId, onDone }: AddItemDialogProps) {
+function AddItemDialogContent({ serviceOrder, onDone }: AddItemDialogProps) {
   const queryClient = useQueryClient()
 
   const {
@@ -260,14 +264,14 @@ function AddItemDialogContent({ serviceOrderId, onDone }: AddItemDialogProps) {
     // The totals are the API's to calculate, so the order is fetched again
     onSuccess: () =>
       queryClient.invalidateQueries({
-        queryKey: ['service-order', serviceOrderId],
+        queryKey: serviceOrderQueryKey(serviceOrder.number),
       }),
   })
 
   async function handleAdd(data: AddItemForm) {
     try {
       await addItem({
-        serviceOrderId,
+        serviceOrderId: serviceOrder.id,
         item: {
           type: data.type,
           description: data.description,

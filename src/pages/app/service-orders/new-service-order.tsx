@@ -212,7 +212,7 @@ function ServiceOrderDetailsForm({
       })
 
       toast.success(`OS nº ${serviceOrder.number} aberta.`)
-      navigate(`/service-orders/${serviceOrder.id}`)
+      navigate(`/service-orders/${serviceOrder.number}`)
     } catch {
       toast.error('Não foi possível abrir a OS. Tente de novo.')
     }

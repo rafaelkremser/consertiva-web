@@ -54,7 +54,9 @@ test.describe('receptionist', () => {
   }) => {
     const serviceOrder = await createServiceOrder(api, store.ownerTokens)
 
-    await page.goto(storeUrl(store.slug, `/service-orders/${serviceOrder.id}`))
+    await page.goto(
+      storeUrl(store.slug, `/service-orders/${serviceOrder.number}`),
+    )
     await expect(
       page.getByRole('heading', { name: `OS nº ${serviceOrder.number}` }),
     ).toBeVisible()

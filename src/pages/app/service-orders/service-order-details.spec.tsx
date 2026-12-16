@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { Route, Routes } from 'react-router'
+import { Route, Routes, useLocation } from 'react-router'
 
 import { changeServiceOrderStatus } from '@/api/change-service-order-status'
 import { fetchServiceOrderHistory } from '@/api/fetch-service-order-history'
@@ -8,6 +8,7 @@ import { fetchUsers } from '@/api/fetch-users'
 import { getCustomer } from '@/api/get-customer'
 import { getDevice } from '@/api/get-device'
 import { getServiceOrder } from '@/api/get-service-order'
+import { getServiceOrderByNumber } from '@/api/get-service-order-by-number'
 import { getTenant } from '@/api/get-tenant'
 import { getUser } from '@/api/get-user'
 import { registerCustomerNotice } from '@/api/register-customer-notice'
@@ -38,6 +39,9 @@ vi.mock('@/api/fetch-users', () => ({ fetchUsers: vi.fn() }))
 vi.mock('@/api/get-customer', () => ({ getCustomer: vi.fn() }))
 vi.mock('@/api/get-device', () => ({ getDevice: vi.fn() }))
 vi.mock('@/api/get-service-order', () => ({ getServiceOrder: vi.fn() }))
+vi.mock('@/api/get-service-order-by-number', () => ({
+  getServiceOrderByNumber: vi.fn(),
+}))
 vi.mock('@/api/get-tenant', () => ({ getTenant: vi.fn() }))
 vi.mock('@/api/get-user', () => ({ getUser: vi.fn() }))
 vi.mock('@/api/register-customer-notice', () => ({
@@ -63,17 +67,28 @@ const order = makeServiceOrder({
   totalWithDiscount: 169.9,
 })
 
-function renderAs(role: UserRole) {
+// Where the page is, to see an old address move to the number
+function Pathname() {
+  return <p data-testid="pathname">{useLocation().pathname}</p>
+}
+
+// The factory's order is number 12
+function renderAs(role: UserRole, route = '/service-orders/12') {
   vi.mocked(getUser).mockResolvedValue(makeUser({ id: 'u1', role }))
 
   renderWithProviders(
     <Routes>
       <Route
-        path="/service-orders/:serviceOrderId"
-        element={<ServiceOrderDetails />}
+        path="/service-orders/:serviceOrderNumber"
+        element={
+          <>
+            <ServiceOrderDetails />
+            <Pathname />
+          </>
+        }
       />
     </Routes>,
-    { route: '/service-orders/so1' },
+    { route },
   )
 }
 
@@ -84,7 +99,8 @@ function money(text: string) {
 }
 
 beforeEach(() => {
-  vi.mocked(getServiceOrder).mockResolvedValue(order)
+  vi.clearAllMocks()
+  vi.mocked(getServiceOrderByNumber).mockResolvedValue(order)
   vi.mocked(getTenant).mockResolvedValue({
     name: 'Oficina Demo',
   } as Awaited<ReturnType<typeof getTenant>>)
@@ -135,6 +151,51 @@ describe('Service Order Details', () => {
     expect(await screen.findAllByText('Carlos Técnico')).not.toHaveLength(0)
     expect(screen.getByText('Bateria original')).toBeInTheDocument()
     expect(screen.getByText(money('R$ 169,90'))).toBeInTheDocument()
+  })
+
+  it('should find the order by the number in the address', async () => {
+    renderAs('OWNER')
+
+    expect(
+      await screen.findByRole('heading', { name: 'OS nº 12' }),
+    ).toBeInTheDocument()
+    expect(getServiceOrderByNumber).toHaveBeenCalledWith(12)
+    expect(getServiceOrder).not.toHaveBeenCalled()
+  })
+
+  // Addresses from before 2026-12-16 carried the order's id
+  it('should open an old address with the id and move it to the number', async () => {
+    const id = '3f2c1a9e-5b7d-4c8e-9a1b-2d3e4f5a6b7c'
+    vi.mocked(getServiceOrder).mockResolvedValue(order)
+    renderAs('OWNER', `/service-orders/${id}`)
+
+    expect(
+      await screen.findByRole('heading', { name: 'OS nº 12' }),
+    ).toBeInTheDocument()
+    expect(screen.getByTestId('pathname')).toHaveTextContent(
+      '/service-orders/12',
+    )
+    expect(getServiceOrder).toHaveBeenCalledWith(id)
+  })
+
+  it('should not look up an address that is neither a number nor an id', async () => {
+    renderAs('OWNER', '/service-orders/abc')
+
+    expect(
+      await screen.findByRole('heading', { name: 'OS não encontrada' }),
+    ).toBeInTheDocument()
+    expect(getServiceOrderByNumber).not.toHaveBeenCalled()
+    expect(getServiceOrder).not.toHaveBeenCalled()
+  })
+
+  it('should say so when the store has no order with that number', async () => {
+    vi.mocked(getServiceOrderByNumber).mockRejectedValue(new Error('404'))
+    renderAs('OWNER', '/service-orders/99')
+
+    expect(
+      await screen.findByRole('heading', { name: 'OS não encontrada' }),
+    ).toBeInTheDocument()
+    expect(getServiceOrderByNumber).toHaveBeenCalledWith(99)
   })
 
   it('should tell the history in Portuguese, with the note and who did it', async () => {
@@ -230,7 +291,7 @@ describe('Service Order Details', () => {
   })
 
   it('should point out a pending notice, with the WhatsApp message written', async () => {
-    vi.mocked(getServiceOrder).mockResolvedValue(ready)
+    vi.mocked(getServiceOrderByNumber).mockResolvedValue(ready)
     renderAs('RECEPTIONIST')
 
     const callout = within(
@@ -264,7 +325,7 @@ describe('Service Order Details', () => {
   })
 
   it('should record the notice with the channel and the note', async () => {
-    vi.mocked(getServiceOrder).mockResolvedValue(ready)
+    vi.mocked(getServiceOrderByNumber).mockResolvedValue(ready)
     vi.mocked(registerCustomerNotice).mockResolvedValue(
       makeServiceOrder({
         ...ready,
@@ -304,7 +365,7 @@ describe('Service Order Details', () => {
 
   it('should leave WhatsApp out of the demo store, whose phones are made up', async () => {
     tenant.slug = 'demo'
-    vi.mocked(getServiceOrder).mockResolvedValue(ready)
+    vi.mocked(getServiceOrderByNumber).mockResolvedValue(ready)
     renderAs('RECEPTIONIST')
 
     const callout = within(

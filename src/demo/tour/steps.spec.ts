@@ -99,13 +99,13 @@ describe('Demo tours', () => {
           id: 'so1',
           technician: { id: 't1', name: 'Diego Ramos' },
         }),
-        makeServiceOrderSummary({ id: 'so2', technician: null }),
+        makeServiceOrderSummary({ id: 'so2', number: 13, technician: null }),
       ],
       meta: { page: 1, perPage: 10, totalCount: 2 },
     })
 
     expect(await routeOf(findStep('OWNER', 'technician-action'))).toBe(
-      '/service-orders/so2',
+      '/service-orders/13',
     )
     expect(fetchServiceOrders).toHaveBeenCalledWith({
       page: 1,

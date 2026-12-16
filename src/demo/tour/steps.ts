@@ -70,7 +70,7 @@ async function firstOrder(
   const { serviceOrders } = await fetchServiceOrders({ page: 1, ...query })
   const serviceOrder = serviceOrders.find(matches)
 
-  return serviceOrder ? `/service-orders/${serviceOrder.id}` : null
+  return serviceOrder ? `/service-orders/${serviceOrder.number}` : null
 }
 
 const lastOrder = ({ lastOrderPath }: TourContext) => lastOrderPath

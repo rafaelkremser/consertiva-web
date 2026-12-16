@@ -74,7 +74,7 @@ export function ServiceOrdersTable({
             <TableRow key={serviceOrder.id}>
               <TableCell className="font-medium">
                 <Link
-                  to={`/service-orders/${serviceOrder.id}`}
+                  to={`/service-orders/${serviceOrder.number}`}
                   data-tour={index === 0 ? 'first-order' : undefined}
                   className="font-mono hover:underline"
                 >

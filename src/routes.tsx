@@ -56,7 +56,7 @@ const tenantRoutes: RouteObject[] = [
           ),
       },
       {
-        path: 'service-orders/:serviceOrderId',
+        path: 'service-orders/:serviceOrderNumber',
         lazy: () =>
           import('./pages/app/service-orders/service-order-details').then(
             (module) => ({ Component: module.ServiceOrderDetails }),

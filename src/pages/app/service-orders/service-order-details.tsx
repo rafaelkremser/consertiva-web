@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   ArrowLeft,
   ArrowRightLeft,
@@ -7,12 +7,13 @@ import {
   Pencil,
   UserCog,
 } from 'lucide-react'
-import { useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router'
 
 import { getCustomer } from '@/api/get-customer'
 import { getDevice } from '@/api/get-device'
 import { getServiceOrder } from '@/api/get-service-order'
+import { getServiceOrderByNumber } from '@/api/get-service-order-by-number'
 import { getTenant } from '@/api/get-tenant'
 import { PageTitle } from '@/components/page-title'
 import { ServiceOrderStatus } from '@/components/service-order-status'
@@ -38,21 +39,91 @@ import { AssignTechnicianDialog } from './assign-technician-dialog'
 import { ChangeStatusDialog } from './change-status-dialog'
 import { CustomerNoticeDialog } from './customer-notice-dialog'
 import { EditServiceOrderDialog } from './edit-service-order-dialog'
+import { serviceOrderQueryKey } from './service-order-cache'
 import { ServiceOrderHistory } from './service-order-history'
 import { ServiceOrderItems } from './service-order-items'
 
 type OpenDialog = 'status' | 'technician' | 'edit' | 'notice' | null
 
+// The address carries the number the store sees (/service-orders/30)
+const ORDER_NUMBER = /^[1-9]\d*$/
+// Addresses from before 2026-12-16 carried the order's id instead
+const ORDER_ID =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
 export function ServiceOrderDetails() {
-  const { serviceOrderId = '' } = useParams()
+  const { serviceOrderNumber = '' } = useParams()
+
+  if (ORDER_NUMBER.test(serviceOrderNumber)) {
+    const number = Number(serviceOrderNumber)
+
+    // A new number starts the page over, with no dialog left open
+    return <ServiceOrderPage key={number} number={number} />
+  }
+
+  if (ORDER_ID.test(serviceOrderNumber)) {
+    return <OrderAddressById serviceOrderId={serviceOrderNumber} />
+  }
+
+  return <OrderNotFound />
+}
+
+// An old address still opens: the order is fetched by its id once, and the
+// address changes to its number. The page gets the order already, so it shows
+// at once instead of loading again
+function OrderAddressById({ serviceOrderId }: { serviceOrderId: string }) {
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
+
+  const { data: serviceOrder, isError } = useQuery({
+    queryKey: ['service-order-by-id', serviceOrderId],
+    queryFn: () => getServiceOrder(serviceOrderId),
+    retry: false,
+  })
+
+  useEffect(() => {
+    if (!serviceOrder) return
+
+    queryClient.setQueryData(
+      serviceOrderQueryKey(serviceOrder.number),
+      serviceOrder,
+    )
+    navigate(`/service-orders/${serviceOrder.number}`, { replace: true })
+  }, [serviceOrder, navigate, queryClient])
+
+  return isError ? <OrderNotFound /> : <OrderSkeleton />
+}
+
+function OrderNotFound() {
+  return (
+    <div className="flex flex-col items-start gap-2">
+      <PageTitle title="OS não encontrada" />
+      <h1 className="text-3xl font-bold tracking-tight">OS não encontrada</h1>
+      <Link to="/service-orders" className="text-sky-500 dark:text-sky-400">
+        Voltar para as ordens de serviço
+      </Link>
+    </div>
+  )
+}
+
+function OrderSkeleton() {
+  return (
+    <div className="space-y-4">
+      <Skeleton className="h-9 w-72" />
+      <Skeleton className="h-40 w-full" />
+    </div>
+  )
+}
+
+function ServiceOrderPage({ number }: { number: number }) {
   const [openDialog, setOpenDialog] = useState<OpenDialog>(null)
 
   const { data: user } = useCurrentUser()
   const { getName } = useTeam()
 
   const { data: serviceOrder, isError } = useQuery({
-    queryKey: ['service-order', serviceOrderId],
-    queryFn: () => getServiceOrder(serviceOrderId),
+    queryKey: serviceOrderQueryKey(number),
+    queryFn: () => getServiceOrderByNumber(number),
     retry: false,
   })
 
@@ -75,26 +146,13 @@ export function ServiceOrderDetails() {
     staleTime: Infinity,
   })
 
-  // The API answers 404 for an unknown order and 403 for another store's
+  // The API answers 404 for a number the store does not have
   if (isError) {
-    return (
-      <div className="flex flex-col items-start gap-2">
-        <PageTitle title="OS não encontrada" />
-        <h1 className="text-3xl font-bold tracking-tight">OS não encontrada</h1>
-        <Link to="/service-orders" className="text-sky-500 dark:text-sky-400">
-          Voltar para as ordens de serviço
-        </Link>
-      </div>
-    )
+    return <OrderNotFound />
   }
 
   if (!serviceOrder) {
-    return (
-      <div className="space-y-4">
-        <Skeleton className="h-9 w-72" />
-        <Skeleton className="h-40 w-full" />
-      </div>
-    )
+    return <OrderSkeleton />
   }
 
   const canEdit = canEditServiceOrders(user?.role)
