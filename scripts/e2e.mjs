@@ -18,7 +18,8 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 
 const webDir = path.resolve(import.meta.dirname, '..')
-const apiDir = process.env.E2E_API_DIR ?? path.resolve(webDir, '../consertiva-api')
+const apiDir =
+  process.env.E2E_API_DIR ?? path.resolve(webDir, '../consertiva-api')
 const parent = process.env.E2E_NEON_PARENT ?? 'dev'
 const branch = `e2e-${new Date().toISOString().replace(/\D/g, '').slice(0, 14)}`
 const expiresAt = new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString()

@@ -29,6 +29,7 @@ O projeto parte do `pizza-shop`, um projeto de escola com React, shadcn e TanSta
 | F10 | Cor da marca: o violeta nos botões, no menu, no logo e no gráfico; a moldura em volta do painel; o ponto antes dos títulos | Feito em 2026-12-16 |
 | F11 | Máscara nos campos de dinheiro, como nos apps de banco: o orçamento, o valor final e o desconto da OS, e o valor unitário do item | Feito em 2026-12-16 |
 | F12 | Textos em tom formal nas telas, no tour e na mensagem ao cliente; o tema claro como padrão | Feito em 2026-12-16 |
+| F13 | CI no GitHub Actions: lint, formatação, testes de unidade, tipos, build e `npm audit`, com o selo no README | Feito em 2026-12-17 |
 
 ### F0: base do projeto
 
@@ -319,6 +320,18 @@ Pedido do dono do projeto em 2026-12-16: textos mais formais e sérios, sem fras
 - **Conferido à mão** no painel do navegador, num branch temporário do Neon: a página clara com o sistema no escuro, a entrada da demo, o Início, a OS e o diálogo de aviso com os textos novos, e o balão do faturamento inteiro numa tela de 1280 × 720.
 - **As telas e o GIF dos READMEs foram refeitos** com os textos novos, nos dois repositórios, com a demo recriada antes de cada tema. O GIF passou ao tema claro, o padrão. O texto da imagem do celular dizia "O Início", mas a imagem mostra a OS nº 21, e passou a dizer isso.
 
+### F13: CI
+
+O último passo do plano da demo para recrutadores, junto com o P2-7 da API.
+
+- **Onde:** `.github/workflows/ci.yml`, a cada push na `dev` e na `main` e em cada PR, com o Node 24. Não usa segredos.
+- **Passos:** `npm ci`, `npm run lint` (oxlint), `prettier --check .`, `vitest run`, `npm run build` (o `tsc -b` e o build do Vite) e `npm audit --audit-level=high`.
+- **O `npm audit` olha tudo,** inclusive as ferramentas de desenvolvimento. Antes do CI, o `npm audit fix`, sem versão maior, zerou os 10 alertas (2 críticos, 3 altos, 5 moderados): subiram o Vite (8.3.5 para 8.4.4), o wrangler, a CLI do shadcn, o `ws` e o `cross-spawn`.
+- **Os testes de ponta a ponta ficam fora,** porque precisam da API e de um branch do Neon (débito abaixo).
+- **Dois arquivos foram formatados** (`playwright.config.ts` e `scripts/e2e.mjs`). Os nomes novos dos repositórios tinham deixado duas linhas mais longas que o Prettier aceita.
+- **O selo do CI** fica no topo dos dois READMEs e mostra a `main`.
+- **Testes:** Vitest, tipos, oxlint, build e os 10 do Playwright passam com as versões novas. Os passos do CI rodaram num clone limpo, sem `.env.local` e sem `node_modules`.
+
 ## Mudanças na API
 
 | # | Mudança | Precisa para | Status |
@@ -363,7 +376,6 @@ Pedido do dono do projeto em 2026-12-16: textos mais formais e sérios, sem fras
 - **Desativar alguém ou mudar o papel leva até 15 minutos para valer** para quem já está com a loja aberta, o tempo do token de acesso (débito da API).
 - **Os tokens ficam no `localStorage`,** então um script injetado no site (XSS) conseguiria lê-los. É o mesmo débito do roadmap da API; a alternativa é o token de renovação num cookie que o JavaScript não lê.
 - **Sair só apaga os tokens deste navegador:** a API não revoga, então uma cópia do token de renovação vale até completar 7 dias do login (débito da API, P3-1).
-- **A CLI do shadcn traz falhas conhecidas** no `deepmerge` (baixa) e no `minimatch` (moderada, pelo `ts-morph`). Ela fica nas dependências de desenvolvimento, e nada dela chega ao navegador: `npm audit --omit=dev` não acusa nada.
 - **Uma aba aberta durante um deploy pode não abrir uma tela nova:** cada tela carrega o próprio arquivo, e o deploy troca os nomes dos arquivos. A aba antiga pede um arquivo que não existe mais e cai na página de erro, e recarregar resolve. Dá para tratar mostrando "Há uma versão nova, recarregue" quando isso acontecer.
 - **Os testes de ponta a ponta só rodam nesta máquina:** precisam do CLI do Neon com login e da API na pasta ao lado. Para rodar no GitHub a cada PR, faltam uma chave do Neon nos segredos do repositório e o checkout dos dois repositórios.
 - **O front não testa o isolamento entre lojas por ID:** a tela não tem como pedir a OS de outra loja. Esse teste cabe aos testes de ponta a ponta da API (P2-5 no roadmap dela), que o fazem desde o [consertiva-api #24](https://github.com/rafaelkremser/consertiva-api/pull/24).
@@ -433,3 +445,4 @@ Pedido do dono do projeto em 2026-12-16: textos mais formais e sérios, sem fras
 | 2026-12-16 | O tema claro como padrão, no lugar de seguir o sistema | Pedido do dono do projeto. A escolha de cada pessoa continua guardada no navegador, e "Sistema" continua no menu para quem prefere | Seguir o sistema, como até aqui; tirar a opção do tema escuro |
 | 2026-12-16 | O tour rola até sobrar espaço para o balão abaixo ou acima do alvo, e não só até o alvo aparecer | Um alvo alto, como os cartões e o gráfico do faturamento, deixava o balão sem espaço dos dois lados numa tela baixa, com o "Próximo" fora dela. Subir o alvo resolve sem mudar o balão nem os textos | Encurtar o texto do balão, que voltaria a quebrar com o próximo texto longo; mandar todo balão para o canto da tela, longe do que ele explica |
 | 2026-12-16 | O GIF do tour no tema claro, no lugar do escuro | O tema claro passou a ser o padrão, e o GIF mostra a tela que o visitante encontra ao entrar | Um GIF por tema em `<picture>`, que dobraria o peso das imagens no repositório |
+| 2026-12-17 | CI sem os testes de ponta a ponta, e o `npm audit` de todas as dependências falhando com alerta alto (F13) | O CI fica sem segredos. Hoje não há nenhum alerta, então o limite pode ser alto, mais rígido que o da API, que ainda espera o zod 4 | Uma chave do Neon nos segredos, para os de ponta a ponta; auditar só as dependências de produção, que o navegador recebe |

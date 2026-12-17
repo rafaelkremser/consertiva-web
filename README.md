@@ -1,5 +1,7 @@
 # Consertiva Web
 
+[![CI](https://github.com/rafaelkremser/consertiva-web/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rafaelkremser/consertiva-web/actions/workflows/ci.yml)
+
 **Português** · [English](README.en.md)
 
 A Consertiva é um sistema de ordens de serviço para assistências técnicas. Com ela, a loja:
@@ -137,6 +139,7 @@ As variáveis de ambiente de desenvolvimento ficam no `.env.development`, que é
 ## Testes
 
 - **Unidade:** Vitest com Testing Library (happy-dom) cobre os componentes, as regras de cada papel, o cache das OS e o motor do tour.
+- **No GitHub:** o CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) roda a cada push na `dev` e na `main` o lint, a formatação, os testes de unidade, os tipos e o build, e procura falhas nas dependências (`npm audit`). Os testes de ponta a ponta ficam fora, porque precisam da API e de um branch do Neon.
 - **Ponta a ponta:** os testes em `e2e/` usam o Playwright e passam pelas telas como uma pessoa faria, contra a API e um banco reais. Eles incluem os três tours da demo, do primeiro ao último balão.
 
 O `npm run test:e2e`:

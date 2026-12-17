@@ -1,5 +1,7 @@
 # Consertiva Web
 
+[![CI](https://github.com/rafaelkremser/consertiva-web/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rafaelkremser/consertiva-web/actions/workflows/ci.yml)
+
 [Português](README.md) · **English**
 
 Consertiva is a service order system for repair shops. With it, a shop:
@@ -137,6 +139,7 @@ The development environment variables live in `.env.development`, which is commi
 ## Tests
 
 - **Unit:** Vitest with Testing Library (happy-dom) covers the components, each role's rules, the service order cache and the tour engine.
+- **On GitHub:** CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the lint, the formatting, the unit tests, the types and the build on every push to `dev` and `main`, and looks for flaws in the dependencies (`npm audit`). The end-to-end tests stay out, because they need the API and a Neon branch.
 - **End-to-end:** the tests in `e2e/` use Playwright and go through the screens the way a person would, against a real API and database. They include the demo's three tours, from the first balloon to the last.
 
 `npm run test:e2e`:
