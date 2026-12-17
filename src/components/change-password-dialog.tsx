@@ -5,6 +5,7 @@ import { toast } from 'sonner'
 
 import { changePassword } from '@/api/change-password'
 import { getErrorStatus } from '@/lib/api-error'
+import { newPasswordSchema } from '@/lib/password'
 import { z } from '@/lib/zod'
 
 import { FormField } from './form-field'
@@ -22,9 +23,7 @@ import { Input } from './ui/input'
 const changePasswordForm = z
   .object({
     currentPassword: z.string().min(1, 'Informe a senha atual.'),
-    newPassword: z
-      .string()
-      .min(6, 'A senha precisa de pelo menos 6 caracteres.'),
+    newPassword: newPasswordSchema,
     confirmation: z.string(),
   })
   .refine((data) => data.confirmation === data.newPassword, {

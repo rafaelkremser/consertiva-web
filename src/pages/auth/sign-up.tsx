@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { onlyDigits } from '@/lib/format'
+import { newPasswordSchema } from '@/lib/password'
 import { isCompletePhone } from '@/lib/phone'
 import { hasValidSlugFormat, isReservedSlug, slugify } from '@/lib/slug'
 import { getDemoStoreUrl } from '@/demo/demo'
@@ -47,9 +48,7 @@ const signUpForm = z.object({
     ),
   ownerName: z.string().trim().min(2, 'Informe o seu nome.'),
   ownerEmail: z.email('Informe um e-mail válido.'),
-  ownerPassword: z
-    .string()
-    .min(6, 'A senha precisa ter pelo menos 6 caracteres.'),
+  ownerPassword: newPasswordSchema,
 })
 
 type SignUpFormInput = z.input<typeof signUpForm>

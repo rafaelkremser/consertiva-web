@@ -75,6 +75,20 @@ describe('AccountMenu', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
+  it('should not send a new password shorter than 8 characters', async () => {
+    const { user, dialog } = await openPasswordDialog()
+
+    await user.type(dialog.getByLabelText('Senha atual'), 'antiga-1')
+    await user.type(dialog.getByLabelText('Nova senha'), '1234567')
+    await user.type(dialog.getByLabelText('Repita a nova senha'), '1234567')
+    await user.click(dialog.getByRole('button', { name: 'Alterar senha' }))
+
+    expect(
+      await dialog.findByText('A senha precisa ter pelo menos 8 caracteres.'),
+    ).toBeInTheDocument()
+    expect(changePassword).not.toHaveBeenCalled()
+  })
+
   it('should say when the current password is wrong', async () => {
     vi.mocked(changePassword).mockRejectedValue(apiError(403))
     const { user, dialog } = await openPasswordDialog()

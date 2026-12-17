@@ -27,7 +27,7 @@ const validForm = {
   'E-mail da loja': 'contato@loja-a.com',
   'Seu nome': 'Maria Souza',
   'Seu e-mail': 'maria@loja-a.com',
-  Senha: '123456',
+  Senha: '12345678',
 }
 
 describe('Sign Up', () => {
@@ -88,7 +88,7 @@ describe('Sign Up', () => {
         tenantPhone: null,
         ownerName: 'Maria Souza',
         ownerEmail: 'maria@loja-a.com',
-        ownerPassword: '123456',
+        ownerPassword: '12345678',
       },
       // TanStack Query passes its own context as the second argument
       expect.anything(),
@@ -123,6 +123,17 @@ describe('Sign Up', () => {
 
     expect(
       await screen.findByText('Informe o telefone completo, com DDD.'),
+    ).toBeInTheDocument()
+    expect(registerTenant).not.toHaveBeenCalled()
+  })
+
+  it('should not send a password shorter than 8 characters', async () => {
+    renderWithProviders(<SignUp />)
+
+    await fillForm({ ...validForm, Senha: '1234567' })
+
+    expect(
+      await screen.findByText('A senha precisa ter pelo menos 8 caracteres.'),
     ).toBeInTheDocument()
     expect(registerTenant).not.toHaveBeenCalled()
   })

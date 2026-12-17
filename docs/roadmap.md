@@ -95,7 +95,7 @@ O projeto parte do `pizza-shop`, um projeto de escola com React, shadcn e TanSta
 ### F4: equipe
 
 - **Página da equipe** (`/team`, link "Equipe" no cabeçalho): nome, e-mail, papel e desde quando está na loja. Todos os papéis veem; quem está olhando aparece com "(você)", e quem foi desativado, com "Inativo". Num celular, o e-mail vai para baixo do nome.
-- **Novo usuário,** só para dono e administrador: nome, e-mail, senha (mínimo de 6 caracteres, com botão para mostrar) e papel. O dono dá administrador, técnico ou atendente; o administrador, só técnico ou atendente, como na API. Ninguém cria outro dono. E-mail repetido na loja aparece no próprio campo.
+- **Novo usuário,** só para dono e administrador: nome, e-mail, senha (mínimo de 8 caracteres desde o A18, antes 6, com botão para mostrar) e papel. O dono dá administrador, técnico ou atendente; o administrador, só técnico ou atendente, como na API. Ninguém cria outro dono. E-mail repetido na loja aparece no próprio campo.
 - **Depois de cadastrar,** o diálogo mostra o endereço de login da loja, o e-mail e o papel, com o botão "Copiar acesso" (endereço e e-mail; a senha fica de fora). A lista e os técnicos das OS já trazem a pessoa nova.
 - **Testado contra a API real,** num branch temporário do Neon e pelo front da 5173: a lista da loja demo, senha curta barrada antes de enviar, o dono criando uma administradora, e-mail repetido, login da pessoa nova com a senha definida e as opções dela limitadas a técnico e atendente.
 - **Encontrado no teste e corrigido:** os diálogos guardavam o que tinham na memória entre uma abertura e outra, porque o componente continuava montado com o diálogo fechado. Reabrir o "Novo usuário" mostrava o resumo do anterior, e o mesmo valia para os diálogos do F2 e do F3:
@@ -123,7 +123,7 @@ O projeto parte do `pizza-shop`, um projeto de escola com React, shadcn e TanSta
 
 ### F4.2: trocar a própria senha
 
-- **"Trocar senha" no menu da conta,** para todos os papéis: senha atual, nova senha (mínimo de 6 caracteres) e a repetição da nova, conferida antes de enviar. O diálogo avisa que quem estiver com a loja aberta em outro aparelho continua conectado até a sessão vencer.
+- **"Trocar senha" no menu da conta,** para todos os papéis: senha atual, nova senha (mínimo de 8 caracteres desde o A18, antes 6) e a repetição da nova, conferida antes de enviar. O diálogo avisa que quem estiver com a loja aberta em outro aparelho continua conectado até a sessão vencer.
 - **Senha atual errada aparece no próprio campo,** e a sessão continua: a API responde 403, e não 401, que o front entenderia como token vencido.
 - **Quem esqueceu a senha** pede à equipe da Consertiva, que gera uma temporária por comando na API (`users:reset-password`). A pessoa entra com ela e troca por aqui.
 - **Testado contra a API real,** com a loja demo num banco temporário:
@@ -339,6 +339,7 @@ Pedido do dono do projeto em 2026-12-16: textos mais formais e sérios, sem fras
 | A15 | Problema relatado da OS sem mínimo de caracteres, só sem ficar vazio, ao abrir e ao editar | Pedido do dono do projeto em 2026-12-15: "Não liga", o relato mais comum, tem 8 caracteres e era recusado pelo mínimo de 10. No front, a abertura e a edição da OS pedem só "Descreva o problema." | Feito na API, no commit [`ba09151`](https://github.com/rafaelkremser/consertiva-api/commit/ba09151); front no mesmo dia |
 | A16 | OS pelo número que a loja vê (`GET /service-orders/number/:number`), procurada só entre as OS da loja | Pedido do dono do projeto em 2026-12-16: o endereço da tela da OS leva o número (`/service-orders/30`), e não o id. No front, a lista, o tour e a abertura de uma OS levam ao número; os dados da tela ficam guardados pelo número, e os diálogos continuam mandando o id à API | Feito na API, no commit [`4812164`](https://github.com/rafaelkremser/consertiva-api/commit/4812164); front no mesmo dia |
 | A17 | Valores e quantidades que não cabem no banco dão 400, e não 500: os valores de 0 a 99.999.999,99, a quantidade inteira e o total do item no limite | F11: a máscara para no limite, mas o total do item e quem chama a API direto passavam dele | Feito em 2026-12-16 |
+| A18 | Senha nova com pelo menos 8 caracteres, e não mais 6: no cadastro da loja, no novo usuário e na troca da própria senha. O login aceita qualquer tamanho, então quem escolheu uma senha curta antes continua entrando | Pedido do dono do projeto em 2026-12-17. No front, os três formulários usam o mesmo esquema (`src/lib/password.ts`) e avisam antes de enviar | Feito na API, no commit [`e23c9d0`](https://github.com/rafaelkremser/consertiva-api/commit/e23c9d0); front no mesmo dia |
 | A9 | Aviso ao cliente: a OS guarda quando a loja avisou o cliente, mudar o status apaga, `POST /service-orders/:id/notices` registra (com canal e observação, no histórico) e a lista filtra `needsCustomerNotice` | F3.1: marca "Avisar cliente", filtro "Precisa avisar", botão de registrar aviso e atalho de WhatsApp | Feito ([consertiva-api #19](https://github.com/rafaelkremser/consertiva-api/pull/19)); front no F3.1 |
 
 ## Débitos conhecidos

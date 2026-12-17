@@ -27,13 +27,14 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { getErrorStatus } from '@/lib/api-error'
+import { newPasswordSchema } from '@/lib/password'
 import { getAssignableRoles, ROLE_LABELS } from '@/lib/roles'
 
 // Same limits as the API
 const userForm = z.object({
   name: z.string().trim().min(2, 'Informe o nome.'),
   email: z.email('Informe um e-mail válido.'),
-  password: z.string().min(6, 'A senha precisa de pelo menos 6 caracteres.'),
+  password: newPasswordSchema,
   role: z.enum(['ADMIN', 'TECHNICIAN', 'RECEPTIONIST']),
 })
 

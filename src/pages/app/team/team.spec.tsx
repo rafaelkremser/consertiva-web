@@ -149,15 +149,15 @@ describe('Team', () => {
 
     await user.type(dialog.getByLabelText('Nome'), 'Carlos Dois')
     await user.type(dialog.getByLabelText('E-mail'), 'carlos@example.com')
-    await user.type(dialog.getByLabelText('Senha'), '123')
+    await user.type(dialog.getByLabelText('Senha'), '1234567')
     await user.click(dialog.getByRole('button', { name: 'Cadastrar usuário' }))
 
     expect(
-      await dialog.findByText('A senha precisa de pelo menos 6 caracteres.'),
+      await dialog.findByText('A senha precisa ter pelo menos 8 caracteres.'),
     ).toBeInTheDocument()
     expect(createUser).not.toHaveBeenCalled()
 
-    await user.type(dialog.getByLabelText('Senha'), '456')
+    await user.type(dialog.getByLabelText('Senha'), '8')
     await user.click(dialog.getByRole('button', { name: 'Cadastrar usuário' }))
 
     expect(
